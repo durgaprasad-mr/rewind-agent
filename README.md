@@ -1,0 +1,32 @@
+# Rewind Agent 3.5.0
+
+Rewind Agent is an independent MIT-licensed update built from [Grux v3.4.0](https://github.com/dotcomjack/grux/releases/tag/v3.4.0), pinned at commit `d0fbafeb7023939836190eb4d7d6e00a3e14c08d`. It carries forward the native macOS agent, local model support, command approvals, file snapshots, voice and meeting tools, and the Grux CLI. The original [Grux documentation](GRUX-UPSTREAM.md) describes the upstream capabilities. The upstream workspace-specific assistant settings are omitted. The original CI definition is retained for reference, and this fork uses its own hosted build workflow.
+
+## What changed
+
+- **Media Studio** opens from the native Command Panel, the menu-bar menu, or **Studio → Open Media Studio**. It launches the bundled Python companion on loopback and opens the local workspace in your browser.
+- **Image and video jobs** use local ComfyUI. Media Studio queues text-to-image PNGs and short Wan MP4s, reports status while jobs render, and provides previews and downloads.
+- **Local chat and edit review** are available in the companion alongside the native agent. The companion uses Ollama for chat and has its own workspace, review queue and snapshots.
+- **Release checks** point to this project’s GitHub releases. The native bundle retains Grux’s application identifier, data paths, and protocol names for upgrade compatibility. Quit Grux before opening Rewind Agent if you already have Grux installed.
+
+## Build the native Mac app
+
+Requires Apple silicon macOS, Xcode with Swift 6 or newer, and Python 3.10 or newer.
+
+```sh
+./scripts/build-macos.sh
+```
+
+The script creates `dist/rewind-agent-macos-arm64.zip` with the native app, CLI, and companion. The default app is ad-hoc signed. Set `REWIND_SIGN_ID` to use your own signing identity. Distribution to other Macs requires separate Developer ID signing and notarization. The build leaves the current installation alone.
+
+GitHub Actions tests the Python companion and then builds the native app on a macOS runner. Download the resulting ZIP from the **Build Rewind Agent** workflow artifacts.
+
+## Models and setup
+
+The native agent retains the upstream model setup. For Media Studio, start [ComfyUI](https://docs.comfy.org/installation/desktop/macos) on port 8188 and install an image checkpoint or the listed Wan video models. For the companion’s local chat, start [Ollama](https://ollama.com/download/mac) and install a local model. See the [companion setup guide](Companion/README.md) for details and alternate ports.
+
+[Live companion demo](Companion/static/media/workbench-walkthrough.mp4) · [Screenshot](Companion/static/media/local-agent.png)
+
+## License
+
+Grux’s MIT notice and dependency notices are included in [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The Python companion has its own [MIT license](Companion/LICENSE).

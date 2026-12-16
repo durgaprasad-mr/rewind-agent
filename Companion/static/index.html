@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Rewind Agent</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#queue" aria-label="Rewind Agent home" title="Rewind Agent">
+        <span class="brand-icon" aria-hidden="true">↶</span>
+      </a>
+      <nav aria-label="Workspace">
+        <button data-view="queue" aria-label="Review queue" title="Review queue"><span aria-hidden="true">⊞</span><b id="queue-badge" aria-hidden="true"></b></button>
+        <button data-view="agent" aria-label="Local agent" title="Local agent"><span aria-hidden="true">✦</span></button>
+        <button data-view="files" aria-label="Files" title="Files"><span aria-hidden="true">▤</span></button>
+        <button data-view="snapshots" aria-label="Snapshots" title="Snapshots"><span aria-hidden="true">◷</span></button>
+        <button data-view="activity" aria-label="Activity" title="Activity"><span aria-hidden="true">≋</span></button>
+        <button data-view="studio" aria-label="Media Studio" title="Media Studio"><span aria-hidden="true">▧</span></button>
+        <button data-view="reference" aria-label="Media gallery" title="Media gallery"><span aria-hidden="true">▣</span></button>
+      </nav>
+      <span class="status-dot" aria-label="Local workspace" title="Local workspace"></span>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <a class="wordmark" href="#queue">Rewind Agent</a>
+        <div class="top-actions">
+          <a class="button quiet" href="/api/export/workspace">↓ Export ZIP</a>
+          <button class="button primary" id="new-change">＋ New change</button>
+        </div>
+      </header>
+      <div class="content">
+        <section class="page-heading" aria-labelledby="heading">
+          <h1 id="heading">Overview</h1>
+          <p id="intro">Review proposed edits before they change your workspace.</p>
+        </section>
+        <section class="overview" id="overview" aria-label="Workspace summary">
+          <div class="overview-section">
+            <div class="section-heading"><h2>Workspace activity</h2><a href="#activity">View log <span aria-hidden="true">↗</span></a></div>
+            <div class="activity-card">
+              <div class="activity-top">
+                <div><strong id="activity-count">—</strong><span id="activity-period">Events in the last 7 days</span></div>
+                <div class="period-toggle" aria-label="Activity period">
+                  <button type="button" data-chart-days="7" aria-pressed="true">7D</button>
+                  <button type="button" data-chart-days="30" aria-pressed="false">30D</button>
+                </div>
+              </div>
+              <canvas id="activity-chart" height="82" role="img" aria-label="Workspace activity by day"></canvas>
+              <div class="chart-labels" id="chart-labels" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="overview-section">
+            <div class="section-heading"><h2>Workspace status</h2></div>
+            <div class="metrics">
+              <a class="metric pending" href="#queue"><span class="metric-label">Pending review</span><strong id="pending-count">—</strong><span class="metric-icon" aria-hidden="true">⊞</span></a>
+              <a class="metric files" href="#files"><span class="metric-label">Workspace files</span><strong id="file-count">—</strong><span class="metric-icon" aria-hidden="true">▤</span></a>
+              <a class="metric snapshots" href="#snapshots"><span class="metric-label">Snapshots</span><strong id="snapshot-count">—</strong><span class="metric-icon" aria-hidden="true">◷</span></a>
+            </div>
+          </div>
+        </section>
+        <div id="page"></div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="editor">
+    <form id="change-form">
+      <div class="dialog-header">
+        <div><p class="eyebrow">REVIEW QUEUE</p><h2>Stage an edit</h2></div>
+        <button type="button" class="button quiet" id="close-editor" aria-label="Close editor">×</button>
+      </div>
+      <label>Change title<input name="title" maxlength="120" required></label>
+      <label>File path<input name="path" placeholder="notes/launch.md" maxlength="240" required></label>
+      <label class="import-control">Import text file<input type="file" id="import-file"></label>
+      <label class="delete-control"><input type="checkbox" name="remove"> Propose removing this file</label>
+      <label>Proposed content<textarea name="content" rows="10" spellcheck="false"></textarea></label>
+      <p class="form-error" id="editor-error" role="alert"></p>
+      <div class="dialog-footer"><button type="submit" class="button primary">Stage for review</button></div>
+    </form>
+  </dialog>
+  <output id="notice" role="status" aria-live="polite"></output>
+</body>
+</html>

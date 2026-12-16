@@ -1,0 +1,60 @@
+name: Build Rewind Agent
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rewind-build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  companion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Companion
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m unittest -v test_agent test_media
+      - run: |
+          python build.py
+          python dist/rewind-agent.pyz --help
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rewind-media-studio
+          path: Companion/dist/rewind-agent.pyz
+          if-no-files-found: error
+
+  native:
+    needs: companion
+    runs-on: macos-26
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          xcodebuild -version
+          swift --version
+          ./scripts/build-macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rewind-native-macos-arm64
+          path: dist/rewind-agent-macos-arm64.zip
+          if-no-files-found: error
