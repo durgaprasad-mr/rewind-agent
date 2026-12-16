@@ -98,6 +98,14 @@ async function refresh() {
   render();
 }
 
+async function openQueueChange(id, status) {
+  state = await api("state");
+  selected = id;
+  filter = status;
+  if (route() === "queue") render();
+  else location.hash = "queue";
+}
+
 function render() {
   if (!state) return;
   stopMediaPolling?.();
@@ -358,12 +366,7 @@ function agent() {
     card.append(element("strong", "", message.role === "user" ? "You" : "Local agent"));
     card.append(element("p", "", message.content));
     for (const change of message.changes || []) {
-      card.append(button("Review " + change.path, async () => {
-        selected = change.id;
-        filter = "all";
-        location.hash = "queue";
-        await refresh();
-      }));
+      card.append(button("Review " + change.path, () => openQueueChange(change.id, "all")));
     }
     messages.append(card);
   }
@@ -449,10 +452,7 @@ function snapshots() {
     const detail = snapshot.missing ? "File did not exist yet" : date(snapshot.created);
     entry.append(row(snapshot.path, detail), button("Stage restore", async () => {
       const result = await api("snapshots/" + snapshot.id + "/restore", {});
-      filter = "pending";
-      selected = result.id;
-      location.hash = "queue";
-      await refresh();
+      await openQueueChange(result.id, "pending");
       notify("Restore staged for review.");
     }));
     group.append(entry);
@@ -656,9 +656,9 @@ function gallery() {
   video.preload = "metadata";
   video.playsInline = true;
   const walkthrough = element("figure", "panel walkthrough");
-  walkthrough.append(video, element("figcaption", "", "Live Rewind Agent capture · Qwen through Ollama"));
+  walkthrough.append(video, element("figcaption", "", "Live Rewind Agent capture · Grux Local 2B through Ollama"));
   grid.append(walkthrough);
-  for (const [name, label] of [["local-agent.png", "A live reply from Qwen through Ollama"], ["review-queue.png", "Reviewing a proposed edit"], ["snapshots.png", "Restoring an earlier file version"]]) {
+  for (const [name, label] of [["local-agent.png", "A live reply from Grux Local 2B through Ollama"], ["review-queue.png", "Reviewing a proposed edit"], ["snapshots.png", "Restoring an earlier file version"]]) {
     const img = element("img");
     img.src = "/static/media/" + name;
     img.alt = label;
@@ -719,11 +719,8 @@ form.addEventListener("submit", async (event) => {
       title: form.elements.title.value,
       content: form.elements.remove.checked ? null : form.elements.content.value,
     });
-    selected = result.id;
-    filter = "pending";
     editor.close();
-    location.hash = "queue";
-    await refresh();
+    await openQueueChange(result.id, "pending");
     notify("Change staged for review.");
   } catch (error) {
     if (editor.open) $("#editor-error").textContent = error.message;

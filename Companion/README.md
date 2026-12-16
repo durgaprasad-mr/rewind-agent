@@ -9,10 +9,10 @@ An open-source local AI workbench for macOS. Chat with an Ollama model, select w
 Requirements for the local agent are Python 3.10 or newer and [Ollama for macOS](https://ollama.com/download/mac). Start Ollama and pull a local model, for example:
 
 ```sh
-ollama pull qwen2.5-coder:3b
+ollama pull gruxai.com/grux/grux-local:2b
 ```
 
-For offline inference, use an installed model and configure Ollama with `OLLAMA_NO_CLOUD=1`. The Workbench connects to Ollama over loopback on port 11434 by default. Use `--ollama-port` if you changed the port.
+The [Grux Local model card](https://github.com/dotcomjack/grux-local) lists the supported Apple silicon models and memory tiers. For offline inference, use an installed model and configure Ollama with `OLLAMA_NO_CLOUD=1`. The Workbench connects to Ollama over loopback on port 11434 by default. Use `--ollama-port` if you changed the port.
 
 From this repository, open the Workbench in your default browser:
 
@@ -64,7 +64,7 @@ Workspace data lives in SQLite at `~/.rewind-workbench/workspace.sqlite3` unless
 
 ## Media
 
-The included screenshots and [walkthrough](static/media/workbench-walkthrough.mp4) show Rewind Agent running in its light theme, including a real response from Qwen 2.5 through Ollama.
+The included screenshots and [walkthrough](static/media/workbench-walkthrough.mp4) show Rewind Agent running in its light theme, including a real response from Grux Local 2B through Ollama.
 
 ## License
 

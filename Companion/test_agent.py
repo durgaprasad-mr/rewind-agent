@@ -12,6 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent
 MODEL = "workbench-test:local"
+GRUX_LOCAL = "gruxai.com/grux/grux-local:2b"
 
 
 class OllamaDouble(BaseHTTPRequestHandler):
@@ -29,6 +30,7 @@ class OllamaDouble(BaseHTTPRequestHandler):
             return
         self.reply({"models": [
             {"name": MODEL},
+            {"name": GRUX_LOCAL},
             {"name": "test:cloud"},
             {"name": "remote-alias", "remote_host": "https://example.invalid"},
         ]})
@@ -83,7 +85,7 @@ class AgentIntegration(unittest.TestCase):
         return self.call("POST", "/api/agent/chat", {"model": MODEL, "prompt": "Make this clearer", **data})
 
     def test_chat_uses_only_chosen_context_and_local_model(self):
-        self.assertEqual(self.call("GET", "/api/agent/models"), (200, {"models": [MODEL]}))
+        self.assertEqual(self.call("GET", "/api/agent/models"), (200, {"models": [GRUX_LOCAL, MODEL]}))
         status, answer = self.chat(paths=["notes/launch.md"])
         self.assertEqual((status, answer), (200, {"reply": "The draft is ready.", "changes": []}))
         prompt = self.ollama.requests[0]["messages"][-1]["content"]
@@ -91,6 +93,11 @@ class AgentIntegration(unittest.TestCase):
         self.assertNotIn("Studio workspace", prompt)
         self.assertEqual(self.chat(model="test:cloud")[0], 400)
         self.assertEqual(len(self.ollama.requests), 1)
+
+    def test_grux_local_turn_disables_thinking(self):
+        status, _ = self.chat(model=GRUX_LOCAL)
+        self.assertEqual(status, 200)
+        self.assertIs(self.ollama.requests[0]["think"], False)
 
     def test_proposal_requires_explicit_review_and_records_snapshot(self):
         self.ollama.answer = json.dumps({"reply": "Drafted an update.", "edits": [

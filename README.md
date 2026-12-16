@@ -23,9 +23,15 @@ GitHub Actions tests the Python companion and then builds the native app on a ma
 
 ## Models and setup
 
-The native agent retains the upstream model setup. For Media Studio, start [ComfyUI](https://docs.comfy.org/installation/desktop/macos) on port 8188 and install an image checkpoint or the listed Wan video models. For the companion’s local chat, start [Ollama](https://ollama.com/download/mac) and install a local model. See the [companion setup guide](Companion/README.md) for details and alternate ports.
+The native agent retains the [Grux Local](https://github.com/dotcomjack/grux-local) setup. On an Apple silicon Mac with Ollama 0.40.8 or later, choose the 2B, 4B, or 9B model in first-run setup, or pull the text-only 2B manually:
 
-[Live companion demo](Companion/static/media/workbench-walkthrough.mp4) · [Screenshot](Companion/static/media/local-agent.png)
+```sh
+ollama pull gruxai.com/grux/grux-local:2b
+```
+
+The upstream model card recommends the 2B for 8 GB Macs, the 4B for 16 GB and up, and the 9B for 24 GB and up. In the companion, refresh **Ollama model** to choose any installed tag. For Media Studio, start [ComfyUI](https://docs.comfy.org/installation/desktop/macos) on port 8188 and install an image checkpoint or the listed Wan video models. For the companion’s local chat, start [Ollama](https://ollama.com/download/mac) and install a local model. See the [companion setup guide](Companion/README.md) for details and alternate ports.
+
+[Verification and screenshots](docs/rewind-verification.md) · [Live companion demo](Companion/static/media/workbench-walkthrough.mp4)
 
 ## License
 

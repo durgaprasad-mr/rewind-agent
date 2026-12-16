@@ -144,6 +144,8 @@ def run_agent(port, model, prompt, history, files, propose):
         ],
         "options": {"num_ctx": 16384, "num_predict": 4096},
     }
+    if model.startswith("gruxai.com/grux/grux-local:"):
+        request["think"] = False
     if propose:
         request["format"] = PROPOSAL_SCHEMA
     payload = ollama(port, "/api/chat", request, timeout=180)
