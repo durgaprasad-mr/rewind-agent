@@ -1,5 +1,12 @@
 # Rewind Agent 3.5.0
 
+[![Build](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml/badge.svg?branch=main)](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml)
+[![Version 3.5.0](https://img.shields.io/badge/version-3.5.0-586B98)](README.md)
+[![macOS 14+ Apple silicon](https://img.shields.io/badge/macOS-14%2B%20Apple%20silicon-303E60)](#build-the-native-mac-app)
+[![MIT license](https://img.shields.io/badge/license-MIT-42705B)](LICENSE)
+[![Grux Local](https://img.shields.io/badge/model-Grux%20Local-7D64AC)](https://github.com/dotcomjack/grux-local)
+[![Live proof](https://img.shields.io/badge/demo-live%20proof-426F9E)](docs/rewind-verification.md)
+
 Rewind Agent is an independent MIT-licensed update built from [Grux v3.4.0](https://github.com/dotcomjack/grux/releases/tag/v3.4.0), pinned at commit `d0fbafeb7023939836190eb4d7d6e00a3e14c08d`. It carries forward the native macOS agent, local model support, command approvals, file snapshots, voice and meeting tools, and the Grux CLI. The original [Grux documentation](GRUX-UPSTREAM.md) describes the upstream capabilities. The upstream workspace-specific assistant settings are omitted. The original CI definition is retained for reference, and this fork uses its own hosted build workflow.
 
 ## What changed
