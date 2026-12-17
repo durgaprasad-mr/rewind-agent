@@ -53,6 +53,8 @@ jobs:
           xcodebuild -version
           swift --version
           ./scripts/build-macos.sh
+      - name: Verify Mac CLI launcher
+        run: npm test --prefix npm
       - name: Verify native identity and onboarding
         working-directory: Rewind-Mac
         run: swift test --filter RewindIdentityTests

@@ -38,7 +38,7 @@ function notInstalled() {
   out(rail('LOOK'))
   out(row('needed', 'Rewind Agent.app is not on this Mac', 'The command line ships inside the app bundle. It is not a separate download, so there is nothing this launcher can usefully install on its own.'))
   out('')
-  out(fill('Download Rewind.dmg, open it, drag Rewind into Applications, then run this again:', 2))
+  out(fill('Download the Mac build artifact, extract it, move Rewind Agent.app into Applications, then run this again:', 2))
   out('')
   out('    ' + accent(DOWNLOAD))
   out('')

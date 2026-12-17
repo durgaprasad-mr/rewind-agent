@@ -67,12 +67,12 @@ test('REWIND_APP replaces the search path, it does not extend it', () => {
 // The download line is the one thing a stranger without the app reads, so it
 // must be the disk image itself. It used to be the releases PAGE, where a
 // first-time visitor had to pick the app out of release notes and zips.
-test('with no app, it prints the direct Rewind.dmg download, not the releases page', () => {
+test('with no app, it prints the Rewind build download page', () => {
   const r = run([], { REWIND_APP: '/tmp/definitely-not-an-app-9f3a.app' })
   assert.equal(r.status, 2)
   assert.ok(r.stdout.includes('https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml'),
-    'the not-installed path must print the disk image URL')
-  assert.match(r.stdout, /drag Rewind into Applications/)
+    'the not-installed path must print the Rewind build URL')
+  assert.match(r.stdout, /move Rewind Agent\.app into Applications/)
 })
 
 test('a named app that exists is used, and arguments pass through untouched', () => {
