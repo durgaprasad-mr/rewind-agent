@@ -1,6 +1,6 @@
 # Security policy
 
-Grux reads the window you are looking at, opens terminal sessions, and follows
+Rewind reads the window you are looking at, opens terminal sessions, and follows
 links on your behalf. That is the product, and it is also the threat model: a
 bug here does not corrupt a document, it leaks a secret or reaches somewhere it
 was never supposed to reach. So reports are wanted, and there is a private
@@ -13,7 +13,7 @@ one always works.
 
 1. **GitHub private vulnerability reporting** on this repository, under
    **Security**, then **Report a vulnerability**.
-2. **Email `security@gruxai.com`** with `Grux security` in the subject.
+2. **Email `security@gruxai.com`** with `Rewind security` in the subject.
 
 Include the input that triggers it and what you expected instead. A failing test
 case is the fastest possible path to a fix, and it is the difference between a
@@ -68,7 +68,7 @@ current list before you write anything up.
 - The model saying something wrong. That is a quality bug, and it belongs in a
   normal public issue.
 - Vulnerabilities in a dependency that upstream already has an advisory for,
-  unless Grux uses it in a way that makes it materially worse.
+  unless Rewind uses it in a way that makes it materially worse.
 
 ## Supported versions
 

@@ -1,0 +1,56 @@
+import SwiftUI
+
+/// Orb, wordmark, and the two badges that draw nothing when idle.
+struct PanelHead: View {
+    @EnvironmentObject var state: AppState
+    @ObservedObject private var speech = SpeechEngine.shared
+    @ObservedObject private var micHealth = MicHealth.shared
+    @ObservedObject private var shellBus = ShellStateBus.shared
+    /// Opens a surface by its locked key.
+    var onOpen: (String) -> Void
+    var onOptimize: () -> Void
+
+    private var tell: ListeningTell {
+        ListeningTell.resolve(state: state, speech: speech, notHearing: micHealth.notHearing)
+    }
+
+    /// The rail orb's rule: an alert outranks the listening story, and with
+    /// listening off the shell bus (focus, workflows, agents) gets the orb.
+    private var orbState: RewindOrbState {
+        if shellBus.current.mode == .alert { return ShellMode.alert.orbState }
+        if tell.listenerOff { return shellBus.current.mode.orbState }
+        return tell.orbState
+    }
+
+    var body: some View {
+        HStack(spacing: RewindSpacing.m) {
+            // A click mutes; a right click tunes, exactly as the rail's orb.
+            Button {
+                MicController.toggle(source: "orb")
+            } label: {
+                OrbView(state: orbState, level: speech.outputLevel)
+                    .frame(width: RewindLayout.railOrb, height: RewindLayout.railOrb)
+                    .scaleEffect(RewindLayout.panelOrb / RewindLayout.railOrb)
+                    .frame(width: RewindLayout.panelOrb, height: RewindLayout.panelOrb)
+            }
+            .buttonStyle(.plain)
+            // Never in the key view loop: with the composer disabled, typing a
+            // sentence pressed this on every space and toggled mute (W4 pass 1,
+            // 2026-10-13). Clicks, the context menu and Voice Control still reach it.
+            .focusable(false)
+            .orbDecisionHelp(tell.help)
+            .contextMenu {
+                Button(TuningCopy.title) { onOpen("tuning") }
+                Button(TuningCopy.optimizeTitle) { onOptimize() }
+            }
+            .accessibilityLabel(PanelCopy.orbLabel(tell))
+            Text(PanelCopy.wordmark)
+                .font(RewindType.microCaps)
+                .kerning(RewindType.wordmarkTracking)
+                .foregroundStyle(RewindTheme.textSecondary)
+            Spacer()
+            FoundryStatusBadge { onOpen("selfUpgrade") }
+            ActivitySwarmBadge { onOpen("agents") }
+        }
+    }
+}

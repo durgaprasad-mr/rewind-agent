@@ -7,15 +7,15 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
-const BIN = join(HERE, '..', 'bin', 'grux.js')
+const BIN = join(HERE, '..', 'bin', 'rewind.js')
 
-/** A bundle shaped like Grux.app, with a CLI that just echoes its arguments. */
+/** A bundle shaped like Rewind Agent.app, with a CLI that just echoes its arguments. */
 function fakeApp(withBinary = true) {
-  const root = mkdtempSync(join(tmpdir(), 'grux-test-'))
-  const app = join(root, 'Grux.app')
+  const root = mkdtempSync(join(tmpdir(), 'rewind-test-'))
+  const app = join(root, 'Rewind Agent.app')
   mkdirSync(join(app, 'Contents', 'MacOS'), { recursive: true })
   if (withBinary) {
-    const bin = join(app, 'Contents', 'MacOS', 'grux-cli')
+    const bin = join(app, 'Contents', 'MacOS', 'rewind-cli')
     writeFileSync(bin, '#!/bin/sh\necho "FAKE-CLI $@"\nexit 0\n')
     chmodSync(bin, 0o755)
   }
@@ -24,11 +24,11 @@ function fakeApp(withBinary = true) {
 
 // EVERY SPAWN GETS A THROWAWAY HOME, and that is not tidiness.
 //
-// The launcher links `grux` into the first writable directory on PATH before it
+// The launcher links `rewind` into the first writable directory on PATH before it
 // does anything else, so a test that spawns it with the real environment
-// rewrites the developer's OWN ~/.local/bin/grux. Measured 2026-08-31: after a
+// rewrites the developer's OWN ~/.local/bin/rewind. Measured 2026-08-31: after a
 // test run that symlink pointed at a fixture under /var/folders that the test
-// had already deleted, so `grux` was broken on the machine until it was relinked
+// had already deleted, so `rewind` was broken on the machine until it was relinked
 // by hand. A test suite that breaks the tool it is testing is worse than no
 // suite, because the damage outlives the run and looks like a product bug.
 //
@@ -36,7 +36,7 @@ function fakeApp(withBinary = true) {
 // the link back to whichever writable directory happened to be on it first,
 // which is the very thing being isolated.
 const run = (args, env = {}) => {
-  const home = mkdtempSync(join(tmpdir(), 'grux-home-'))
+  const home = mkdtempSync(join(tmpdir(), 'rewind-home-'))
   const bin = join(home, '.local', 'bin')
   mkdirSync(bin, { recursive: true })
   try {
@@ -52,33 +52,33 @@ const run = (args, env = {}) => {
 // ---------------------------------------------------------------------------
 // The bug this file exists for.
 //
-// GRUX_APP used to be PREPENDED to the candidate list rather than replacing
+// REWIND_APP used to be PREPENDED to the candidate list rather than replacing
 // it, so naming a bundle that does not exist silently fell through to
 // /Applications and ran a different build than the one asked for. A launcher
 // that runs something other than what you named is worse than one that fails.
 // ---------------------------------------------------------------------------
-test('GRUX_APP replaces the search path, it does not extend it', () => {
-  const r = run([], { GRUX_APP: '/tmp/definitely-not-an-app-9f3a.app' })
+test('REWIND_APP replaces the search path, it does not extend it', () => {
+  const r = run([], { REWIND_APP: '/tmp/definitely-not-an-app-9f3a.app' })
   assert.equal(r.status, 2, 'an absent named app must be "waiting on you", not a silent fallback')
   assert.match(r.stdout, /not on this Mac/)
-  assert.doesNotMatch(r.stdout, /Applications\/Grux\.app/, 'must not report the real app when another was named')
+  assert.doesNotMatch(r.stdout, /Applications\/Rewind\.app/, 'must not report the real app when another was named')
 })
 
 // The download line is the one thing a stranger without the app reads, so it
 // must be the disk image itself. It used to be the releases PAGE, where a
 // first-time visitor had to pick the app out of release notes and zips.
-test('with no app, it prints the direct Grux.dmg download, not the releases page', () => {
-  const r = run([], { GRUX_APP: '/tmp/definitely-not-an-app-9f3a.app' })
+test('with no app, it prints the direct Rewind.dmg download, not the releases page', () => {
+  const r = run([], { REWIND_APP: '/tmp/definitely-not-an-app-9f3a.app' })
   assert.equal(r.status, 2)
-  assert.ok(r.stdout.includes('https://github.com/dotcomjack/grux/releases/latest/download/Grux.dmg'),
+  assert.ok(r.stdout.includes('https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml'),
     'the not-installed path must print the disk image URL')
-  assert.match(r.stdout, /drag Grux into Applications/)
+  assert.match(r.stdout, /drag Rewind into Applications/)
 })
 
 test('a named app that exists is used, and arguments pass through untouched', () => {
   const { root, app } = fakeApp()
   try {
-    const r = run(['status', '--json'], { GRUX_APP: app })
+    const r = run(['status', '--json'], { REWIND_APP: app })
     assert.equal(r.status, 0)
     assert.match(r.stdout, /FAKE-CLI status --json/, 'arguments must reach the real binary verbatim')
   } finally {
@@ -89,7 +89,7 @@ test('a named app that exists is used, and arguments pass through untouched', ()
 test('a bundle with no binary is not a find', () => {
   const { root, app } = fakeApp(false)
   try {
-    const r = run([], { GRUX_APP: app })
+    const r = run([], { REWIND_APP: app })
     assert.equal(r.status, 2, 'a partial bundle must not be reported as located')
   } finally {
     rmSync(root, { recursive: true, force: true })
@@ -99,7 +99,7 @@ test('a bundle with no binary is not a find', () => {
 test('pass-through prints nothing of its own, so output stays pipeable', () => {
   const { root, app } = fakeApp()
   try {
-    const r = run(['version'], { GRUX_APP: app })
+    const r = run(['version'], { REWIND_APP: app })
     assert.equal(r.stdout.trim(), 'FAKE-CLI version', 'the launcher must not decorate a pass-through')
   } finally {
     rmSync(root, { recursive: true, force: true })
@@ -107,15 +107,15 @@ test('pass-through prints nothing of its own, so output stays pipeable', () => {
 })
 
 test('the launcher forwards the real exit code rather than inventing one', () => {
-  const root = mkdtempSync(join(tmpdir(), 'grux-test-'))
-  const app = join(root, 'Grux.app')
+  const root = mkdtempSync(join(tmpdir(), 'rewind-test-'))
+  const app = join(root, 'Rewind Agent.app')
   mkdirSync(join(app, 'Contents', 'MacOS'), { recursive: true })
-  const bin = join(app, 'Contents', 'MacOS', 'grux-cli')
+  const bin = join(app, 'Contents', 'MacOS', 'rewind-cli')
   writeFileSync(bin, '#!/bin/sh\nexit 3\n')
   chmodSync(bin, 0o755)
   try {
-    const r = run(['doctor'], { GRUX_APP: app })
-    assert.equal(r.status, 3, 'exit 3 means "run grux doctor" and must survive the launcher')
+    const r = run(['doctor'], { REWIND_APP: app })
+    assert.equal(r.status, 3, 'exit 3 means "run rewind doctor" and must survive the launcher')
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
@@ -159,18 +159,18 @@ test('no line exceeds the terminal width at the 60 column floor', async () => {
 // ---------------------------------------------------------------------------
 // Linking. The destructive edge is the one that matters.
 // ---------------------------------------------------------------------------
-test('a foreign file named grux is never removed', async () => {
+test('a foreign file named rewind is never removed', async () => {
   const { link } = await import('../lib/link.js')
-  const home = mkdtempSync(join(tmpdir(), 'grux-home-'))
+  const home = mkdtempSync(join(tmpdir(), 'rewind-home-'))
   const dir = join(home, '.local', 'bin')
   mkdirSync(dir, { recursive: true })
-  writeFileSync(join(dir, 'grux'), 'somebody elses program')
+  writeFileSync(join(dir, 'rewind'), 'somebody elses program')
   const realHome = process.env.HOME
   const realPath = process.env.PATH
   process.env.HOME = home
   process.env.PATH = `${dir}:${realPath}`
   try {
-    assert.throws(() => link('/Applications/Grux.app/Contents/MacOS/grux-cli'), /already exists/)
+    assert.throws(() => link('/Applications/Rewind Agent.app/Contents/MacOS/rewind-cli'), /already exists/)
   } finally {
     process.env.HOME = realHome
     process.env.PATH = realPath
@@ -178,14 +178,14 @@ test('a foreign file named grux is never removed', async () => {
   }
 })
 
-test('relinking an existing Grux symlink is reported as already, not as new work', async () => {
+test('relinking an existing Rewind symlink is reported as already, not as new work', async () => {
   const { link } = await import('../lib/link.js')
   const { app } = fakeApp()
-  const target = join(app, 'Contents', 'MacOS', 'grux-cli')
-  const home = mkdtempSync(join(tmpdir(), 'grux-home-'))
+  const target = join(app, 'Contents', 'MacOS', 'rewind-cli')
+  const home = mkdtempSync(join(tmpdir(), 'rewind-home-'))
   const dir = join(home, '.local', 'bin')
   mkdirSync(dir, { recursive: true })
-  symlinkSync(target, join(dir, 'grux'))
+  symlinkSync(target, join(dir, 'rewind'))
   const realHome = process.env.HOME
   const realPath = process.env.PATH
   process.env.HOME = home

@@ -11,14 +11,14 @@
 # type or an example, with no value attached.
 
 # let key: P256.Signing.PrivateKey   (a Swift type declaration)
-18c7ddb3b8cf28662a0f13b4eeaa0fe885ff669e:Grux-Mac/Sources/Grux/Empire/ASCStateMonitor.swift:generic-api-key:298
+18c7ddb3b8cf28662a0f13b4eeaa0fe885ff669e:Rewind-Mac/Sources/Rewind/Empire/ASCStateMonitor.swift:generic-api-key:298
 
 # let privateKey: Curve25519.KeyAgreement.PrivateKey   (a struct property declaration)
-18c7ddb3b8cf28662a0f13b4eeaa0fe885ff669e:Grux-Mac/Sources/Grux/iPhone/PhoneCrypto.swift:generic-api-key:193
+18c7ddb3b8cf28662a0f13b4eeaa0fe885ff669e:Rewind-Mac/Sources/Rewind/iPhone/PhoneCrypto.swift:generic-api-key:193
 
 # A doc comment using DB_PASSWORD=p=ssw0rd123456 to explain why the redactor must not
 # stop at an equals sign. The value is invented for the comment.
-18c7ddb3b8cf28662a0f13b4eeaa0fe885ff669e:Grux-Mac/Sources/GruxShellCore/ShellOutputGuard.swift:generic-api-key:163
+18c7ddb3b8cf28662a0f13b4eeaa0fe885ff669e:Rewind-Mac/Sources/RewindShellCore/ShellOutputGuard.swift:generic-api-key:163
 
 # let privateKey: Curve25519.KeyAgreement.PrivateKey   (a struct property declaration)
-18c7ddb3b8cf28662a0f13b4eeaa0fe885ff669e:GruxPhone/GruxPhone/PhoneCrypto.swift:generic-api-key:128
+18c7ddb3b8cf28662a0f13b4eeaa0fe885ff669e:RewindPhone/RewindPhone/PhoneCrypto.swift:generic-api-key:128

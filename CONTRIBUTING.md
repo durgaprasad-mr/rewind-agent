@@ -1,4 +1,4 @@
-# Contributing to Grux
+# Contributing to Rewind
 
 Pull requests are welcome. This document is short on purpose, but the rules below
 are enforced by tests rather than by review, so reading it first will save you a
@@ -8,7 +8,7 @@ round trip.
 
 ```sh
 git clone https://github.com/dotcomjack/grux.git
-cd grux/Grux-Mac
+cd rewind/Rewind-Mac
 swift build
 swift test
 ```
@@ -25,11 +25,11 @@ accessibility tree and post real events, so the test host itself must be trusted
 Asking an untrusted host, even the non-prompting way, raises the macOS "would like
 to control this computer" dialog. No automated run turns them on, by design. To run
 them, add the test host (`xctest`, or Xcode's test runner) in System Settings,
-Privacy and Security, Accessibility, then run the suite with `GRUX_LIVE_AX_TESTS=1`
+Privacy and Security, Accessibility, then run the suite with `REWIND_LIVE_AX_TESTS=1`
 in its environment:
 
 ```sh
-GRUX_LIVE_AX_TESTS=1 swift test
+REWIND_LIVE_AX_TESTS=1 swift test
 ```
 
 Without it they report as skipped, with the reason.
@@ -40,7 +40,7 @@ These fail CI, so it is cheaper to know them now.
 
 ### 1. The setup contract is frozen
 
-`Grux-Mac/docs/` holds a contract describing every credential, permission,
+`Rewind-Mac/docs/` holds a contract describing every credential, permission,
 endpoint and setup step the app can require, and `scripts/check-contract.py`
 fails if any of it changes meaning.
 
@@ -54,7 +54,7 @@ precedent to copy. An amendment needs to say what changed, and why the old entry
 was wrong.
 
 ```sh
-python3 Grux-Mac/scripts/check-contract.py
+python3 Rewind-Mac/scripts/check-contract.py
 ```
 
 ### 2. No em dashes or en dashes, anywhere

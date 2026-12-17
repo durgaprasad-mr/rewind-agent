@@ -40,8 +40,8 @@ secrets.json
 credentials.json
 
 # Ignore compiled app bundle (derived from ./build.sh, not source of truth)
-Grux-Mac/build/
-GruxGlasses/build/
+Rewind-Mac/build/
+RewindGlasses/build/
 
 # Cloudflare Wrangler build cache + account state (regenerated on every
 # deploy, not source of truth, contains workspace-scoped account ids).

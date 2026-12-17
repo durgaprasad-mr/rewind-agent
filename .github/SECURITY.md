@@ -15,7 +15,7 @@ be patient rather than assuming silence means the report was ignored.
 
 ## Scope
 
-Grux is a local application with no hosted backend, so most of the interesting
+Rewind is a local application with no hosted backend, so most of the interesting
 surface is on the user's own machine. Reports that are particularly welcome:
 
 - A path from model output to a filesystem read or write that escapes the
@@ -29,12 +29,12 @@ surface is on the user's own machine. Reports that are particularly welcome:
 Out of scope: anything that requires physical access to an unlocked Mac, anything
 that requires the user to install a modified build, and anything that depends on
 the operating system already being compromised. These are documented as
-non-defences in [the full threat model](../Grux-Mac/SECURITY.md), section 8.
+non-defences in [the full threat model](../Rewind-Mac/SECURITY.md), section 8.
 
 ## The full threat model
 
-[`Grux-Mac/SECURITY.md`](../Grux-Mac/SECURITY.md) is the canonical document. It
+[`Rewind-Mac/SECURITY.md`](../Rewind-Mac/SECURITY.md) is the canonical document. It
 covers the architecture, the layered controls with file and line anchors, the
 allowlist and denylist, rate limits, the audit log format, key rotation, and an
-explicit section on what Grux does **not** protect you from. Read section 8 before
+explicit section on what Rewind does **not** protect you from. Read section 8 before
 reporting, in case what you found is already documented as a known limit.

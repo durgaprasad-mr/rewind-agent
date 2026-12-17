@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest something Grux should do
+description: Suggest something Rewind should do
 labels: [enhancement]
 body:
   - type: textarea
@@ -8,7 +8,7 @@ body:
       label: What are you trying to do
       description: >
         The problem, not the solution. What you are trying to get done and where
-        Grux currently gets in the way.
+        Rewind currently gets in the way.
     validations:
       required: true
 

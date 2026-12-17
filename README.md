@@ -5,7 +5,7 @@
 [![Build](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml/badge.svg?branch=main)](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml)
 [![Version 3.5.0](https://img.shields.io/badge/version-3.5.0-586B98)](#whats-new-in-350)
 [![macOS 14+ Apple silicon](https://img.shields.io/badge/macOS-14%2B%20Apple%20silicon-303E60)](#requirements)
-[![Swift](https://img.shields.io/badge/native-Swift-F05138)](Grux-Mac/Package.swift)
+[![Swift](https://img.shields.io/badge/native-Swift-F05138)](Rewind-Mac/Package.swift)
 [![Python 3.10+](https://img.shields.io/badge/studio-Python%203.10%2B-3776AB)](Companion/README.md)
 [![MIT license](https://img.shields.io/badge/license-MIT-42705B)](LICENSE)
 [![Local models](https://img.shields.io/badge/models-Ollama-7D64AC)](#local-models-and-media-setup)
@@ -113,7 +113,7 @@ An example prompt for the light visual style is: “A white desktop workspace, s
 | Component | Requirements |
 | --- | --- |
 | Native app | Apple silicon Mac, macOS 14 or newer |
-| Local chat | Ollama running locally and an installed model; Grux Local requires Ollama 0.40.8 or newer |
+| Local chat | Current Ollama running locally and an installed model |
 | Browser companion / Media Studio | Python 3.10 or newer and a browser; Python is required even when launched from the native app |
 | Image generation | Local ComfyUI and an SD 1.5 or SDXL-compatible checkpoint |
 | Short-video generation | Local ComfyUI, the Wan 2.1 model files below, and sufficient memory for the workflow |
@@ -130,7 +130,7 @@ The current native build targets arm64. Model files are downloaded separately an
 
 CI builds are ad-hoc signed, not Developer ID notarized releases. If macOS blocks a build you have inspected and trust, use its **Privacy & Security → Open Anyway** flow. For your own distributable build, use Developer ID signing and notarization.
 
-**Existing installations.** Quit Grux before opening Rewind Agent. The apps share the application identifier and native data paths for upgrade compatibility. Back up existing native data before switching; running both together is not supported as an isolated side-by-side setup.
+**Independent installation.** Rewind uses its own app identifier, Keychain service, URL scheme, and native data directories. Earlier builds used shared locations; this build starts a separate native workspace and does not copy or delete that older data. Set up accounts and permissions again. The browser companion keeps its existing workspace database.
 
 ## First run
 
@@ -150,17 +150,11 @@ The companion starts with sample files and a pending proposal. For a new empty w
 Install [Ollama for macOS](https://ollama.com/download/mac), start it, and pull a model:
 
 ```sh
-ollama pull gruxai.com/grux/grux-local:2b
+ollama pull llama3.2:3b
 ollama list
 ```
 
-| Model tag | Model card's suggested Mac memory | Notes |
-| --- | --- | --- |
-| `gruxai.com/grux/grux-local:2b` | 8 GB | Text only; do not use it for image attachments |
-| `gruxai.com/grux/grux-local:4b` | 16 GB or more | Larger local model |
-| `gruxai.com/grux/grux-local:9b` | 24 GB or more | More memory required |
-
-These are model-card recommendations, not new performance measurements for Rewind. Context length, other running applications, and image/video models also use memory. [Model tags, limitations, and published measurements](https://github.com/dotcomjack/grux-local)
+`llama3.2:3b` is a small text-model starting point already supported by the app. You can choose another installed Ollama model in Settings. Model quality, tool support, and memory use vary; larger models and longer contexts need more memory. Rewind does not require a proprietary model or a model hosted by this project.
 
 In the native app, configure **Settings → Models → Offline mode (local model)** and select the model. In the companion, select it after **Refresh models**. The companion connects to Ollama at `127.0.0.1:11434` by default. For local-only Ollama operation, configure the Ollama process with `OLLAMA_NO_CLOUD=1` and use an installed local model.
 
@@ -210,15 +204,15 @@ Native shell snapshots are separate from companion snapshots. The native shell u
 
 ## The command line
 
-The native CLI is bundled inside the app. Its executable retains the compatibility name `grux-cli`:
+The native CLI is bundled inside the app. Its executable is `rewind-cli`:
 
 ```sh
-"/Applications/Rewind Agent.app/Contents/MacOS/grux-cli" status --json
-"/Applications/Rewind Agent.app/Contents/MacOS/grux-cli" doctor
-"/Applications/Rewind Agent.app/Contents/MacOS/grux-cli" setup
+"/Applications/Rewind Agent.app/Contents/MacOS/rewind-cli" status --json
+"/Applications/Rewind Agent.app/Contents/MacOS/rewind-cli" doctor
+"/Applications/Rewind Agent.app/Contents/MacOS/rewind-cli" setup
 ```
 
-Use `status` to inspect configuration, `doctor` to diagnose missing setup, and `setup` for onboarding. The CLI also provides an MCP bridge and commands for the native tool surfaces. [Command grammar and availability](Grux-Mac/docs/cli-grammar.md)
+Use `status` to inspect configuration, `doctor` to diagnose missing setup, and `setup` for onboarding. The CLI also provides an MCP bridge and commands for the native tool surfaces. [Command grammar and availability](Rewind-Mac/docs/cli-grammar.md)
 
 For the browser companion, run from source or build its portable Python archive:
 
@@ -246,13 +240,13 @@ Rewind Agent.app (Swift / SwiftUI)
 
 | Data | Location or lifetime |
 | --- | --- |
-| Native app data and file audit log | Existing `~/Library/Application Support/Grux/` paths |
-| Native credentials | macOS Keychain under the existing `com.gruxai.grux` service |
+| Native app data and file audit log | `~/Library/Application Support/Rewind/` and `~/.rewind/` |
+| Native credentials | macOS Keychain under the `io.github.durgaprasadmr.rewind` service |
 | Companion files, proposals, snapshots, and review log | `~/.rewind-workbench/workspace.sqlite3`, or the path passed with `--database` |
 | Companion conversation | Current browser session |
 | Generated images and videos | Local ComfyUI output directory |
 
-The companion listens on loopback by default. Native source module names, identifiers, and CLI names remain compatible with the existing codebase.
+The companion listens on loopback by default. Native modules, command names, and local service identifiers use the Rewind namespace.
 
 ## Permissions and privacy
 
@@ -272,7 +266,7 @@ Enable the permissions needed for the native features you use. Nine permissions 
 
 With an installed local model, chat inference runs in Ollama. When you select a hosted provider, that provider receives the content sent to it. Native mail, research, weather, and other integrations may contact their own services. Focus log sends screenshots to Anthropic when enabled; optional wake-word and ElevenLabs speech features also use external services. Meeting transcription uses on-device WhisperKit.
 
-The native app is not App Sandbox restricted. Its file and shell protections are implemented in the application, and different automation routes have different limits. The file reader applies root allowlists, sensitive-path denials, size limits, secret scanning, and an audit log. Those file-reader checks do not give every shell or agent execution route the same restrictions. The full [security model](Grux-Mac/SECURITY.md) documents these boundaries.
+The native app is not App Sandbox restricted. Its file and shell protections are implemented in the application, and different automation routes have different limits. The file reader applies root allowlists, sensitive-path denials, size limits, secret scanning, and an audit log. Those file-reader checks do not give every shell or agent execution route the same restrictions. The full [security model](Rewind-Mac/SECURITY.md) documents these boundaries.
 
 ## Build from source
 
@@ -307,7 +301,7 @@ python3 -m unittest -v test_agent test_media
 For the native suite, run on a configured Mac from the repository root:
 
 ```sh
-cd Grux-Mac
+cd Rewind-Mac
 swift test
 python3 scripts/check-contract.py
 ```
@@ -348,10 +342,10 @@ Before distributing a native release, test first-run setup, a local chat turn, s
 ## Repository layout
 
 ```text
-Grux-Mac/                 Native Swift package and compatibility modules
-  Sources/Grux/           Mac app, Command Panel, and Studio launcher
-  Sources/GruxShellCore/  Shell sessions, gates, and snapshot storage
-  Sources/GruxAgentCore/  Agent orchestration
+Rewind-Mac/                 Native Swift package and Rewind modules
+  Sources/Rewind/           Mac app, Command Panel, and Studio launcher
+  Sources/RewindShellCore/  Shell sessions, gates, and snapshot storage
+  Sources/RewindAgentCore/  Agent orchestration
   Tests/                  Native test suites
   docs/                   CLI grammar, contracts, and feature documentation
 Companion/                Python workspace and Media Studio
@@ -359,7 +353,7 @@ Companion/                Python workspace and Media Studio
   static/                 Browser interface and recorded media
   test_agent.py           Local-agent tests
   test_media.py           Media workflow tests
-GruxPhone/                Existing experimental iOS companion source
+RewindPhone/                Existing experimental iOS companion source
 scripts/build-macos.sh    Rewind app packaging and signing
 .github/workflows/        Companion checks and native CI build
 docs/rewind-proof/        Recorded local-model and restore evidence

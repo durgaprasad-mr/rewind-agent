@@ -9,10 +9,10 @@ An open-source local AI workbench for macOS. Chat with an Ollama model, select w
 Requirements for the local agent are Python 3.10 or newer and [Ollama for macOS](https://ollama.com/download/mac). Start Ollama and pull a local model, for example:
 
 ```sh
-ollama pull gruxai.com/grux/grux-local:2b
+ollama pull llama3.2:3b
 ```
 
-The [Grux Local model card](https://github.com/dotcomjack/grux-local) lists the supported Apple silicon models and memory tiers. For offline inference, use an installed model and configure Ollama with `OLLAMA_NO_CLOUD=1`. The Workbench connects to Ollama over loopback on port 11434 by default. Use `--ollama-port` if you changed the port.
+Choose an Ollama model that fits your available memory. For offline inference, use an installed model and configure Ollama with `OLLAMA_NO_CLOUD=1`. The Workbench connects to Ollama over loopback on port 11434 by default. Use `--ollama-port` if you changed the port.
 
 From this repository, open the Workbench in your default browser:
 

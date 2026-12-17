@@ -1,6 +1,6 @@
 # Governance
 
-Grux is maintained by one person. This document says so plainly, describes how
+Rewind is maintained by one person. This document says so plainly, describes how
 decisions actually get made, and states what happens if that person stops. A
 governance document that describes a committee which does not exist is worse
 than none, because it is the first thing that turns out to be false.
