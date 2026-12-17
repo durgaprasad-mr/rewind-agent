@@ -7,13 +7,13 @@ round trip.
 ## Getting set up
 
 ```sh
-git clone https://github.com/dotcomjack/grux.git
-cd rewind/Rewind-Mac
+git clone https://github.com/durgaprasad-mr/rewind-agent.git
+cd rewind-agent/Rewind-Mac
 swift build
 swift test
 ```
 
-You need macOS 14 or later and the Swift 5.9 toolchain. `./build.sh` produces and
+You need macOS 14 or later and Xcode 16+ with Swift 6+. `./build.sh` produces and
 installs the actual app; see the README for signing.
 
 **`swift build` does not compile the test target.** A green build tells you
@@ -36,7 +36,7 @@ Without it they report as skipped, with the reason.
 
 ## The four rules that are enforced mechanically
 
-These fail CI, so it is cheaper to know them now.
+The native suite contains these checks; run it before submitting changes. The build workflow runs the companion tests, native packaging, and focused identity/onboarding checks.
 
 ### 1. The setup contract is frozen
 

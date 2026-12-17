@@ -9,7 +9,7 @@ body:
         into this form. Naming the credential is enough.
 
         If the issue is exploitable, close this and use
-        [private reporting](https://github.com/dotcomjack/grux/security/advisories/new)
+        [private reporting](https://github.com/durgaprasad-mr/rewind-agent/security)
         instead.
 
   - type: textarea

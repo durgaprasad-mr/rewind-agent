@@ -5,7 +5,7 @@
 
 ## What changed now
 
-`io.github.durgaprasadmr.rewind.legacyphone` became `io.github.durgaprasadmr.rewindphone`, on the operator's call, for
+`io.github.durgaprasadmr.rewindphone` became `io.github.durgaprasadmr.rewindphone`, on the operator's call, for
 the same reason the Mac app moved in August: the old prefix carries the
 original author's initials and a bundle id is permanent once strangers have
 installed it. Three occurrences: `project.yml`

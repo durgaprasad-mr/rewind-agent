@@ -16,7 +16,7 @@
 - Test floor 2653, 0 failures.
 - No em dashes and no en dashes, including in the CHANGELOG. Dollar amounts as numerals with the symbol.
 - **The MIT build carries no TypeSafe key.** It is a Definition of Done item and it is also the one mistake in this phase that cannot be taken back once a tag is public.
-- **Both bundle identifiers unchanged**: `io.github.durgaprasadmr.rewind` and `io.github.durgaprasadmr.rewind.legacyphone`.
+- **Both bundle identifiers unchanged**: `io.github.durgaprasadmr.rewind` and `io.github.durgaprasadmr.rewindphone`.
 - Session ids stay off public surfaces. Older commits carry `Claude-Session:` trailers, so making anything public means stripping history first, and that is a separate decision that has not been made.
 - **Publishing waits for one word.** Staging a release is free. Pushing a tag, cutting a GitHub release, and `npm publish` are not.
 

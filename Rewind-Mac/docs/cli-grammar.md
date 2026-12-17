@@ -1,16 +1,33 @@
-# The Rewind CLI grammar
+# Rewind Agent command line
 
-Status: SHIPPED in 1.2.0. 45 of the 48 commands below are implemented and in the
-release; the three that are not are called out where they appear. This began as a
-specification written before any of it existed, and the header that used to sit here said
-so in strong terms, including that the repository was private and none of these command
-names were public. Both of those stopped being true when 1.2.1 was published.
+The native app includes `rewind-cli`. Use it to inspect setup, diagnose missing permissions, configure models, and drive the app's tools.
 
-An interactive prototype of `rewind setup` is kept at `prototypes/cli-onboarding.html`. It
-is a prototype of the design, not the implementation.
+## Quick start
 
-Read `docs/contract.md` first. The capability vocabulary is closed and this document
-invents none of it.
+```sh
+"/Applications/Rewind Agent.app/Contents/MacOS/rewind-cli" status --json
+"/Applications/Rewind Agent.app/Contents/MacOS/rewind-cli" doctor
+"/Applications/Rewind Agent.app/Contents/MacOS/rewind-cli" setup
+"/Applications/Rewind Agent.app/Contents/MacOS/rewind-cli" --help
+```
+
+The optional local Node launcher can link this executable as `rewind`; see [launcher setup](../../npm/README.md). All `rewind` examples below refer to that command. You can substitute the quoted full executable path instead.
+
+Read commands use Rewind's local state. Writes requiring the app use its control socket. Rewind stores native state under `~/.rewind/` and `~/Library/Application Support/Rewind/`. Its Keychain service is `io.github.durgaprasadmr.rewind`.
+
+| Task | Command |
+| --- | --- |
+| Check configuration | `rewind status --json` |
+| Diagnose setup | `rewind doctor` |
+| Explain a feature's requirements | `rewind why <feature>` |
+| Inspect approvals | `rewind approvals --help` |
+| Inspect model commands | `rewind model --help` |
+| Inspect shell controls | `rewind shell --help` |
+| Inspect the MCP bridge | `rewind serve --help` |
+
+Exit codes are `0` for success, `1` for failure, `2` when a user action is required, and `3` when setup needs diagnosis. Shell commands can change files; review the gates described below before using unattended modes.
+
+The rest of this document specifies the command interface, including commands explicitly marked as planned. Use `--help` on your installed build to see its registered commands.
 
 ---
 
@@ -269,7 +286,7 @@ These are ordered. Each one blocks the ones under it.
    permissions flow per signed bundle id. **Unverified for Rewind specifically.** Build a
    trivial signed helper, call `CGRequestScreenCaptureAccess()` from a Terminal invocation,
    and read which bundle id appears in System Settings. If it holds, the CLI never grants
-   anything: it hands the queue to `Rewind.app`, which asks under its own signature, and the
+   anything: it hands the queue to `Rewind Agent.app`, which asks under its own signature, and the
    GRANT screen says so out loud because a person watching a dialog arrive from a different
    application deserves the reason.
 2. **Give a feature an off state.** `CapabilityGate` renders four states and none of them

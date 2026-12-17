@@ -201,7 +201,7 @@ plus `ScreenCapturer.shared.hasPermission()` called independently at
 ### 2.2 One probe per class, and only one
 
 **Class `key`.** Resolved from Keychain only, per contract 2.4. `KeychainStore` already has
-the right shape: `kSecClassGenericPassword` with service `io.github.durgaprasadmr.rewind.legacy`
+the right shape: `kSecClassGenericPassword` with service `io.github.durgaprasadmr.rewind`
 (`KeychainStore.swift:80`, and documented at `KeychainStore.swift:14`; note the contract
 cites line 14, which is the comment, the code is at 80, 125, 148 and 164). A key is
 `present` when `SecItemCopyMatching` returns a non-empty value. The probe never returns the
@@ -1250,7 +1250,7 @@ Reported as instructed. Nothing here changes the specification above; two items 
 - `RewindConfig` is one `Codable` struct at `Sources/Rewind/Models.swift:563`. Its stored
   properties run from `:564` (`anthropicApiKey`) to `:629` (`offlineMode`), with `CodingKeys`
   beginning at `:631`, consistent with "roughly 67 fields".
-- Secrets have a home: service `io.github.durgaprasadmr.rewind.legacy`, `kSecClassGenericPassword`, in
+- Secrets have a home: service `io.github.durgaprasadmr.rewind`, `kSecClassGenericPassword`, in
   `Sources/Rewind/KeychainStore.swift`.
 - The focus loop transmits a JPEG at `FocusWatcher.swift:213` via `ScreenCapturer.jpegData`.
 - Redaction runs at `FocusWatcher.swift:498`, `return SecretRedactor.redact(body)`.
@@ -1273,7 +1273,7 @@ reads, so 24 is the right number for the precedence rule in contract 2.3. Worth 
 later audit does not think the count drifted.
 
 **Refinement 2: the `KeychainStore.swift:14` citation points at a comment.** Line 14 is
-`// - kSecClassGenericPassword, service io.github.durgaprasadmr.rewind.legacy, account = key name.` The code is at
+`// - kSecClassGenericPassword, service io.github.durgaprasadmr.rewind, account = key name.` The code is at
 `KeychainStore.swift:80`, `:125`, `:148` and `:164`. The fact is correct; only the line is
 imprecise, and the comment is an accurate description of the code, so this is a citation
 correction and not a behaviour correction.

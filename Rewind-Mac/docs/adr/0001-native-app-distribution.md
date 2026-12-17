@@ -14,7 +14,7 @@ Rewind is an OS-level ambient assistant. Its job is to see and act on your actua
 
 ## Decision
 
-Rewind ships as a code-signed native macOS app (Swift, Developer ID, team `<your-team-id>`) plus a native SwiftUI iOS companion (`io.github.durgaprasadmr.rewind.legacyphone`). There is no Docker image, no GPU server deployment, and no hosted multi-tenant variant. Server-style deployment is explicitly out of scope.
+Rewind ships as a code-signed native macOS app (Swift, Developer ID, team `<your-team-id>`) plus a native SwiftUI iOS companion (`io.github.durgaprasadmr.rewindphone`). There is no Docker image, no GPU server deployment, and no hosted multi-tenant variant. Server-style deployment is explicitly out of scope.
 
 ## Why native is correct here
 

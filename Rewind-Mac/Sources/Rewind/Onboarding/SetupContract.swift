@@ -168,7 +168,7 @@ enum SetupRequirement: String, CaseIterable, Identifiable {
         case .permNotifications:
             return "Allow notifications so Rewind can nudge you. Open System Settings, Notifications, Rewind AI, and turn them on."
         case .permSystemAudio:
-            return "Rewind needs system audio to transcribe meetings. In System Settings, Privacy & Security, Screen & System Audio Recording, turn on Rewind AI."
+            return "Rewind needs system audio for meetings. In System Settings, Privacy & Security, Screen & System Audio Recording, turn on Rewind Agent."
         case .permFullDiskAccess:
             return "Rewind needs Full Disk Access to read your messages. Open System Settings, Privacy & Security, Full Disk Access, and turn on Rewind AI."
         case .endpointRegistry:
@@ -191,7 +191,7 @@ enum SetupRequirement: String, CaseIterable, Identifiable {
             // WAS "Connect the social accounts you want Rewind to watch in Settings.", which
             // named a Settings screen that does not exist. Social Ops talks to a service you
             // run, and the only thing that switches it on is this file.
-            return "List your posting service, one URL per line, in ~/.rewind/social-ops-hosts.txt. Rewind reads it at launch and when the Social Ops panel opens."
+            return "List your posting service, one URL per line, in ~/.rewind/social-ops-hosts.txt. Rewind reads it at launch and when Social Ops opens."
         case .endpointSandboxRoot:
             return "Choose the folder Rewind should guard in Settings."
         case .endpointMicrosoftGraph:

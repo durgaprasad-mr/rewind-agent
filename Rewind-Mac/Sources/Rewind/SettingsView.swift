@@ -891,7 +891,7 @@ if showGeneral(9) && sectionVisible("general.permissions") {
                         Text(line).font(.caption).foregroundStyle(.secondary)
                     }
                 }
-                Link("Built by DotcomJack", destination: URL(string: "https://dotcomjack.com")!)
+                Link("Rewind Agent on GitHub", destination: URL(string: "https://github.com/durgaprasad-mr/rewind-agent")!)
                     .font(.caption)
                     .rewindLink()
                 Text("Support dir: \(Persistence.supportDir.path)")

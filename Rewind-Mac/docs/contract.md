@@ -42,7 +42,7 @@ Also confirmed, and load-bearing for section 2:
 
 - Config is a single `Codable` struct, `RewindConfig` at `Models.swift:563`, roughly 67 fields.
 - Secret storage already exists: `KeychainStore.swift:14`, `kSecClassGenericPassword`,
-  service `io.github.durgaprasadmr.rewind.legacy`.
+  service `io.github.durgaprasadmr.rewind`.
 - Environment variables are already read in 24 places, so precedence is real but informal.
 - The transmitted artifact is a JPEG, `FocusWatcher.swift:213` via `ScreenCapturer.jpegData`.
 
@@ -189,7 +189,7 @@ Granted by the operating system. Never guessed: resolved by asking the relevant 
 | `perm.calendar` | Calendar | Rewind needs Calendar access to read and create events. Open System Settings, Privacy & Security, Calendars, and turn on Rewind AI. |
 | `perm.contacts` | Contacts | Rewind needs Contacts access to match people to conversations. Open System Settings, Privacy & Security, Contacts, and turn on Rewind AI. |
 | `perm.notifications` | Notifications | Allow notifications so Rewind can nudge you. Open System Settings, Notifications, Rewind AI, and turn them on. |
-| `perm.system_audio` | System audio capture | Rewind needs system audio to transcribe meetings. In System Settings, Privacy & Security, Screen & System Audio Recording, turn on Rewind AI. |
+| `perm.system_audio` | System audio capture | Rewind needs system audio for meetings. In System Settings, Privacy & Security, Screen & System Audio Recording, turn on Rewind Agent. |
 | `perm.full_disk_access` | Full Disk Access | Rewind needs Full Disk Access to read your messages. Open System Settings, Privacy & Security, Full Disk Access, and turn on Rewind AI. |
 
 `perm.system_audio` resolves to the same Screen Recording grant as `perm.screen_recording`,
@@ -266,7 +266,7 @@ same reasoning that keeps `URLGuard.trustedLANHosts` empty in `rewind-kit`.
 | `endpoint.ollama` | Local model server | Install Ollama and start it, or point Rewind at your Ollama host in Settings. |
 | `endpoint.media_service` | Image generation service | Point Rewind at your image generation service in Settings, or use a hosted provider key instead. |
 | `endpoint.imap` | Mail server | Add a mail account in Mail: its address, its server and an app password from your provider. Set it up opens the form. |
-| `endpoint.social_accounts` | Social accounts | List your posting service, one URL per line, in ~/.rewind/social-ops-hosts.txt. Rewind reads it at launch and when the Social Ops panel opens. |
+| `endpoint.social_accounts` | Social accounts | List your posting service, one URL per line, in ~/.rewind/social-ops-hosts.txt. Rewind reads it at launch and when Social Ops opens. |
 | `endpoint.sandbox_root` | Watched folder | Choose the folder Rewind should guard in Settings. |
 | `endpoint.microsoft_graph` | Microsoft 365 mail | Add your Microsoft 365 tenant, app id and a mailbox in Settings to let Rewind read that inbox. Nothing connects until you do. |
 
@@ -334,7 +334,7 @@ Highest wins:
    Uppercase, dots to underscores. This is already how 24 sites in the tree read config, so
    the rule formalises existing behaviour rather than inventing one.
 2. **Config file.** `~/Library/Application Support/Rewind/config.json`.
-3. **Keychain.** Service `io.github.durgaprasadmr.rewind.legacy`, account equals the config key
+3. **Keychain.** Service `io.github.durgaprasadmr.rewind`, account equals the config key
    (`KeychainStore.swift:14`).
 
 Precedence is intentionally the reverse of "most secure wins", because an operator running
