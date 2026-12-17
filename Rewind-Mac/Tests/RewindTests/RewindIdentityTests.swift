@@ -21,6 +21,8 @@ final class RewindIdentityTests: XCTestCase {
     func testFirstRunAcceptsAStandardModelWithoutClaimingOwnership() throws {
         let model = try XCTUnwrap(Cookbook.catalog.first { $0.id == "llama3.2:3b" })
         XCTAssertEqual(ModelGate.recommendedLocal(model)?.id, model.id)
+        let optional = try XCTUnwrap(Cookbook.catalog.first { $0.id == "gruxai.com/grux/grux-local:4b" })
+        XCTAssertEqual(ModelGate.recommendedLocal(optional)?.id, "llama3.2:3b")
         let line = ModelGate.rewindLocalLine(model)
         XCTAssertTrue(line.contains("Ollama"))
         XCTAssertFalse(line.contains("trained for Rewind"))

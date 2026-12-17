@@ -67,12 +67,17 @@ enum ModelGate {
     /// Under a download that gave up: the same press again, which resumes.
     static let tryAgain = "Try again"
 
-    /// The headline when it is a Grux Local, the one first run recommends.
+    /// Start new installations with a standard Ollama model. Optional third-party
+    /// models remain available in the model catalogue for explicit selection.
     static func recommendedLocal(_ headline: CookbookModel?) -> CookbookModel? {
-        headline
+        guard let headline else { return nil }
+        if headline.id.hasPrefix("gruxai.com/") {
+            return Cookbook.catalog.first { $0.id == "llama3.2:3b" }
+        }
+        return headline
     }
 
-    /// The local button. It names Grux Local and its download, so the one
+    /// The local button names the selected model and its download, so the one
     /// press that fetches it is a choice made knowing what it costs.
     static func localButton(_ recommended: CookbookModel?, installed: Bool = false) -> String {
         guard let m = recommended else { return "Use a local model instead" }
@@ -80,7 +85,7 @@ enum ModelGate {
         return installed ? what : what + String(format: " (%.1f GB download)", m.diskGB)
     }
 
-    /// Under the local line: what Grux Local is, and that nothing downloads
+    /// Under the local line: where the model runs, and that nothing downloads
     /// until the button is pressed.
     static func rewindLocalLine(_ m: CookbookModel) -> String {
         "\(m.displayName) \(m.parameterLabel) is suggested for this Mac. "

@@ -12,8 +12,8 @@ final class RewindLocalFirstRunTests: XCTestCase {
 
     func test_theButtonNamesRewindLocalAndItsDownload() throws {
         let four = try entry("gruxai.com/grux/grux-local:4b")
-        XCTAssertEqual(ModelGate.recommendedLocal(four), four)
-        XCTAssertNil(ModelGate.recommendedLocal(try entry("llama3.2:3b")), "only a Grux Local is named")
+        XCTAssertEqual(ModelGate.recommendedLocal(four)?.id, "llama3.2:3b")
+        XCTAssertEqual(ModelGate.recommendedLocal(try entry("llama3.2:3b"))?.id, "llama3.2:3b")
         XCTAssertNil(ModelGate.recommendedLocal(nil))
         XCTAssertEqual(ModelGate.localButton(four), "Use Grux Local 4B, recommended for this Mac (4.3 GB download)")
         XCTAssertEqual(ModelGate.localButton(four, installed: true), "Use Grux Local 4B, recommended for this Mac")

@@ -463,8 +463,7 @@ enum Cookbook {
     static func recommended(for profile: HardwareProfile,
                             headroom: MachineLoad.Headroom,
                             ollamaVersion: String? = Cookbook.knownOllamaVersion) -> [CookbookModel] {
-        ranked(catalog.filter { !$0.id.hasPrefix("gruxai.com/") },
-               for: profile, headroom: headroom, ollamaVersion: ollamaVersion)
+        ranked(catalog, for: profile, headroom: headroom, ollamaVersion: ollamaVersion)
     }
 
     // The ordering itself, over any list, so the tie-breaks can be tested on
