@@ -72,7 +72,7 @@ test('with no app, it prints the Rewind build download page', () => {
   assert.equal(r.status, 2)
   assert.ok(r.stdout.includes('https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml'),
     'the not-installed path must print the Rewind build URL')
-  assert.match(r.stdout, /move Rewind Agent\.app into Applications/)
+  assert.match(r.stdout, /move Rewind Agent\.app into\s+Applications/)
 })
 
 test('a named app that exists is used, and arguments pass through untouched', () => {
