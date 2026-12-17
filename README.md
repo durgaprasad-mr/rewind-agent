@@ -21,7 +21,7 @@ Use Ollama for local chat, or configure a supported model provider in the native
 
 [![Rewind Agent live walkthrough: local chat, review queue, and snapshots](docs/media/rewind-agent-live.gif)](Companion/static/media/workbench-walkthrough.mp4)
 
-This recording shows the browser companion receiving a real Grux Local 2B response through Ollama, approving a sample edit, and opening the saved snapshot. Click the animation for the full MP4.
+This recording shows the browser companion receiving a real local-model response through Ollama, approving a sample edit, and opening the saved snapshot. Click the animation for the full MP4.
 
 ### A workspace built around review
 
@@ -41,7 +41,7 @@ The dashboard brings workspace activity, pending changes, and file differences t
 
 An approved change preserves the prior version. Stage a restore from Snapshots, inspect it, and approve it through the same queue.
 
-**What the media verifies.** These are captures of the running companion on Linux with Ollama 0.40.22. The video uses a seeded edit for the approval walkthrough; the separate edit screenshots and logs show a real model proposal and a byte-for-byte restore. They do not demonstrate native macOS interaction or a completed image/video generation run. [Recording details and run logs](docs/rewind-verification.md)
+Recorded in Rewind’s browser workspace on Linux with Ollama 0.40.22. The video walks through local chat and approval of a sample edit. The separate screenshots show a model-proposed edit and its snapshot. Native Mac interaction and generated image/video output are not shown in this walkthrough.
 
 ## Contents
 
@@ -60,7 +60,6 @@ An approved change preserves the prior version. Stage a restore from Snapshots, 
 - [Troubleshooting](#troubleshooting)
 - [Questions](#questions)
 - [Repository layout](#repository-layout)
-- [Technical references](#technical-references)
 - [License](#license)
 
 ## What's new in 3.5.0
@@ -95,7 +94,7 @@ The native app retains the existing Mac tool surfaces. Each feature shows its se
 | Focus log and Compare | Use the existing model-assisted workflows | An Anthropic API key |
 | Agents and Self-Upgrade | Run the existing developer and automation workflows | The Claude Code CLI with your own sign-in; experimental features have additional caveats |
 
-Local chat does not make every integration offline. Mail still connects to your mail service, web research still uses the network, and some native features require a specific provider. [Detailed native tool reference](GRUX-UPSTREAM.md#what-it-actually-does)
+Local chat does not make every integration offline. Mail still connects to your mail service, web research still uses the network, and some native features require a specific provider.
 
 ### Use the browser workspace
 
@@ -199,7 +198,7 @@ The browser companion keeps imported text in a SQLite workspace. It does not edi
 4. **Restore** by staging a previous snapshot and reviewing that proposal.
 5. **Export** approved workspace files as a ZIP, or download the activity log as JSON.
 
-If a file changes after a proposal is created, the stale proposal is prevented from overwriting the newer content. The recorded restore test compares the restored file's SHA-256 with its original content. [Edit and restore evidence](docs/rewind-proof/grux-local-edit-run.json)
+If a file changes after a proposal is created, the stale proposal is prevented from overwriting the newer content.
 
 To create an empty workspace in a separate database, run from the repository root:
 
@@ -207,7 +206,7 @@ To create an empty workspace in a separate database, run from the repository roo
 python3 Companion/app.py --empty --database ./my-workspace.sqlite3 --open
 ```
 
-Native shell snapshots are separate from companion snapshots. The native shell uses a shadow Git repository and excludes build output and dependency directories. Its gates depend on the execution route: chat shell requests use approvals, while agent workers and macro/workflow shell steps have different controls. See the [native shell and MCP behavior](GRUX-UPSTREAM.md#the-command-line) before using unattended automation.
+Native shell snapshots are separate from companion snapshots. The native shell uses a shadow Git repository and excludes build output and dependency directories. Its gates depend on the execution route: chat shell requests use approvals, while agent workers and macro/workflow shell steps have different controls. At the default guarded setting, the MCP shell tool refuses gated commands. Agent workers run without permission prompts, and macro/workflow shell steps skip the shell gates. The CLI shell asks for confirmation unless `--yes` is supplied. Snapshot restore covers tracked files; it does not undo remote actions such as a publish or deployment.
 
 ## The command line
 
@@ -273,7 +272,7 @@ Enable the permissions needed for the native features you use. Nine permissions 
 
 With an installed local model, chat inference runs in Ollama. When you select a hosted provider, that provider receives the content sent to it. Native mail, research, weather, and other integrations may contact their own services. Focus log sends screenshots to Anthropic when enabled; optional wake-word and ElevenLabs speech features also use external services. Meeting transcription uses on-device WhisperKit.
 
-The native app is not App Sandbox restricted. Its file and shell protections are implemented in the application, and different automation routes have different limits. Review the [security model](Grux-Mac/SECURITY.md) and [detailed native privacy behavior](GRUX-UPSTREAM.md#privacy-posture) for the boundaries relevant to your setup.
+The native app is not App Sandbox restricted. Its file and shell protections are implemented in the application, and different automation routes have different limits. The file reader applies root allowlists, sensitive-path denials, size limits, secret scanning, and an audit log. Those file-reader checks do not give every shell or agent execution route the same restrictions. The full [security model](Grux-Mac/SECURITY.md) documents these boundaries.
 
 ## Build from source
 
@@ -315,7 +314,7 @@ python3 scripts/check-contract.py
 
 The [build workflow](.github/workflows/build-rewind.yml) runs the companion tests and builds its archive, then builds the native arm64 app on macOS. A successful native build is not the same as a passing native test suite or an interactive Mac test; the current workflow does not run `swift test`.
 
-The [verification record](docs/rewind-verification.md) separates recorded companion behavior, source references, and the native interaction steps still needing verification. Model benchmark results belong to the linked model card and are not presented as Rewind benchmarks.
+Before distributing a native release, test first-run setup, a local chat turn, shell approval, and opening the bundled Media Studio on an Apple silicon Mac. Check an image render and a video render with the installed ComfyUI models. These interactive release checks are still outstanding; the existing recording covers the browser workspace.
 
 ## Troubleshooting
 
@@ -342,7 +341,7 @@ The [verification record](docs/rewind-verification.md) separates recorded compan
 
 **Can I use only the companion?** Yes. Run `python3 Companion/app.py --open` with Python 3.10+. Add Ollama for local chat and ComfyUI for generation. Native macOS integrations remain in the Mac app.
 
-**Are the screenshots real?** Yes. They were recorded from the running companion. The captions and verification record explain the model used, seeded versus model-generated edits, and the scope of the evidence.
+**Are the screenshots real?** Yes. They were recorded from the running companion. The captions explain which workflow each capture shows. The walkthrough includes a sample approval; the separate edit screenshots show a model-generated proposal.
 
 **Can I change or extend the app?** Yes. The Swift package includes shell, orchestration, setup, and MCP modules. The companion is Python with static browser assets. Run the relevant tests when changing either part.
 
@@ -365,14 +364,6 @@ scripts/build-macos.sh    Rewind app packaging and signing
 .github/workflows/        Companion checks and native CI build
 docs/rewind-proof/        Recorded local-model and restore evidence
 ```
-
-## Technical references
-
-- [Grux source](https://github.com/dotcomjack/grux) and the [v3.4.0 source baseline](https://github.com/dotcomjack/grux/tree/v3.4.0) for the native application extended here.
-- [Grux Local](https://github.com/dotcomjack/grux-local) for model tags, requirements, training details, and published evaluations.
-- [Native feature reference](GRUX-UPSTREAM.md) for the baseline feature catalogue and tool behavior.
-- [Companion guide](Companion/README.md) for standalone setup and media workflows.
-- [Verification record](docs/rewind-verification.md) for recordings, run logs, and remaining manual checks.
 
 ## License
 
