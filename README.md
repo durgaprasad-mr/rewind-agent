@@ -9,6 +9,22 @@
 
 Rewind Agent is an independent MIT-licensed update built from [Grux v3.4.0](https://github.com/dotcomjack/grux/releases/tag/v3.4.0), pinned at commit `d0fbafeb7023939836190eb4d7d6e00a3e14c08d`. It carries forward the native macOS agent, local model support, command approvals, file snapshots, voice and meeting tools, and the Grux CLI. The original [Grux documentation](GRUX-UPSTREAM.md) describes the upstream capabilities. The upstream workspace-specific assistant settings are omitted. The original CI definition is retained for reference, and this fork uses its own hosted build workflow.
 
+## Live demo and screenshots
+
+[![Animated walkthrough of Rewind Agent receiving a local reply and saving a snapshot](docs/media/rewind-agent-live.gif)](Companion/static/media/workbench-walkthrough.mp4)
+
+The live recording shows the browser companion using Grux Local 2B through Ollama, then approving a sample edit and opening its snapshot. [Watch the full MP4](Companion/static/media/workbench-walkthrough.mp4) · [Read the verification notes](docs/rewind-verification.md)
+
+### Dashboard
+
+![Rewind Agent dashboard with a dark navigation rail, pastel activity cards, and a side-by-side review queue and diff](Companion/static/media/review-queue.png)
+
+### Local chat and edit review
+
+| Grux Local 2B reply | Model-proposed edit awaiting approval |
+| --- | --- |
+| [![The local agent summarizes selected launch notes](Companion/static/media/local-agent.png)](Companion/static/media/local-agent.png) | [![Line-by-line preview of the model's proposed checklist edit](docs/rewind-proof/grux-local-edit-review.png)](docs/rewind-proof/grux-local-edit-review.png) |
+
 ## What changed
 
 - **Media Studio** opens from the native Command Panel, the menu-bar menu, or **Studio → Open Media Studio**. It launches the bundled Python companion on loopback and opens the local workspace in your browser.
@@ -37,8 +53,6 @@ ollama pull gruxai.com/grux/grux-local:2b
 ```
 
 The upstream model card recommends the 2B for 8 GB Macs, the 4B for 16 GB and up, and the 9B for 24 GB and up. In the companion, refresh **Ollama model** to choose any installed tag. For Media Studio, start [ComfyUI](https://docs.comfy.org/installation/desktop/macos) on port 8188 and install an image checkpoint or the listed Wan video models. For the companion’s local chat, start [Ollama](https://ollama.com/download/mac) and install a local model. See the [companion setup guide](Companion/README.md) for details and alternate ports.
-
-[Verification and screenshots](docs/rewind-verification.md) · [Live companion demo](Companion/static/media/workbench-walkthrough.mp4)
 
 ## License
 
