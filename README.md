@@ -1,65 +1,379 @@
 # Rewind Agent 3.5.0
 
+**An open-source AI agent for Apple silicon Macs, with local chat, native Mac tools, reviewable file edits, and a local image and video studio.**
+
 [![Build](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml/badge.svg?branch=main)](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml)
 [![Version 3.5.0](https://img.shields.io/badge/version-3.5.0-586B98)](#whats-new-in-350)
-[![macOS 14+ Apple silicon](https://img.shields.io/badge/macOS-14%2B%20Apple%20silicon-303E60)](#install)
+[![macOS 14+ Apple silicon](https://img.shields.io/badge/macOS-14%2B%20Apple%20silicon-303E60)](#requirements)
+[![Swift](https://img.shields.io/badge/native-Swift-F05138)](Grux-Mac/Package.swift)
+[![Python 3.10+](https://img.shields.io/badge/studio-Python%203.10%2B-3776AB)](Companion/README.md)
 [![MIT license](https://img.shields.io/badge/license-MIT-42705B)](LICENSE)
-[![Local models](https://img.shields.io/badge/models-local-7D64AC)](#local-models-and-media-setup)
-[![Live demo](https://img.shields.io/badge/demo-live-426F9E)](#live-demo-and-screenshots)
+[![Local models](https://img.shields.io/badge/models-Ollama-7D64AC)](#local-models-and-media-setup)
+[![Live demo](https://img.shields.io/badge/demo-watch-426F9E)](#live-demo-and-screenshots)
 
-Rewind Agent is a local AI agent for Apple silicon Macs. Chat with a model on your Mac, review proposed shell commands and workspace edits, and restore earlier file versions. Version 3.5.0 adds a Media Studio for rendering images and short videos from prompts.
+Ask about your work, inspect the actions an agent proposes, and keep a way back when files change. The native app brings chat, shell sessions, approvals, meetings, and Mac integrations into a Command Panel. The bundled browser companion adds a light workspace for file review, snapshots, and local image and video generation.
 
-## What's new in 3.5.0
+Use Ollama for local chat, or configure a supported model provider in the native app. Media Studio connects to ComfyUI running on your machine. You choose the model, the services, and which capabilities to enable.
 
-- **Media Studio.** Open it from the Command Panel, menu bar, or **Studio → Open Media Studio**. The app starts its bundled Python companion locally and opens it in your browser.
-- **Image and video generation.** Choose a prompt, aspect ratio, and optional seed. Local ComfyUI renders PNGs and short MP4s with job status, previews, and downloads.
-- **File-aware chat.** Select workspace files for context, ask a local model about them, and send proposed changes to the review queue. Approving an edit creates a restorable snapshot.
-- **Native macOS tools.** Use the Command Panel and CLI for shell approvals, voice input, meeting tools, and the existing macOS integrations. [Native tool reference](GRUX-UPSTREAM.md)
+**[Get a Mac build](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml) · [Build from source](#build-from-source) · [Watch the video](Companion/static/media/workbench-walkthrough.mp4)**
 
 ## Live demo and screenshots
 
-[![Live walkthrough of a local reply, review queue, and saved snapshot](docs/media/rewind-agent-live.gif)](Companion/static/media/workbench-walkthrough.mp4)
+[![Rewind Agent live walkthrough: local chat, review queue, and snapshots](docs/media/rewind-agent-live.gif)](Companion/static/media/workbench-walkthrough.mp4)
 
-The recording shows the browser companion receiving a real Grux Local 2B reply through Ollama, approving a sample edit, and opening its snapshot. [Watch the full MP4](Companion/static/media/workbench-walkthrough.mp4) · [See the test evidence](docs/rewind-verification.md)
+This recording shows the browser companion receiving a real Grux Local 2B response through Ollama, approving a sample edit, and opening the saved snapshot. Click the animation for the full MP4.
 
-### Dashboard
+### A workspace built around review
 
-![Rewind Agent dashboard with workspace activity, status cards, review queue, and diff preview](Companion/static/media/review-queue.png)
+![Light dashboard with activity, summary cards, pending edits, and a diff preview](Companion/static/media/review-queue.png)
 
-### Local chat and edit review
+The dashboard brings workspace activity, pending changes, and file differences together. Open a proposal to inspect the unified diff before applying or rejecting it.
 
-| Local model reply | Proposed edit awaiting approval |
+### Local chat and model-proposed changes
+
+| Ask about selected files | Review a proposed edit |
 | --- | --- |
-| [![The local agent summarizes selected launch notes](Companion/static/media/local-agent.png)](Companion/static/media/local-agent.png) | [![Line-by-line preview of a model-proposed edit](docs/rewind-proof/grux-local-edit-review.png)](docs/rewind-proof/grux-local-edit-review.png) |
+| [![A real local model reply about selected launch notes](Companion/static/media/local-agent.png)](Companion/static/media/local-agent.png) | [![A model-proposed checklist edit awaiting approval](docs/rewind-proof/grux-local-edit-review.png)](docs/rewind-proof/grux-local-edit-review.png) |
+
+### Keep a way back
+
+![Saved snapshot after approving a model-proposed edit](docs/rewind-proof/grux-local-edit-snapshot.png)
+
+An approved change preserves the prior version. Stage a restore from Snapshots, inspect it, and approve it through the same queue.
+
+**What the media verifies.** These are captures of the running companion on Linux with Ollama 0.40.22. The video uses a seeded edit for the approval walkthrough; the separate edit screenshots and logs show a real model proposal and a byte-for-byte restore. They do not demonstrate native macOS interaction or a completed image/video generation run. [Recording details and run logs](docs/rewind-verification.md)
+
+## Contents
+
+- [What's new in 3.5.0](#whats-new-in-350)
+- [What you can do](#what-you-can-do)
+- [Requirements](#requirements)
+- [Install](#install)
+- [First run](#first-run)
+- [Local models and media setup](#local-models-and-media-setup)
+- [Review, approve, and restore](#review-approve-and-restore)
+- [The command line](#the-command-line)
+- [Architecture and data storage](#architecture-and-data-storage)
+- [Permissions and privacy](#permissions-and-privacy)
+- [Build from source](#build-from-source)
+- [Tests and verification](#tests-and-verification)
+- [Troubleshooting](#troubleshooting)
+- [Questions](#questions)
+- [Repository layout](#repository-layout)
+- [Technical references](#technical-references)
+- [License](#license)
+
+## What's new in 3.5.0
+
+This version extends the native Mac app with a bundled Python companion and a light dashboard for review and media work.
+
+| Addition | How you use it |
+| --- | --- |
+| Integrated Media Studio launcher | Open it from the Command Panel, menu bar, or **Studio → Open Media Studio**. The native app starts the companion and opens its local address in your browser. |
+| File-aware local chat | Choose an installed Ollama model and up to eight workspace files, then ask a question or request a proposed edit. |
+| Review queue | Inspect additions, edits, and removals as unified diffs; approve or reject each proposal. |
+| Snapshots and restore | Preserve previous content when applying a change and stage a restore when needed. |
+| Image and short-video generation | Submit prompts to local ComfyUI, follow job status, preview results, and download PNGs or MP4s. |
+| Workspace history and export | Inspect activity over 7 or 30 days, export approved files as a ZIP, and download the audit log as JSON. |
+
+The native Swift application and the Python companion have separate workspaces and storage. Opening Media Studio does not automatically import your native project files.
+
+## What you can do
+
+### Work from the native Command Panel
+
+The native app retains the existing Mac tool surfaces. Each feature shows its setup needs, and experimental surfaces retain their Labs/BETA labels.
+
+| Capability | What it is for | Setup to expect |
+| --- | --- | --- |
+| Chat and local models | Talk to a model and use the app's tools | Ollama, an Anthropic key, or a configured OpenAI-compatible endpoint |
+| Shell and approvals | Run project commands, inspect requests, and use shell snapshots | Project access and the applicable approval gates |
+| Mail, calendar, contacts, notes, and documents | Work with connected accounts and Mac data | Account setup and relevant macOS permissions |
+| Meetings and voice | Capture meetings and transcribe with on-device WhisperKit | Microphone and system audio permissions for meetings |
+| Projects, tasks, schedules, skills, and commands | Organize work and reusable actions | Configure the features you want to use |
+| Research | Search the web from the app | Your own search key and network access |
+| Focus log and Compare | Use the existing model-assisted workflows | An Anthropic API key |
+| Agents and Self-Upgrade | Run the existing developer and automation workflows | The Claude Code CLI with your own sign-in; experimental features have additional caveats |
+
+Local chat does not make every integration offline. Mail still connects to your mail service, web research still uses the network, and some native features require a specific provider. [Detailed native tool reference](GRUX-UPSTREAM.md#what-it-actually-does)
+
+### Use the browser workspace
+
+Start with a small text file: import it in **Files**, approve the import, select it in **Local agent**, and ask for a summary. To make a change, choose **Propose edits**, then inspect the result in **Review queue**. The model's proposal stays pending until you approve it.
+
+For example, select a launch checklist and ask: “Add a step to verify the backup before release. Keep the existing items.” After approval, open **Snapshots** to see the earlier version. Export the workspace ZIP when you want to use the changed files outside the companion.
+
+### Create media locally
+
+In **Media Studio**, choose an image or video workflow, enter a prompt, set an aspect ratio and optional seed, and submit the job. ComfyUI performs the rendering; Rewind shows job status and the resulting media.
+
+An example prompt for the light visual style is: “A white desktop workspace, soft daylight, pale blue accents, minimal composition, no lettering.” Generation speed depends on your hardware and model. Status updates are live; image and video rendering is not guaranteed to be instantaneous.
+
+## Requirements
+
+| Component | Requirements |
+| --- | --- |
+| Native app | Apple silicon Mac, macOS 14 or newer |
+| Local chat | Ollama running locally and an installed model; Grux Local requires Ollama 0.40.8 or newer |
+| Browser companion / Media Studio | Python 3.10 or newer and a browser; Python is required even when launched from the native app |
+| Image generation | Local ComfyUI and an SD 1.5 or SDXL-compatible checkpoint |
+| Short-video generation | Local ComfyUI, the Wan 2.1 model files below, and sufficient memory for the workflow |
+| Building the Mac app | Apple silicon, Xcode 16 or newer with Swift 6+, and Python 3.10+ |
+
+The current native build targets arm64. Model files are downloaded separately and are not included in the app archive.
 
 ## Install
 
-Requires macOS 14 or newer on Apple silicon. In **Build Rewind Agent**, open a successful run and download **rewind-native-macos-arm64** from **Artifacts**. The package contains the app, CLI, and companion. GitHub's build is ad-hoc signed. [GitHub Actions builds](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml)
+1. Open [Build Rewind Agent](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml) and select a successful run.
+2. Under **Artifacts**, download **rewind-native-macos-arm64**. GitHub may require you to sign in to download artifacts.
+3. Extract the artifact and the packaged app ZIP inside it, then move **Rewind Agent.app** to Applications.
+4. Open the app and follow first-run setup. Install Python 3.10+ before opening Media Studio.
 
-If you already use Grux, quit it before opening Rewind Agent. The apps share the application identifier and data paths for upgrade compatibility.
+CI builds are ad-hoc signed, not Developer ID notarized releases. If macOS blocks a build you have inspected and trust, use its **Privacy & Security → Open Anyway** flow. For your own distributable build, use Developer ID signing and notarization.
+
+**Existing installations.** Quit Grux before opening Rewind Agent. The apps share the application identifier and native data paths for upgrade compatibility. Back up existing native data before switching; running both together is not supported as an isolated side-by-side setup.
+
+## First run
+
+1. Choose the capabilities you want. Start with chat and add integrations as needed.
+2. Connect a model. For local chat, start Ollama and choose an installed model; first-run setup can offer a model matched to your Mac's memory.
+3. Grant the permissions needed for your chosen features. You can return to setup later.
+4. Send a simple chat request to check the model connection.
+5. Open **Studio → Open Media Studio**. In the browser companion, use **Refresh models**, choose your local model, and select a sample workspace file.
+6. Try **Ask**, then **Propose edits**. Review and approve a small change before exploring restore or media generation.
+
+The companion starts with sample files and a pending proposal. For a new empty workspace, use the command in [Review, approve, and restore](#review-approve-and-restore).
 
 ## Local models and media setup
 
-Open first-run setup and choose a local model. Grux Local requires Ollama 0.40.8 or newer. To install the text-only 2B model manually, run:
+### Choose a local chat model
+
+Install [Ollama for macOS](https://ollama.com/download/mac), start it, and pull a model:
 
 ```sh
 ollama pull gruxai.com/grux/grux-local:2b
+ollama list
 ```
 
-The model documentation recommends 2B for 8 GB Macs, 4B for 16 GB and up, and 9B for 24 GB and up. In the companion, use **Refresh models** to find your installed model. [Ollama for macOS](https://ollama.com/download/mac) · [Supported model tags and requirements](https://github.com/dotcomjack/grux-local)
+| Model tag | Model card's suggested Mac memory | Notes |
+| --- | --- | --- |
+| `gruxai.com/grux/grux-local:2b` | 8 GB | Text only; do not use it for image attachments |
+| `gruxai.com/grux/grux-local:4b` | 16 GB or more | Larger local model |
+| `gruxai.com/grux/grux-local:9b` | 24 GB or more | More memory required |
 
-Start ComfyUI on port 8188 and install a compatible image checkpoint or the Wan text-to-video models. The companion guide lists model files and how to use a different port. [ComfyUI setup](https://docs.comfy.org/installation/desktop/macos) · [Media Studio setup](Companion/README.md#generate-images-and-videos-locally)
+These are model-card recommendations, not new performance measurements for Rewind. Context length, other running applications, and image/video models also use memory. [Model tags, limitations, and published measurements](https://github.com/dotcomjack/grux-local)
 
-## Build the native Mac app
+In the native app, configure **Settings → Models → Offline mode (local model)** and select the model. In the companion, select it after **Refresh models**. The companion connects to Ollama at `127.0.0.1:11434` by default. For local-only Ollama operation, configure the Ollama process with `OLLAMA_NO_CLOUD=1` and use an installed local model.
 
-On an Apple silicon Mac with Xcode, Swift 6 or newer, and Python 3.10 or newer, run:
+### Set up image generation
+
+Install [ComfyUI](https://docs.comfy.org/installation/desktop/macos) and start its server on port `8188`. Put an SD 1.5 or SDXL-compatible checkpoint in `ComfyUI/models/checkpoints/`, then select that checkpoint in Media Studio.
+
+### Set up short-video generation
+
+Install the [Wan 2.1 1.3B Text-to-Video files](https://comfyanonymous.github.io/ComfyUI_examples/wan/) in the corresponding ComfyUI folders:
+
+| File | ComfyUI folder |
+| --- | --- |
+| `wan2.1_t2v_1.3B_fp16.safetensors` | `models/diffusion_models/` |
+| `umt5_xxl_fp8_e4m3fn_scaled.safetensors` | `models/text_encoders/` |
+| `wan_2.1_vae.safetensors` | `models/vae/` |
+
+Use a current ComfyUI release with the built-in Create Video and Save Video nodes. The included workflow produces short clips of roughly two seconds. Generated files remain in ComfyUI's output directory and can be previewed or downloaded through Rewind.
+
+For different local service ports, launch the companion manually:
 
 ```sh
+python3 Companion/app.py --ollama-port 11434 --comfy-port 8188 --open
+```
+
+[Full companion and media setup guide](Companion/README.md)
+
+## Review, approve, and restore
+
+The browser companion keeps imported text in a SQLite workspace. It does not edit arbitrary files on your Mac in place.
+
+1. **Stage** an import, manual change, or model-proposed edit.
+2. **Inspect** the unified diff in Review queue.
+3. **Approve** to apply the change and save the previous version, or **reject** to leave the file unchanged.
+4. **Restore** by staging a previous snapshot and reviewing that proposal.
+5. **Export** approved workspace files as a ZIP, or download the activity log as JSON.
+
+If a file changes after a proposal is created, the stale proposal is prevented from overwriting the newer content. The recorded restore test compares the restored file's SHA-256 with its original content. [Edit and restore evidence](docs/rewind-proof/grux-local-edit-run.json)
+
+To create an empty workspace in a separate database, run from the repository root:
+
+```sh
+python3 Companion/app.py --empty --database ./my-workspace.sqlite3 --open
+```
+
+Native shell snapshots are separate from companion snapshots. The native shell uses a shadow Git repository and excludes build output and dependency directories. Its gates depend on the execution route: chat shell requests use approvals, while agent workers and macro/workflow shell steps have different controls. See the [native shell and MCP behavior](GRUX-UPSTREAM.md#the-command-line) before using unattended automation.
+
+## The command line
+
+The native CLI is bundled inside the app. Its executable retains the compatibility name `grux-cli`:
+
+```sh
+"/Applications/Rewind Agent.app/Contents/MacOS/grux-cli" status --json
+"/Applications/Rewind Agent.app/Contents/MacOS/grux-cli" doctor
+"/Applications/Rewind Agent.app/Contents/MacOS/grux-cli" setup
+```
+
+Use `status` to inspect configuration, `doctor` to diagnose missing setup, and `setup` for onboarding. The CLI also provides an MCP bridge and commands for the native tool surfaces. [Command grammar and availability](Grux-Mac/docs/cli-grammar.md)
+
+For the browser companion, run from source or build its portable Python archive:
+
+```sh
+python3 Companion/app.py --open
+python3 Companion/build.py
+python3 Companion/dist/rewind-agent.pyz --help
+```
+
+The standalone companion defaults to `http://127.0.0.1:3000`. The native launcher chooses an available local port automatically.
+
+## Architecture and data storage
+
+```text
+Rewind Agent.app (Swift / SwiftUI)
+  |-- Native tools, approvals, shell, meetings, Mac integrations
+  |-- Model connection --> Ollama or configured provider
+  |-- Bundled CLI --> native configuration and tool interface
+  `-- Media Studio launcher
+        `-- Python companion --> browser on loopback
+              |-- SQLite workspace: files, proposals, snapshots, activity
+              |-- Ollama: local chat and edit proposals
+              `-- ComfyUI: image/video jobs and generated output
+```
+
+| Data | Location or lifetime |
+| --- | --- |
+| Native app data and file audit log | Existing `~/Library/Application Support/Grux/` paths |
+| Native credentials | macOS Keychain under the existing `com.gruxai.grux` service |
+| Companion files, proposals, snapshots, and review log | `~/.rewind-workbench/workspace.sqlite3`, or the path passed with `--database` |
+| Companion conversation | Current browser session |
+| Generated images and videos | Local ComfyUI output directory |
+
+The companion listens on loopback by default. Native source module names, identifiers, and CLI names remain compatible with the existing codebase.
+
+## Permissions and privacy
+
+Enable the permissions needed for the native features you use. Nine permissions under eight macOS switches: System audio capture is the same Screen & System Audio Recording switch as Screen Recording, so Settings, General lists eight rows. Of these, only five are required by anything at all; the others add optional capabilities.
+
+| Permission | Required by | What refusing costs you |
+|---|---|---|
+| Microphone | Meetings | Voice input in Chat and Reactor |
+| System audio capture | Meetings | Nothing else. This is the other half of the call, not your mic |
+| Screen Recording | Focus log | Screen context in Chat |
+| Calendar | Calendar | The agenda on Today, calendar tools in Chat and Reactor |
+| Contacts | Contacts | Contact lookup in Chat |
+| Automation | Nothing | Commands, and app control from Chat |
+| Accessibility | Nothing | Window and selection awareness in Chat, and detail in Focus log |
+| Notifications | Nothing | Alerts from Schedules, Workflows and Focus log |
+| Full Disk Access | Nothing | Jax Command, one BETA surface, and nothing else anywhere |
+
+With an installed local model, chat inference runs in Ollama. When you select a hosted provider, that provider receives the content sent to it. Native mail, research, weather, and other integrations may contact their own services. Focus log sends screenshots to Anthropic when enabled; optional wake-word and ElevenLabs speech features also use external services. Meeting transcription uses on-device WhisperKit.
+
+The native app is not App Sandbox restricted. Its file and shell protections are implemented in the application, and different automation routes have different limits. Review the [security model](Grux-Mac/SECURITY.md) and [detailed native privacy behavior](GRUX-UPSTREAM.md#privacy-posture) for the boundaries relevant to your setup.
+
+## Build from source
+
+On an Apple silicon Mac with Xcode 16+, Swift 6+, and Python 3.10+:
+
+```sh
+git clone https://github.com/durgaprasad-mr/rewind-agent.git
+cd rewind-agent
 ./scripts/build-macos.sh
 ```
 
-The build writes `dist/rewind-agent-macos-arm64.zip`. Set `REWIND_SIGN_ID` to use your own signing identity. Distribution to other Macs requires Developer ID signing and notarization.
+The script compiles the native app and CLI, packages the Python companion, verifies the app signature, and writes `dist/rewind-agent-macos-arm64.zip`. It does not install the app automatically.
+
+To use your own signing identity:
+
+```sh
+security find-identity -v -p codesigning
+REWIND_SIGN_ID="your-signing-identity" ./scripts/build-macos.sh
+```
+
+Without `REWIND_SIGN_ID`, the script uses ad-hoc signing. Developer ID distribution also requires notarization, which this packaging script does not perform.
+
+## Tests and verification
+
+Run the companion tests from its directory:
+
+```sh
+cd Companion
+python3 -m unittest -v test_agent test_media
+```
+
+For the native suite, run on a configured Mac from the repository root:
+
+```sh
+cd Grux-Mac
+swift test
+python3 scripts/check-contract.py
+```
+
+The [build workflow](.github/workflows/build-rewind.yml) runs the companion tests and builds its archive, then builds the native arm64 app on macOS. A successful native build is not the same as a passing native test suite or an interactive Mac test; the current workflow does not run `swift test`.
+
+The [verification record](docs/rewind-verification.md) separates recorded companion behavior, source references, and the native interaction steps still needing verification. Model benchmark results belong to the linked model card and are not presented as Rewind benchmarks.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| No local models appear | Start Ollama, run `ollama list`, install a model, then click **Refresh models**. Check the configured Ollama port. |
+| Media Studio cannot start | Check `python3 --version` reports 3.10 or newer. If the bundled archive is missing, rebuild with `scripts/build-macos.sh`. |
+| Browser companion port is occupied | Run `python3 Companion/app.py --port 3001 --open`. The native launcher already selects a free port. |
+| ComfyUI is unavailable | Start ComfyUI and check its port; pass `--comfy-port` when launching the companion manually if needed. |
+| Image checkpoint is missing | Install a compatible checkpoint under `models/checkpoints/` and select it in Media Studio. |
+| Video job fails | Check all three Wan model files, the required video nodes, and available memory. Inspect ComfyUI's error output. |
+| Proposed edit cannot be applied | The file may have changed since the proposal was created. Inspect the current file and generate a fresh proposal. |
+| Changes are missing from your original folder | Companion edits live in its database. Export the approved files as a ZIP to use them elsewhere. |
+| Permissions are requested again after rebuilding | Ad-hoc signing can change the app identity seen by macOS. Use a consistent signing identity for development. |
+| Native feature needs setup | Run the bundled CLI's `doctor` command and inspect the feature's setup requirements. |
+
+## Questions
+
+**Does every feature work offline?** Local chat and local media generation can run after models are installed. Connected accounts, web tools, hosted providers, and some native features still need network services.
+
+**Do I need an API key?** Local Ollama chat and local ComfyUI rendering do not need a hosted model API key. Provider-dependent features use your own credentials and may incur provider charges.
+
+**Is the light dashboard the native Mac interface?** It is the bundled browser companion. The native Swift app has its own Command Panel and tool panes, and launches the companion when you open Media Studio.
+
+**Can I use only the companion?** Yes. Run `python3 Companion/app.py --open` with Python 3.10+. Add Ollama for local chat and ComfyUI for generation. Native macOS integrations remain in the Mac app.
+
+**Are the screenshots real?** Yes. They were recorded from the running companion. The captions and verification record explain the model used, seeded versus model-generated edits, and the scope of the evidence.
+
+**Can I change or extend the app?** Yes. The Swift package includes shell, orchestration, setup, and MCP modules. The companion is Python with static browser assets. Run the relevant tests when changing either part.
+
+## Repository layout
+
+```text
+Grux-Mac/                 Native Swift package and compatibility modules
+  Sources/Grux/           Mac app, Command Panel, and Studio launcher
+  Sources/GruxShellCore/  Shell sessions, gates, and snapshot storage
+  Sources/GruxAgentCore/  Agent orchestration
+  Tests/                  Native test suites
+  docs/                   CLI grammar, contracts, and feature documentation
+Companion/                Python workspace and Media Studio
+  app.py                  Local server entry point
+  static/                 Browser interface and recorded media
+  test_agent.py           Local-agent tests
+  test_media.py           Media workflow tests
+GruxPhone/                Existing experimental iOS companion source
+scripts/build-macos.sh    Rewind app packaging and signing
+.github/workflows/        Companion checks and native CI build
+docs/rewind-proof/        Recorded local-model and restore evidence
+```
+
+## Technical references
+
+- [Grux source](https://github.com/dotcomjack/grux) and the [v3.4.0 source baseline](https://github.com/dotcomjack/grux/tree/v3.4.0) for the native application extended here.
+- [Grux Local](https://github.com/dotcomjack/grux-local) for model tags, requirements, training details, and published evaluations.
+- [Native feature reference](GRUX-UPSTREAM.md) for the baseline feature catalogue and tool behavior.
+- [Companion guide](Companion/README.md) for standalone setup and media workflows.
+- [Verification record](docs/rewind-verification.md) for recordings, run logs, and remaining manual checks.
 
 ## License
 
-Rewind Agent is MIT licensed. [License](LICENSE) · [Dependency notices](THIRD-PARTY-NOTICES.md) · [Companion license](Companion/LICENSE)
+Rewind Agent is MIT licensed. Model weights and dependencies retain their own license terms. [License](LICENSE) · [Dependency notices](THIRD-PARTY-NOTICES.md) · [Companion license](Companion/LICENSE)
