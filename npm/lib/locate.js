@@ -3,32 +3,32 @@ import { execFileSync } from 'node:child_process'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
-export const BUNDLE_ID = 'com.gruxai.grux'
+export const BUNDLE_ID = 'io.github.durgaprasadmr.rewind'
 // The disk image itself, not the releases page. A stable name that every release
 // uploads, so this never needs bumping; gruxai.com links the same URL.
-export const DOWNLOAD = 'https://github.com/dotcomjack/grux/releases/latest/download/Grux.dmg'
+export const DOWNLOAD = 'https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml'
 
 // The binary lives inside the app bundle. It is not a separate download and
 // there is deliberately no second copy of it anywhere, because two copies of a
 // client that speaks a versioned socket protocol is how you get a mismatch
 // that reports itself as a connection failure.
-const REL_BIN = 'Contents/MacOS/grux-cli'
+const REL_BIN = 'Contents/MacOS/rewind-cli'
 
 /**
- * Every place a Grux.app can honestly be, cheapest lookup first.
+ * Every place a Rewind Agent.app can honestly be, cheapest lookup first.
  * Spotlight is last because it is the only one that can be slow, and it is the
  * only one that can find an app the person put somewhere unusual.
  */
 export function candidates() {
-  // GRUX_APP is both a test seam and the honest answer for somebody who keeps
+  // REWIND_APP is both a test seam and the honest answer for somebody who keeps
   // their applications somewhere we do not guess. It is checked first and it
   // is checked the same way as any other candidate: a bundle that does not
   // carry the binary is still not a find, even when it was named explicitly.
-  const override = process.env.GRUX_APP
+  const override = process.env.REWIND_APP
   if (override) return [override]
   return [
-    '/Applications/Grux.app',
-    join(homedir(), 'Applications', 'Grux.app'),
+    '/Applications/Rewind Agent.app',
+    join(homedir(), 'Applications', 'Rewind Agent.app'),
   ]
 }
 
@@ -36,7 +36,7 @@ export function candidates() {
 // Spotlight there would quietly run a DIFFERENT build than the one asked for,
 // which is the single worst outcome for a launcher whose whole job is to be
 // unambiguous about which binary it started.
-export const overridden = () => Boolean(process.env.GRUX_APP)
+export const overridden = () => Boolean(process.env.REWIND_APP)
 
 function viaSpotlight() {
   try {

@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Grux does not do what it says it does
+description: Something in Rewind does not do what it says it does
 labels: [bug]
 body:
   - type: markdown
@@ -9,7 +9,7 @@ body:
         into this form. Naming the credential is enough.
 
         If the issue is exploitable, close this and use
-        [private reporting](https://github.com/dotcomjack/grux/security/advisories/new)
+        [private reporting](https://github.com/durgaprasad-mr/rewind-agent/security)
         instead.
 
   - type: textarea
@@ -42,7 +42,7 @@ body:
   - type: dropdown
     id: install
     attributes:
-      label: How did you get Grux
+      label: How did you get Rewind
       options:
         - Built from source with build.sh
         - Built from source with swift build
@@ -70,7 +70,7 @@ body:
       label: Relevant log output
       description: >
         The filesystem audit log lives at
-        `~/Library/Application Support/Grux/fs-audit.log`. Redact anything
+        `~/Library/Application Support/Rewind/fs-audit.log`. Redact anything
         sensitive before pasting; the log records paths, and a path can be
         revealing on its own.
       render: text

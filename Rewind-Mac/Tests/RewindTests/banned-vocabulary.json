@@ -1,0 +1,73 @@
+{
+  "_comment": "THE SHARED BANNED VOCABULARY. Read by BOTH guards, so neither can gain a term the other lacks. NoPersonalIdentityTests.swift reads it and applies word boundary matching to .swift and .md files. scripts/oss-scan.py reads it and applies the same word boundaries to EVERY file type in the publishing set. Neither guard carries its own copy any more. Everything here is already public: it ships inside the test that reads it. The never publish values live outside every repository and are python only.",
+  "banned": [
+    "jack",
+    "dotcomjack",
+    "jackbrandt",
+    "detroit",
+    "dcj-mini",
+    "ai anyone",
+    "aianyone",
+    "motor city organics",
+    "motorcityorganics",
+    "mut demon",
+    "djbnb",
+    "holdable",
+    "the binaural",
+    "boardsnap",
+    "10xdesign",
+    "10xbuilds",
+    "robinbot",
+    "pocketcurio",
+    "thudletter",
+    "arc raiders",
+    "flashtribes",
+    "fledgify",
+    "mco",
+    "dcj",
+    "mac mini"
+  ],
+  "allowed_contexts": [
+    "io.github.durgaprasadmr.rewind",
+    "gruxai.com",
+    "jack@dotcomjack.com",
+    "github.com/dotcomjack/",
+    "api.github.com/repos/dotcomjack/",
+    "@dotcomjack/",
+    "dotcomjack/tap/",
+    "Copyright (c) 2026 DotcomJack",
+    "\"author\": \"DotcomJack\"",
+    "com.dcj.",
+    "bundleIdPrefix: com.rewindai",
+    "dotcomjack-rewind-",
+    "Built by DotcomJack",
+    "https://dotcomjack.com",
+    "api.github.com/repos/dotcomjack/"
+  ],
+  "allowed_contexts_why": {
+    "io.github.durgaprasadmr.rewind": "The shipping bundle id. Changing it revokes every macOS TCC permission grant the app holds.",
+    "gruxai.com": "The product domain. Product identity, not personal identity.",
+    "jack@dotcomjack.com": "The sanctioned PUBLIC contact address.",
+    "github.com/dotcomjack/": "The repository's own URL. Every clone command, issue template link and advisory link has to name the account the project is hosted under, and a guard that fails on the project's own address makes documentation impossible to write.",
+    "api.github.com/repos/dotcomjack/": "The same repository's public REST address, which the 3.2 update check asks for the latest release (spec 2026-10-17-update-check-scope.md). GitHub's API puts `repos/` between the host and the account, so the repository URL entry above does not cover it. Recorded with the `repos/` path so it matches the API address of this account and nothing else. Added 2026-10-22, when the merged spec turned this guard red on main.",
+    "@dotcomjack/": "The npm scope the launcher publishes under. npm rejects the bare name `rewind` through its typosquatting filter, so the scope is not a preference and the install command a reader types is `npx @dotcomjack/rewind`. Same class as the repository URL.",
+    "Copyright (c) 2026 DotcomJack": "The licence attribution. DotcomJack is the sanctioned PUBLIC builder alias.",
+    "\"author\": \"DotcomJack\"": "The npm package author field. Same public alias.",
+    "com.dcj.": "The old bundle id prefix. It survives ONLY in KeychainServiceMigrator and its tests, whose whole job is to hold the names an install may still be storing credentials under, and in private mini-services that never ship. Nothing user-facing carries it: the Mac app moved to io.github.durgaprasadmr.rewind in August and the phone followed on 2026-09-22.",
+    "dotcomjack/tap/": "The Homebrew tap, `brew install --cask dotcomjack/tap/rewind`. Same class as github.com/dotcomjack/ and @dotcomjack/: a published package-registry namespace, which is project identity a stranger has to type, not a personal detail. Homebrew derives the tap name from the GitHub org, so this string is not a choice that could have been made differently.",
+    "bundleIdPrefix: com.rewindai": "The prefix declared in the iOS project file, where it has no trailing dot. `com.rewindai` since the phone was renamed on 2026-09-22.",
+    "dotcomjack-rewind-": "The tarball `npm pack` writes for the PUBLIC package `@dotcomjack/rewind`: npm derives the filename from the scope, so it is the same published identity as @dotcomjack/ and dotcomjack/tap/, not a private detail. Recorded with the trailing hyphen so it matches the version-prefixed filename and nothing else. Added 2026-09-22, when the 3.0.0 release evidence quoted the real artifact name and turned this guard red on main.",
+    "Built by DotcomJack": "The About pane's credit line (3.1, owner's brief 2026-10-13). DotcomJack is the sanctioned PUBLIC builder alias, the same one the LICENSE line and the npm author field carry. Recorded as the whole phrase so a bare DotcomJack anywhere else still fails.",
+    "https://dotcomjack.com": "The destination of that credit: the builder's public site. Recorded with its scheme so it matches the link and not a mention in prose.",
+    "api.github.com/repos/dotcomjack/": "The REST address of the repository's own releases, which the update check reads (`GET /repos/dotcomjack/rewind/releases/latest`). Same class as github.com/dotcomjack/: the account the project is hosted under, which a document describing that request has to name. The `/repos/` segment is why the clone-URL context never matched it. Added 2026-10-23, when docs/superpowers/specs/2026-10-17-update-check-scope.md quoted the endpoint and turned this guard red on main."
+  },
+  "banned_why": {
+    "dcj": "Word boundary matched, so it catches `DCJ Command` without catching `io.github.durgaprasadmr.rewind`.",
+    "mco": "The bare brand ABBREVIATIONS. The first version of this list carried `motorcityorganics` but not `mco`, so `case .mco: return \"MCO\"` was invisible to the very guard written to catch it. An adversarial reviewer found that, not the guard.",
+    "mac mini": "The owner's hardware, referred to in user facing copy as `the Mini`. A stranger running a Linux box was once told their host was a Mac Mini."
+  },
+  "holder_files": [
+    "Rewind-Mac/Tests/RewindTests/banned-vocabulary.json"
+  ],
+  "holder_files_why": "Files whose JOB is to hold this vocabulary, so they necessarily contain every term. A guard cannot check for a word without naming it. Kept to files a maintainer reads, never ordinary source. This list is deliberately tiny: the other two holders, scripts/oss-scan.py and tools/leak-gate.py, are excluded from publishing altogether rather than exempted, because unlike this file nothing at runtime needs to read them."
+}

@@ -1,9 +1,9 @@
 {
-  "name": "@dotcomjack/grux",
-  "version": "3.4.0",
-  "description": "The one command front door to Grux AI. It does not install the app: it prints the Grux.dmg link when Grux.app is missing, and otherwise puts grux on your PATH and hands you to the real command line.",
+  "name": "@durgaprasad-mr/rewind-agent",
+  "version": "3.5.0",
+  "description": "Local CLI launcher for Rewind Agent on macOS.",
   "bin": {
-    "grux": "bin/grux.js"
+    "rewind": "bin/rewind.js"
   },
   "type": "module",
   "engines": {
@@ -21,23 +21,20 @@
     "test": "node --test test/*.test.js"
   },
   "keywords": [
-    "grux",
+    "rewind",
     "macos",
     "cli",
     "agent",
     "local-first"
   ],
-  "homepage": "https://gruxai.com",
+  "homepage": "https://github.com/durgaprasad-mr/rewind-agent",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dotcomjack/grux.git"
+    "url": "git+https://github.com/durgaprasad-mr/rewind-agent.git"
   },
   "bugs": {
-    "url": "https://github.com/dotcomjack/grux/issues"
+    "url": "https://github.com/durgaprasad-mr/rewind-agent/issues"
   },
   "license": "MIT",
-  "author": "DotcomJack",
-  "publishConfig": {
-    "access": "public"
-  }
+  "private": true
 }

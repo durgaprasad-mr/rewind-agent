@@ -35,6 +35,6 @@ sets deliberately, so one firing is usually asking for a written decision.
 
 <!--
 Adding, removing or changing a credential, permission, endpoint or setup step
-needs a dated amendment to the setup contract in Grux-Mac/docs/, not an edit to
+needs a dated amendment to the setup contract in Rewind-Mac/docs/, not an edit to
 an existing entry. CR-29, CR-30 and CR-31 are the precedent. Link yours here.
 -->

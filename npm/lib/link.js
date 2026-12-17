@@ -7,7 +7,7 @@ import { join, delimiter } from 'node:path'
  *
  * All three are conventional and none of them needs sudo when they are already
  * yours. We never write to a directory owned by root: an installer that asks
- * for a password to drop a symlink has taught the person that Grux asks for
+ * for a password to drop a symlink has taught the person that Rewind asks for
  * passwords, and that is a habit worth more than the convenience.
  */
 export function targets() {
@@ -54,20 +54,20 @@ export function link(binPath) {
   const { dir, needsPathLine, mustCreate } = chooseTarget()
   if (mustCreate || !existsSync(dir)) mkdirSync(dir, { recursive: true })
 
-  const dest = join(dir, 'grux')
+  const dest = join(dir, 'rewind')
   let status = 'linked'
 
   if (existsSync(dest) || isBrokenLink(dest)) {
-    // An existing `grux` that already points where we want is a no-op, and
+    // An existing `rewind` that already points where we want is a no-op, and
     // saying "linked" about it would be a small lie in the one place a reader
     // is deciding whether anything happened.
     if (isSymlinkTo(dest, binPath)) return { status: 'already', path: dest, needsPathLine, dir }
 
     // Anything else at that name is replaced ONLY when it is a symlink we
-    // recognise as ours. A real file called `grux` belongs to somebody else
+    // recognise as ours. A real file called `rewind` belongs to somebody else
     // and removing it is not ours to do.
     if (!isOurSymlink(dest)) {
-      const e = new Error(`${dest} already exists and is not a Grux symlink`)
+      const e = new Error(`${dest} already exists and is not a Rewind symlink`)
       e.code = 'EOCCUPIED'
       throw e
     }
@@ -95,11 +95,11 @@ function isSymlinkTo(p, target) {
   }
 }
 
-/** Ours means: a symlink pointing into a Grux.app bundle. */
+/** Ours means: a symlink pointing into a Rewind Agent.app bundle. */
 function isOurSymlink(p) {
   try {
     if (!lstatSync(p).isSymbolicLink()) return false
-    return readlinkSync(p).includes('Grux.app/Contents/MacOS/')
+    return readlinkSync(p).includes('Rewind Agent.app/Contents/MacOS/')
   } catch {
     return false
   }
