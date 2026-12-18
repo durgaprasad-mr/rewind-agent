@@ -6,7 +6,7 @@ import XCTest
 /// ## Why this file exists
 ///
 /// `FilesystemTool` held a FOURTH hand-copied secret table, seven patterns against the
-/// twenty six in `grux-guardrails`. It survived the 2026-09-06 consolidation because the
+/// twenty six in `RewindGuardrails`. It survived the 2026-09-06 consolidation because the
 /// three copies everyone was looking at were the two redactors and the shell guard, and
 /// nobody grepped for a fifth. An adversarial review found it.
 ///

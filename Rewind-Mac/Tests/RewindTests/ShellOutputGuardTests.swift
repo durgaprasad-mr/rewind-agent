@@ -59,7 +59,7 @@ final class ShellOutputGuardTests: XCTestCase {
 
     /// TAG NAMES ARE THE PACKAGE'S NOW. `GITHUB_PAT` became `GITHUB_TOKEN` and
     /// `SECRET_ASSIGNMENT` became `ASSIGNED_SECRET` when redaction moved to
-    /// `grux-guardrails` on 2026-09-06. Same shapes, same coverage, different labels:
+    /// `RewindGuardrails` on 2026-09-06. Same shapes, same coverage, different labels:
     /// these are renames, not a change in what is caught.
     static let corpus: [(tag: String, sample: String)] = [
         ("ANTHROPIC_KEY", "sk-ant-api0" + "3-ABCDEF0123" + "456789abcdef"),
@@ -104,7 +104,7 @@ final class ShellOutputGuardTests: XCTestCase {
     /// would want to read, which is the half a redactor gets wrong quietly: a rule that
     /// ate the variable name would pass every corpus assertion.
     ///
-    /// REWRITTEN 2026-09-06 when redaction moved to `grux-guardrails`. Two things moved
+    /// REWRITTEN 2026-09-06 when redaction moved to `RewindGuardrails`. Two things moved
     /// with it and neither is a coverage change:
     ///
     ///   - the tag is `ASSIGNED_SECRET` rather than `SECRET_ASSIGNMENT`
@@ -308,7 +308,7 @@ final class ShellOutputGuardTests: XCTestCase {
     // 2026-09-06 it is what proved the shell copy had fallen to 14 patterns while the
     // package had 26.
     //
-    // There is one table now, in `grux-guardrails`, and `ShellOutputGuard.redact` calls
+    // There is one table now, in `RewindGuardrails`, and `ShellOutputGuard.redact` calls
     // it. Parsing source to compare two lists that no longer exist would be theatre, so
     // the two tests below assert the delegation itself instead: that shell and package
     // agree on every corpus sample, and that shapes the old local table never had are

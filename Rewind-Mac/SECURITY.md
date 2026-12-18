@@ -197,7 +197,7 @@ For what happens to shell OUTPUT before it re-enters the model's context, read
 rows 13 and 14 of section 3 and then check them against the call sites of
 `ShellOutputGuard.redact` and `ShellAuditLog.record` in the tree. Shell output DOES
 pass through `SecretRedactor` as of 2026-09-06: it is the one in the
-`grux-guardrails` package, which `RewindShellCore` depends on directly, and
+`RewindGuardrails` package, which `RewindShellCore` depends on directly, and
 `ShellOutputGuard.redact` is now a delegation to it. Until that date this
 paragraph said the opposite, correctly for the code of the time. A control is
 applied where it is called, not where it is defined, and those rows list the call
@@ -257,7 +257,7 @@ the next. File anchors point to the source of truth.
 | 1 | Trust-boundary system prompt                 | `Sources/Rewind/ChatService.swift` (`buildSystemBlocks`)              |
 | 2 | Focus-watch system prompt                    | `Sources/Rewind/FocusWatcher.swift` (`systemPrompt`)                  |
 | 3 | `<untrusted_data>` wrapping                  | `Sources/Rewind/Redaction.swift`                                      |
-| 4 | Secret regex redaction                       | `grux-guardrails` (`SecretRedactor`), aliased at `Sources/Rewind/Redaction.swift` and applied in `FocusWatcher.swift` and `Sources/Rewind/Ambient/AmbientListener.swift`. Shell output (row 13) and `fs_read`'s content scan both call the same package now, not private copies |
+| 4 | Secret regex redaction                       | `RewindGuardrails` (`SecretRedactor`), aliased at `Sources/Rewind/Redaction.swift` and applied in `FocusWatcher.swift` and `Sources/Rewind/Ambient/AmbientListener.swift`. Shell output (row 13) and `fs_read`'s content scan both call the same package now, not private copies |
 | 5 | Filesystem allowlist + denylist + rate limit | `Sources/Rewind/FilesystemTool.swift`                                 |
 | 6 | Filesystem audit log                         | `Sources/Rewind/FilesystemTool.swift` (same file, audit section)      |
 | 7 | Keychain-backed API keys                     | `Sources/Rewind/KeychainStore.swift`                                  |
@@ -294,7 +294,7 @@ without linking the UI stack. `SecretRedactor` used to live inside that app
 target, so nothing in `RewindShellCore` could call it, and the list was duplicated
 by hand with a test parsing both source files to hold the drift shut.
 
-That reason is void. `SecretRedactor` moved to the `grux-guardrails` package,
+That reason is void. `SecretRedactor` moved to the `RewindGuardrails` package,
 which has zero dependencies and no UI, so `RewindShellCore` depends on it directly.
 There is no cycle and nothing to invert. The local table is deleted and
 `ShellOutputGuard.redact` delegates.

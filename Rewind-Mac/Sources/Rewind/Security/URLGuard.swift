@@ -1,7 +1,7 @@
 import Foundation
-import GruxGuardrails
+import RewindGuardrails
 
-/// The app's policy wrapper around `GruxGuardrails.URLGuard`.
+/// The app's policy wrapper around `RewindGuardrails.URLGuard`.
 ///
 /// ## The split, and why it is here rather than in the package
 ///
@@ -23,8 +23,8 @@ import GruxGuardrails
 /// `builtinLANHosts` is `trustedLANHosts` in the package. Same meaning, same empty
 /// default, and the default is empty for the same reason it always was: a shipped LAN
 /// exemption is a hole in somebody else's network, not a convenience.
-typealias URLGuardDecision = GruxGuardrails.URLGuardDecision
-typealias URLGuardConfig = GruxGuardrails.URLGuardConfig
+typealias URLGuardDecision = RewindGuardrails.URLGuardDecision
+typealias URLGuardConfig = RewindGuardrails.URLGuardConfig
 
 enum URLGuard {
 
@@ -46,7 +46,7 @@ enum URLGuard {
             denylist: policy.urlDenylist,
             trustedLANHosts: defaultLANHosts
         )
-        let decision = GruxGuardrails.URLGuard.evaluate(raw, config: config)
+        let decision = RewindGuardrails.URLGuard.evaluate(raw, config: config)
         if case .denied(let reason) = decision {
             let host = URL(string: raw.trimmingCharacters(in: .whitespacesAndNewlines))?.host ?? "?"
             Task {
@@ -63,7 +63,7 @@ enum URLGuard {
     /// app's test suite drives it with a table and because deleting it would churn call
     /// sites for no gain.
     static func evaluate(_ raw: String, config: URLGuardConfig = URLGuardConfig()) -> URLGuardDecision {
-        GruxGuardrails.URLGuard.evaluate(raw, config: config)
+        RewindGuardrails.URLGuard.evaluate(raw, config: config)
     }
 
     /// Collapses a package reason string into the audit log's tag vocabulary.

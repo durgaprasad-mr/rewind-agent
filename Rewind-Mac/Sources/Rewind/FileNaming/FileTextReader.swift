@@ -3,7 +3,7 @@ import AppKit
 import ImageIO
 import PDFKit
 import Vision
-import GruxGuardrails
+import RewindGuardrails
 
 /// Reads the text a file shows, on this Mac, off the main actor.
 ///

@@ -494,12 +494,12 @@ final class FoundryBuiltChangeTests: XCTestCase {
     @MainActor
     func testTheInstallBuildStartsFromNoBuildFolder() throws {
         try write("Rewind-Mac/Package.swift", "this is not a manifest\n")
-        try write("Rewind-Mac/.build/checkouts/grux-guardrails/Sources/Gate.swift", "let open = true\n")
+        try write("Rewind-Mac/.build/checkouts/RewindGuardrails/Sources/Gate.swift", "let open = true\n")
         try write("Rewind-Mac/.build/workspace-state.json", "{}\n")
         let green = RewindUpdater.shared.verifyBuildsGreen(worktree: repo, timeoutSeconds: 120)
         XCTAssertFalse(green.ok)
         XCTAssertFalse(FileManager.default.fileExists(
-            atPath: repo.appendingPathComponent("Rewind-Mac/.build/checkouts/grux-guardrails/Sources/Gate.swift").path),
+            atPath: repo.appendingPathComponent("Rewind-Mac/.build/checkouts/RewindGuardrails/Sources/Gate.swift").path),
             "the install build reused the worker's dependency checkouts")
         XCTAssertFalse(FileManager.default.fileExists(
             atPath: repo.appendingPathComponent("Rewind-Mac/.build/workspace-state.json").path) &&

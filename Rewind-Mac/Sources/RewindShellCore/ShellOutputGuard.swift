@@ -1,5 +1,5 @@
 import Foundation
-import GruxGuardrails
+import RewindGuardrails
 #if canImport(Darwin)
 import Darwin
 #elseif canImport(Glibc)
@@ -46,7 +46,7 @@ import Glibc
 // own opening paragraph indicts SECURITY.md for exactly this failure: a stale security
 // doc that an auditor believes and then stops reading.
 //
-//   - The table is gone. `SecretRedactor` moved to the `grux-guardrails` package, which
+//   - The table is gone. `SecretRedactor` moved to the `RewindGuardrails` package, which
 //     has zero dependencies and no UI, so this target depends on it directly. No cycle,
 //     nothing to invert.
 //   - The parity test is gone with it. There are no longer two lists to compare, so
@@ -72,7 +72,7 @@ public enum ShellOutputGuard {
     /// worked.
     ///
     /// That reason is void as of 2026-09-06. `SecretRedactor` moved to the
-    /// `grux-guardrails` package, which has zero dependencies and no UI, so this target
+    /// `RewindGuardrails` package, which has zero dependencies and no UI, so this target
     /// can depend on it directly. There is no cycle and nothing to invert.
     ///
     /// Deleting the copy rather than repointing the test matters, because the copy had

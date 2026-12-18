@@ -489,7 +489,7 @@ final class NoPersonalIdentityTests: XCTestCase {
                     // written and nobody could tell, because a context that never fires
                     // looks exactly like a context nothing needed.
                     //
-                    // Surfaced 2026-09-06 when grux-guardrails became a real dependency
+                    // Surfaced 2026-09-06 when RewindGuardrails became a real dependency
                     // and its MIT licence, carrying that exact copyright line, was
                     // generated into THIRD-PARTY-NOTICES.md. The allowlist said the line
                     // was fine, the guard failed the build anyway.

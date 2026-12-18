@@ -122,6 +122,19 @@ def build():
             continue
         entries.append((ident, url, ver, licence_kind(lic), lic, notice))
 
+    # Vendored security layer: not a resolved package, but its MIT licence
+    # must still travel with the software.
+    vendored = os.path.join(MAC_ROOT, "Sources", "RewindGuardrails")
+    _lic_name, vendored_lic = read_first(vendored, "LICENSE", "LICENCE", "COPYING")
+    if vendored_lic:
+        entries.append(("RewindGuardrails",
+                        "Rewind-Mac/Sources/RewindGuardrails",
+                        "vendored", licence_kind(vendored_lic),
+                        vendored_lic, None))
+        entries.sort(key=lambda e: e[0].lower())
+    else:
+        missing.append("RewindGuardrails")
+
     if missing:
         print("FATAL: no licence text found for: " + ", ".join(missing),
               file=sys.stderr)

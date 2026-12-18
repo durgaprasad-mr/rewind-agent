@@ -82,7 +82,7 @@ one of them once you approve it.
   within the same limits.
 - **A local model no longer checks off your tasks unasked.** Asked to write a list, a small
   local model could mark tasks done; that change now waits for your OK.
-- **Building from source works again.** The grux-guardrails 0.8.2 pin named a revision
+- **Building from source works again.** The RewindGuardrails 0.8.2 pin named a revision
   that repository no longer has, so a clean checkout could not fetch it. It now names the
   same code at the revision the 0.8.2 tag points to.
 

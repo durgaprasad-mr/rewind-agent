@@ -38,7 +38,7 @@
   "allowed_contexts_why": {
     "io.github.durgaprasadmr.rewind": "The shipping bundle id. Changing it revokes every macOS TCC permission grant the app holds.",
     "gruxai.com": "The host prefix of the bundled local model's Ollama tags. The tag is a functional model identifier; renaming it would break model downloads.",
-    "github.com/dotcomjack/": "The grux-guardrails dependency's repository URL in Package.swift and the third-party notices. A functional dependency address, not a credit.",
+    "github.com/dotcomjack/": "The RewindGuardrails dependency's repository URL in Package.swift and the third-party notices. A functional dependency address, not a credit.",
     "Copyright (c) 2026 DotcomJack": "The MIT licence attribution in LICENSE and the guardrails dependency notice, which the licence requires to travel with the software.",
     "com.dcj.": "The old bundle id prefix. It survives ONLY in KeychainServiceMigrator and its tests, whose whole job is to hold the names an install may still be storing credentials under, and in private mini-services that never ship. Nothing user-facing carries it: the Mac app moved to io.github.durgaprasadmr.rewind in August and the phone followed on 2026-09-22.",
     "bundleIdPrefix: com.rewindai": "The prefix declared in the iOS project file, where it has no trailing dot. `com.rewindai` since the phone was renamed on 2026-09-22."
