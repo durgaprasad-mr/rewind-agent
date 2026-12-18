@@ -1,7 +1,7 @@
 import Foundation
 
 /// D193: one "Run a deep research report on the history of espresso machines."
-/// on grux-local:2b called `deep_research` with the same question on five hops
+/// on rewind-local:2b called `deep_research` with the same question on five hops
 /// in a row. Each call came back "pending: ... waiting for your OK in
 /// Approvals", the model asked again, and Approvals held five identical cards
 /// for one ask (Home read "7 approvals waiting").
@@ -13,7 +13,7 @@ import Foundation
 /// messages may be meant twice (D46). A hop made only of such repeats ends the
 /// turn, since nothing new can come of it.
 ///
-/// D209: "Can you remember that I prefer short answers?" on grux-local:2b saved
+/// D209: "Can you remember that I prefer short answers?" on rewind-local:2b saved
 /// the same fact and the same slang term on five hops in a row (ten seconds)
 /// because every "ok: saved" made it save again. A later hop's repeat of a write
 /// that already succeeded this turn is folded the same way: it is not done

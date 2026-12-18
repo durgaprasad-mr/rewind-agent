@@ -1,7 +1,7 @@
 import Foundation
 
 /// "How many days until Christmas?" (D195), counted on the Mac's own calendar.
-/// Sense pass 27 (6:43 AM Sunday Nov 8) asked Grux Local 2B exactly that and
+/// Sense pass 27 (6:43 AM Sunday Nov 8) asked Rewind Local 2B exactly that and
 /// it answered "There are 41 days left until Christmas."; it was 47. The Mac
 /// knows today's date, so a count of days is never left to a model's guess.
 ///

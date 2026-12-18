@@ -547,7 +547,7 @@ actor OpenAICompatBackend: ModelBackend {
     }
 
     /// The OpenAI body a streamed chat turn sends, before Ollama's shape
-    /// (`ollamaChatBody`). One builder, so the Grux Local training samples
+    /// (`ollamaChatBody`). One builder, so the Rewind Local training samples
     /// (TrainedTools.samples) are this turn's own bytes.
     static func streamedChatBody(model: String, maxTokens: Int, temperature: Double,
                                  messages: [[String: Any]], tools: [ClaudeTool]) -> [String: Any] {

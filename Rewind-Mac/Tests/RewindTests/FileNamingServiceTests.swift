@@ -172,7 +172,7 @@ final class FileNamingServiceTests: XCTestCase {
             folderSource: folderSource,
             lister: lister,
             backend: backend,
-            model: "grux-local-test",
+            model: "rewind-local-test",
             fileManager: fm,
             ledgerURL: staging.deletingLastPathComponent().appendingPathComponent("ledger/ledger.json"),
             textReader: reader ?? { _, _ in fixed },
@@ -260,7 +260,7 @@ final class FileNamingServiceTests: XCTestCase {
         XCTAssertEqual(shorts, 1, "the name was not asked for as a short answer")
         let calls = await backend.calls
         XCTAssertEqual(calls.first?.maxTokens, 24)
-        XCTAssertEqual(calls.first?.model, "grux-local-test")
+        XCTAssertEqual(calls.first?.model, "rewind-local-test")
         XCTAssertEqual(calls.first?.system, FileNamePrompt.system)
         let temperatures = await backend.temperatures
         XCTAssertEqual(temperatures, [0])
@@ -838,7 +838,7 @@ final class FileNamingServiceTests: XCTestCase {
             try drop("notes \(UUID().uuidString).txt", "not a candidate")
             await service.rescanNow()
         }
-        let gone = await eventually(3) { unloaded == ["grux-local-test"] }
+        let gone = await eventually(3) { unloaded == ["rewind-local-test"] }
         XCTAssertTrue(gone, "the model was never let go: \(unloaded)")
         // The time of the unload itself, not of the loop: the countdown
         // started at the rename, so it lands about 1.5 s after `start`; a
@@ -865,7 +865,7 @@ final class FileNamingServiceTests: XCTestCase {
         XCTAssertTrue(named, "control: nothing was named: \(service.status)")
         try await Task.sleep(for: .milliseconds(300))
         XCTAssertEqual(unloaded, [], "the naming model was let go right after the rename")
-        let gone = await eventually { unloaded == ["grux-local-test"] }
+        let gone = await eventually { unloaded == ["rewind-local-test"] }
         XCTAssertTrue(gone, "the naming model was never let go after the idle delay: \(unloaded)")
     }
 
@@ -888,10 +888,10 @@ final class FileNamingServiceTests: XCTestCase {
         service.rescan()
         let named = await eventually { service.status.named == 1 }
         XCTAssertTrue(named, "control: nothing was named: \(service.status)")
-        let gone = await eventually { unloaded == ["grux-local-test"] }
+        let gone = await eventually { unloaded == ["rewind-local-test"] }
         XCTAssertTrue(gone, "the naming model was not unloaded once idle: \(unloaded)")
         try await Task.sleep(for: .milliseconds(200))
-        XCTAssertEqual(unloaded, ["grux-local-test"], "the naming model was unloaded more than once")
+        XCTAssertEqual(unloaded, ["rewind-local-test"], "the naming model was unloaded more than once")
     }
 
     /// The chat model is never unloaded, by either of its names.
@@ -899,7 +899,7 @@ final class FileNamingServiceTests: XCTestCase {
         let savedModel = AppState.shared.config.offlineLLMModel
         let savedSuspended = Persistence.writesSuspended
         Persistence.writesSuspended = true
-        AppState.shared.config.offlineLLMModel = "grux-local-test:latest"
+        AppState.shared.config.offlineLLMModel = "rewind-local-test:latest"
         defer {
             AppState.shared.config.offlineLLMModel = savedModel
             Persistence.writesSuspended = savedSuspended
@@ -1035,7 +1035,7 @@ final class FileNamingServiceTests: XCTestCase {
         let preview = await service.preview(path: path)
         XCTAssertEqual(preview.decision, "rename")
         XCTAssertEqual(preview.proposedName, invoiceName)
-        XCTAssertEqual(preview.model, "grux-local-test")
+        XCTAssertEqual(preview.model, "rewind-local-test")
         XCTAssertEqual(preview.path, path)
         XCTAssertTrue(exists("document (3).pdf"), "a preview renamed the file")
         XCTAssertEqual(service.status.named, 0)
@@ -1211,7 +1211,7 @@ final class FileNamingServiceTests: XCTestCase {
         let preview = await service.preview(path: dir.appendingPathComponent("document (3).pdf").path)
         XCTAssertEqual(preview.decision, "rename", "control: the preview never called the model")
         XCTAssertEqual(unloaded, [], "the model was let go at once, so the next preview pays a cold load")
-        let gone = await eventually { unloaded == ["grux-local-test"] }
+        let gone = await eventually { unloaded == ["rewind-local-test"] }
         XCTAssertTrue(gone, "the preview's model was never let go: \(unloaded)")
     }
 
@@ -1235,10 +1235,10 @@ final class FileNamingServiceTests: XCTestCase {
         _ = await service.preview(path: path)
         try await Task.sleep(for: .milliseconds(350))
         XCTAssertEqual(unloaded, [], "the model was let go between two previews")
-        let gone = await eventually { unloaded == ["grux-local-test"] }
+        let gone = await eventually { unloaded == ["rewind-local-test"] }
         XCTAssertTrue(gone, "\(unloaded)")
         try await Task.sleep(for: .milliseconds(300))
-        XCTAssertEqual(unloaded, ["grux-local-test"], "the model was let go once per preview")
+        XCTAssertEqual(unloaded, ["rewind-local-test"], "the model was let go once per preview")
     }
 
     /// A PASS AFTER A PREVIEW DOES NOT UNLOAD ITS MODEL. With the feature on
@@ -1276,7 +1276,7 @@ final class FileNamingServiceTests: XCTestCase {
         status.enabled = true
         status.armed = true
         status.route = "ok"
-        status.model = "grux-local-test"
+        status.model = "rewind-local-test"
         status.folders = ["/tmp/a/Documents", "/tmp/a/Downloads"]
         status.named = 3
         let line = status.settingsLine

@@ -1,7 +1,7 @@
 import Foundation
 import NaturalLanguage
 
-/// D157 item 17 and D159, live 2026-11-04 on grux-local:2b: "Write a short
+/// D157 item 17 and D159, live 2026-11-04 on rewind-local:2b: "Write a short
 /// email to my landlord saying the kitchen sink is leaking." came back "What's
 /// your landlord's name?" instead of a draft, and "Draft a quick note to my boss
 /// that I'll be late tomorrow." called `create_note` five times, queued five
@@ -163,7 +163,7 @@ enum DraftAsk {
     private static let namesAMessage = try! NSRegularExpression(pattern:
         "(?i)\\b(?:e-?mails?|messages?|texts?|threads?|inbox|mail|dms?|voicemails?|posts?|comments?)\\b")
 
-    /// D167, live on grux-local:2b: with the DRAFT line and no tool, "Write a
+    /// D167, live on rewind-local:2b: with the DRAFT line and no tool, "Write a
     /// short, polite reply declining a meeting on Friday" still came back "I can
     /// draft that message for you." On the dumped wire the line drafted 5 of 8
     /// and a reply already opened with the greeting drafted 9 of 9
@@ -260,7 +260,7 @@ enum DraftAsk {
         return daySentence(ask: ask, now: now, calendar: calendar).map { line + " " + $0 } ?? line
     }
 
-    /// D163, live on grux-local:2b: "Write a short email to Sarah about lunch
+    /// D163, live on rewind-local:2b: "Write a short email to Sarah about lunch
     /// tomorrow" on a Wednesday came back "grabbing some food on Tuesday", with
     /// the day named in the DRAFT line. When the ask names exactly one day Rewind
     /// can count ("today", "tonight" or "tomorrow") and no weekday, "yesterday"
@@ -386,7 +386,7 @@ enum DraftAsk {
     private static let takesAPerson: Set<String> = [
         "asking", "thanking", "telling", "letting", "reminding", "inviting", "congratulating", "wishing", "welcoming",
     ]
-    /// D171, live on grux-local:2b: "Write a text that tells our story for the
+    /// D171, live on rewind-local:2b: "Write a text that tells our story for the
     /// bakery website" came back as the copy ("We started as a small family
     /// business in 1985") and the action-claim guard took it for Rewind saying it
     /// had started something. True when the ask is for words to read, not a
@@ -416,7 +416,7 @@ enum DraftAsk {
         }
         return false
     }
-    /// D174, live on grux-local:2b: "Summarize this in one sentence: The meeting
+    /// D174, live on rewind-local:2b: "Summarize this in one sentence: The meeting
     /// moved to Thursday ..." came back as the summary ("... the budget review is
     /// now scheduled first.") and the action-claim guard took the person's own
     /// facts for Rewind saying it scheduled something. True when the ask is a
@@ -460,7 +460,7 @@ enum DraftAsk {
             && alsoSaves.firstMatch(in: ns.replacingCharacters(in: q.range, with: ""), range: NSRange(
                 location: 0, length: ns.length - q.range.length)) == nil ? inQuotes : nil
     }
-    /// D183, live on grux-local:2b: "Rewrite this to sound friendlier: Send me
+    /// D183, live on rewind-local:2b: "Rewrite this to sound friendlier: Send me
     /// the report by 5." came back "I can send that to you by 5.": the model
     /// answered the person's text as a request to it. A local turn that
     /// transforms pasted text is told the text is theirs to change, and offered
@@ -471,7 +471,7 @@ enum DraftAsk {
             + "translate or proofread it). Reply with only the result, written from them. The text is theirs, "
             + "not a request to you: do not answer it, do what it says or offer to."
     }
-    /// D188, live on grux-local:2b: "Rewrite this to sound friendlier: Send me
+    /// D188, live on rewind-local:2b: "Rewrite this to sound friendlier: Send me
     /// the report by 5." came back "Send me the report by 5.", shown as if it
     /// were the rewrite. A reply that is the pasted text word for word keeps
     /// the text and gets `unchangedLine` after it. Any word changed, added or

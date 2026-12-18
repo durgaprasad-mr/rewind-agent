@@ -622,7 +622,7 @@ final class WeatherAskTests: XCTestCase {
 
     /// The live question, then the city, with no model attached at all: Rewind
     /// asks which city, takes the answer, and replies with the forecast. In
-    /// offline mode, which first run turns on for everyone who picks Grux Local
+    /// offline mode, which first run turns on for everyone who picks Rewind Local
     /// (live 2026-11-02 9:42 PM: the first build refused here and dead-ended
     /// exactly that person): a forecast is not a hosted model.
     func testTheAskThenTheCityAnswerInChatWithNoModel() async {

@@ -2,7 +2,7 @@
 """Regenerate the counts in README.md that something else derives from.
 
 WHY THIS EXISTS. `README.md` carries `swift test  # NNNN tests`, and
-`gruxai.com` reads the site's test count from exactly that line. That makes
+The project site reads its test count from exactly that line. That makes
 the README a DATA SOURCE, and a number typed by hand into a data source rots
 silently. It did: the line said 3005 while the suite ran 3,137, so a release
 would have published a count that was wrong by 132 and nothing would have
@@ -23,7 +23,7 @@ import argparse, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAC = os.path.dirname(HERE)
 README = os.path.join(os.path.dirname(MAC), "README.md")
-# The exact shape gruxai.com's fetch-facts.py greps for. Do not change it
+# The exact shape the site's fetch-facts.py greps for. Do not change it
 # without telling whoever maintains that script.
 PATTERN = re.compile(r"(swift test\s+#\s*)(\d+)( tests)")
 
@@ -51,7 +51,7 @@ def main() -> int:
     found = PATTERN.search(text)
     if not found:
         sys.exit(f"FAIL: no `swift test  # NNNN tests` line in {README}.\n"
-                 "      gruxai.com derives its test count from that line. If it moved,\n"
+                 "      the project site derives its test count from that line. If it moved,\n"
                  "      fix PATTERN here AND tell whoever maintains fetch-facts.py.")
     current = int(found.group(2))
     n = args.count if args.count is not None else measured()

@@ -2,7 +2,7 @@ import XCTest
 @testable import Rewind
 
 /// D196: "What can you do on my Mac?" is the same question as "What can you
-/// do?". Sense pass 27 (6:43 AM Nov 8) asked it on grux-local:2b and, with no
+/// do?". Sense pass 27 (6:43 AM Nov 8) asked it on rewind-local:2b and, with no
 /// fast path, the model said "I'm also ready to listen to your voice" while
 /// the microphone was not granted.
 final class CapabilityAskPlaceTests: XCTestCase {

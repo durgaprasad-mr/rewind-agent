@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-12-16T15:19:52+00:00",
+  "surface": "Rewind Agent Python companion",
+  "platform": "Linux x86_64",
+  "ollama": "0.40.22",
+  "model": "gruxai.com/grux/grux-local:2b",
+  "manifest_sha256": "2eabc8f399f7fc27a58e7b4a48189ae364e9c279d6059c473169638b0233a80a",
+  "prompt": "Summarize this launch checklist in one sentence.",
+  "context": [
+    "notes/launch.md"
+  ],
+  "response": "To ensure a successful launch, you need to confirm the release date and prepare the corresponding release notes.",
+  "wall_seconds": 6.7,
+  "frames_captured": 67,
+  "review": "Approved a seeded sample edit and verified that its saved snapshot was available.",
+  "native_macos_run": false
+}

@@ -3,7 +3,7 @@ import XCTest
 
 /// D200 item 15 (sense pass 28, seen iteration 144): Settings, Ambient showed
 /// "Local Qwen ambient brain" with a developer's companion port, "Ollama-backed
-/// Qwen3" and "Claude is the fallback", beside Grux Local everywhere else. The
+/// Qwen3" and "Claude is the fallback", beside Rewind Local everywhere else. The
 /// switch only reaches a proxy that answers Rewind's own `/api/llm/local` shape
 /// (`LocalLLMClient`), and with it off, or when that proxy does not answer,
 /// the jobs take chat's route (`AmbientLLM.completeTagged`), never Claude by name.
@@ -17,7 +17,7 @@ final class AmbientProxyCopyTests: XCTestCase {
     }
 
     private let routes: [PrivacyAsk.Route] = [
-        .thisMac(model: "Grux Local 2B"),
+        .thisMac(model: "Rewind Local 2B"),
         .otherMachine(model: "qwen3.5:4b", host: "studio.local"),
         .anthropic,
         .custom(name: "OpenRouter", host: "openrouter.ai"),

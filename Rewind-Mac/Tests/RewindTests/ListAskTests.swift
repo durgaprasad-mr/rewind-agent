@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D175, live on grux-local:2b (sense pass 22, 9:25 PM Nov 5): "Make a packing
+/// D175, live on rewind-local:2b (sense pass 22, 9:25 PM Nov 5): "Make a packing
 /// list for a weekend in Chicago" came back "I can't create a physical packing
 /// list for you to print out. I can draft a digital checklist instead if you'd
 /// like". A list the person asks for is text for them to read: on a local turn

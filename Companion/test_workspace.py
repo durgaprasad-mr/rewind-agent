@@ -112,5 +112,29 @@ class WorkspaceIntegration(unittest.TestCase):
         self.assertIn('collide', result['error'])
         self.assertEqual(len(self.call('GET', '/api/state')[1]['files']), 2)
 
+
+    def test_health_reports_status_without_token(self):
+        status, data = self.call('GET', '/api/health')
+        self.assertEqual(status, 200)
+        self.assertEqual(data['status'], 'ok')
+        self.assertEqual(data['services'], {'ollama': False, 'comfyui': False})
+        self.assertNotIn('token', data)
+
+    def test_search_finds_paths_and_content_case_insensitively(self):
+        self.apply(self.stage('notes/launch.md', '# Launch\nConfirm the RELEASE date.\n'))
+        self.apply(self.stage('notes/other.md', 'Nothing relevant.\n'))
+        status, data = self.call('GET', '/api/search?q=release')
+        self.assertEqual(status, 200)
+        self.assertEqual(
+            [(m['path'], m['line']) for m in data['matches']],
+            [('notes/launch.md', 2)],
+        )
+        self.assertIn('RELEASE', data['matches'][0]['snippet'])
+        status, data = self.call('GET', '/api/search?q=LAUNCH')
+        self.assertIn(('notes/launch.md', 0), [(m['path'], m['line']) for m in data['matches']])
+        self.assertEqual(self.call('GET', '/api/search?q=')[0], 400)
+        self.assertEqual(self.call('GET', '/api/search?q=' + 'x' * 101)[0], 400)
+
+
 if __name__ == '__main__':
     unittest.main()

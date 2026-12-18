@@ -21,6 +21,21 @@ VIDEO_NODES = {
     "CLIPLoader": ("clip_name", VIDEO_ENCODER),
     "VAELoader": ("vae_name", VIDEO_VAE),
 }
+# Every node class build_workflow() puts in the video graph, in graph order.
+# capabilities() must check all of them: a missing node otherwise surfaces
+# only as a failed submission instead of a readiness message.
+VIDEO_REQUIRED_NODES = (
+    "UNETLoader",
+    "ModelSamplingSD3",
+    "CLIPLoader",
+    "VAELoader",
+    "EmptyHunyuanLatentVideo",
+    "CLIPTextEncode",
+    "KSampler",
+    "VAEDecode",
+    "CreateVideo",
+    "SaveVideo",
+)
 MAX_MEDIA_BYTES = 64 * 1024 * 1024
 
 
@@ -66,7 +81,12 @@ def capabilities(port):
         filename for node, (field, filename) in VIDEO_NODES.items()
         if filename not in options(port, node, field)
     ]
-    missing += [node for node in ("CreateVideo", "SaveVideo") if not comfy(port, "/object_info/" + node).get(node)]
+    missing += [
+        node for node in VIDEO_REQUIRED_NODES
+        if not comfy(port, "/object_info/" + node).get(node)
+    ]
+    # A missing loader also hides its model file; report each item once.
+    missing = list(dict.fromkeys(missing))
     return {"checkpoints": [name for name in images if isinstance(name, str)], "video_missing": missing}
 
 
@@ -120,6 +140,39 @@ def submit(port, graph):
         raise MediaError("ComfyUI did not return a job ID.") from error
 
 
+def _queue_state(port, prompt_id):
+    """Return 'rendering', 'queued', or None for a ComfyUI prompt id."""
+    queue = comfy(port, "/queue")
+    for key, state in (("queue_running", "rendering"), ("queue_pending", "queued")):
+        if any(isinstance(item, list) and len(item) > 1 and item[1] == prompt_id for item in queue.get(key, [])):
+            return state
+    return None
+
+
+def cancel_queued(port, prompt_id):
+    """Remove one pending job from ComfyUI's queue.
+
+    Returns "cancelled" when the job is no longer queued, "running" when it
+    already started, and "finished" when ComfyUI has a history entry for it.
+    Only the named job is deleted; the global interrupt is never used, so
+    unrelated work in ComfyUI is untouched.
+    """
+    state = _queue_state(port, prompt_id)
+    if state == "rendering":
+        return "running"
+    if state == "queued":
+        comfy(port, "/queue", {"delete": [prompt_id]})
+        # The job may have started or finished while the delete was in flight.
+        state = _queue_state(port, prompt_id)
+        if state == "rendering":
+            return "running"
+        if state == "queued":
+            raise MediaError("ComfyUI did not remove the queued job. Try again.")
+    if comfy(port, "/history/" + prompt_id).get(prompt_id):
+        return "finished"
+    return "cancelled"
+
+
 def job_status(port, row):
     if row["output"]:
         return {"status": "complete", "output": row["output"]}
@@ -142,10 +195,9 @@ def job_status(port, row):
                     ):
                         return {"status": "complete", "output": filename}
             return {"status": "failed", "message": "The render finished without a compatible output."}
-    queue = comfy(port, "/queue")
-    for key, state in (("queue_running", "rendering"), ("queue_pending", "queued")):
-        if any(isinstance(item, list) and len(item) > 1 and item[1] == prompt_id for item in queue.get(key, [])):
-            return {"status": state}
+    state = _queue_state(port, prompt_id)
+    if state:
+        return {"status": state}
     # A job can leave the queue between reading history and reading the queue.
     if history is None and prompt_id in comfy(port, "/history/" + prompt_id):
         return {"status": "rendering"}

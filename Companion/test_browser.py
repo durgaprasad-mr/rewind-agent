@@ -75,6 +75,60 @@ class BrowserIntegration(unittest.TestCase):
         expect(p.get_by_role('button', name='Queue render')).to_be_disabled()
         self.assertEqual(self.errors, [])
 
+    def test_media_studio_draft_survives_navigation_and_model_refresh(self):
+        p = self.page
+        caps = {'checkpoints': ['a.safetensors', 'b.safetensors'], 'video_missing': []}
+        p.route('**/api/media/capabilities', lambda route: route.fulfill(json=caps))
+        p.route('**/api/media/jobs', lambda route: route.fulfill(json={'jobs': []}))
+        p.get_by_role('button', name='Media Studio', exact=True).click()
+        p.get_by_label('Image checkpoint').select_option('b.safetensors')
+        p.get_by_label('Prompt').fill('A lighthouse at dawn')
+        p.get_by_label('Media type').select_option('video')
+        p.get_by_label('Aspect ratio').select_option('portrait')
+        p.get_by_label('Seed (optional)').fill('42')
+        p.get_by_role('button', name='Files', exact=True).click()
+        p.get_by_role('button', name='Media Studio', exact=True).click()
+        expect(p.get_by_label('Prompt')).to_have_value('A lighthouse at dawn')
+        expect(p.get_by_label('Media type')).to_have_value('video')
+        expect(p.get_by_label('Aspect ratio')).to_have_value('portrait')
+        expect(p.get_by_label('Seed (optional)')).to_have_value('42')
+        p.get_by_label('Media type').select_option('image')
+        expect(p.get_by_label('Image checkpoint')).to_have_value('b.safetensors')
+        # Refreshing models revalidates the checkpoint without losing the draft.
+        caps['checkpoints'] = ['c.safetensors']
+        p.get_by_role('button', name='Refresh models', exact=True).click()
+        expect(p.get_by_label('Image checkpoint')).to_have_value('c.safetensors')
+        expect(p.get_by_label('Prompt')).to_have_value('A lighthouse at dawn')
+        expect(p.get_by_text('your draft prompt was kept', exact=False)).to_be_visible()
+        p.get_by_role('button', name='Clear draft', exact=True).click()
+        expect(p.get_by_label('Prompt')).to_have_value('')
+        expect(p.get_by_label('Media type')).to_have_value('image')
+        expect(p.get_by_label('Aspect ratio')).to_have_value('wide')
+        expect(p.get_by_label('Seed (optional)')).to_have_value('')
+        self.assertEqual(self.errors, [])
+
+    def test_cancel_queued_render_from_card(self):
+        p = self.page
+        job = {'id': 'a' * 32, 'kind': 'image', 'prompt': 'A cat', 'seed': 1,
+               'created': '2026-12-18T00:00:00+00:00', 'output': None, 'status': None}
+        p.route('**/api/media/capabilities',
+                lambda route: route.fulfill(json={'checkpoints': ['a.safetensors'], 'video_missing': []}))
+
+        def job_route(route):
+            if route.request.url.endswith('/cancel'):
+                route.fulfill(json={'id': job['id'], 'status': 'cancelled'})
+            else:
+                route.fulfill(json={'id': job['id'], 'kind': 'image', 'seed': 1, 'status': 'queued'})
+
+        p.route('**/api/media/jobs/**', job_route)
+        p.route('**/api/media/jobs', lambda route: route.fulfill(json={'jobs': [job]}))
+        p.get_by_role('button', name='Media Studio', exact=True).click()
+        expect(p.get_by_role('button', name='Cancel render', exact=True)).to_be_visible()
+        p.get_by_role('button', name='Cancel render', exact=True).click()
+        expect(p.locator('.render-card .tag')).to_have_text('cancelled')
+        expect(p.get_by_role('button', name='Cancel render', exact=True)).to_have_count(0)
+        self.assertEqual(self.errors, [])
+
     def test_model_wording_cannot_hide_the_actual_proposal_outcome(self):
         p = self.page
         p.route('**/api/agent/models', lambda route: route.fulfill(json={'models': ['test:local']}))

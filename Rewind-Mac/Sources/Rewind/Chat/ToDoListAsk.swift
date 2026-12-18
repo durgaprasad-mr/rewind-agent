@@ -2,7 +2,7 @@ import Foundation
 
 /// "Make a to-do list for the weekend" (D180 item 1), answered by Rewind. It
 /// added one task titled "List for the weekend" through the task card; with
-/// that shape gone, grux-local:2b tried add_task with the whole ask as the
+/// that shape gone, rewind-local:2b tried add_task with the whole ask as the
 /// task and answered "You'll need to use one of the available functions like
 /// `add_task`" (live 8:19 AM Nov 6). An ask to start a list with nothing on it
 /// has nothing to add yet, so Rewind asks what goes on it, in the shape the task

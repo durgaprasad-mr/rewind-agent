@@ -2,7 +2,7 @@
 // Do not edit by hand: TrainedToolsContractTests compares the two.
 
 extension TrainedTools {
-    /// Tool name to the schema hash Grux Local v4 is trained on.
+    /// Tool name to the schema hash Rewind Local v4 is trained on.
     static let v4: [String: String] = [
         "list_tasks": "1b762e0678bb9a92abfe379ec5d7b0b63103d50ab331ddab20d3b5b2bca42c31",
         "add_task": "32255166cdc5c456d90016e78070285fab821451c482a7786266da7c9fcdb460",

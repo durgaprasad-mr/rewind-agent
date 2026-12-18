@@ -11,7 +11,7 @@ import RewindShellCore
 //                           and only after a tap in Approvals (JaxToolGate.evaluate).
 //
 // All three are named `shell_` so ToolRelevance files them under the developer group and
-// they stay out of the Grux Local trained-tool contract, which covers core tools only.
+// they stay out of the Rewind Local trained-tool contract, which covers core tools only.
 
 enum ShellRecoveryTools {
 

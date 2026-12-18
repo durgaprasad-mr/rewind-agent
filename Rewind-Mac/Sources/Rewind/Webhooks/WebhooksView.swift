@@ -246,7 +246,7 @@ struct WebhookEditSheet: View {
 
             VStack(alignment: .leading, spacing: 4) {
                 Text("URL").font(.caption).foregroundStyle(.secondary)
-                TextField("https://example.com/hooks/grux", text: $url)
+                TextField("https://example.com/hooks/rewind", text: $url)
                     .textFieldStyle(.roundedBorder)
                     .autocorrectionDisabled()
             }

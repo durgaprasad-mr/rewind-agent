@@ -91,7 +91,7 @@ final class ChatStarterChipsTests: XCTestCase {
         var s = quiet()
         s.localModelSetUp = false
         let r = build(s)
-        XCTAssertEqual(r.chips.map(\.ask), ["Set up Grux Local 4B for this Mac's 16 GB"])
+        XCTAssertEqual(r.chips.map(\.ask), ["Set up Rewind Local 4B for this Mac's 16 GB"])
         XCTAssertEqual(r.chips.first?.because,
                        "no local model yet, and the 4B is the size for Macs with 16 GB and up")
     }
@@ -125,7 +125,7 @@ final class ChatStarterChipsTests: XCTestCase {
     }
 
     /// On a local model the three shell chips are not offered. Measured 2026-11-12 on the Mac
-    /// mini, Grux Local 2b, real turns with the recovery tools in its slots: the undo ask called
+    /// mini, Rewind Local 2b, real turns with the recovery tools in its slots: the undo ask called
     /// shell_undo with an id copied from a tool description, the refusal ask called nothing,
     /// and the today ask read the log and answered "I have not done that". None worked.
     func testOnALocalModelTheShellChipsAreNotOffered() {
@@ -191,7 +191,7 @@ final class ChatStarterChipsTests: XCTestCase {
         s.memoryGB = nil
         XCTAssertEqual(build(s).reason(.local), "this Mac's memory is unknown")
         s.memoryGB = 4
-        XCTAssertEqual(build(s).reason(.local), "no Grux Local size is made for a Mac under 8 GB")
+        XCTAssertEqual(build(s).reason(.local), "no Rewind Local size is made for a Mac under 8 GB")
     }
 
     // MARK: - The cap and the fill
@@ -211,13 +211,13 @@ final class ChatStarterChipsTests: XCTestCase {
         XCTAssertEqual(r.skipped.filter { $0.rule == .cap }.map(\.reason),
                        ["only 3 chips: What is wrong in Xcode: Main.swift?",
                         "only 3 chips: What did you run today? (9 commands)",
-                        "only 3 chips: Set up Grux Local 4B for this Mac's 16 GB"])
+                        "only 3 chips: Set up Rewind Local 4B for this Mac's 16 GB"])
     }
 
     func testUnlocksFillOnlyEmptySlotsAndOnlyForAMissingPermission() {
         var fresh = MacStarterState()
         fresh.memoryGB = 48
-        XCTAssertEqual(build(fresh).chips.map(\.ask), ["Set up Grux Local 9B for this Mac's 48 GB",
+        XCTAssertEqual(build(fresh).chips.map(\.ask), ["Set up Rewind Local 9B for this Mac's 48 GB",
                                                        "Let Rewind see the window I am in",
                                                        "Connect my calendar"])
 
@@ -238,7 +238,7 @@ final class ChatStarterChipsTests: XCTestCase {
         s.commandsToday = 3
         XCTAssertEqual(build(s).chips.map(\.ask), ["Why did you refuse `touch a`?",
                                                    "What did you run today? (3 commands)",
-                                                   "Set up Grux Local 9B for this Mac's 48 GB"])
+                                                   "Set up Rewind Local 9B for this Mac's 48 GB"])
     }
 
     // MARK: - Helpers
@@ -377,15 +377,15 @@ final class ChatStarterChipsTests: XCTestCase {
              state(refusal: ("9:27 AM", "touch proof.txt"), commands: 145, memory: 16),
              ["Why did you refuse `touch proof.txt`?",
               "What did you run today? (145 commands)",
-              "Set up Grux Local 4B for this Mac's 16 GB"]),
+              "Set up Rewind Local 4B for this Mac's 16 GB"]),
             ("Our test Mac, Nov 1 (a quiet day: 2 log lines, both refusals)",
              state(refusal: ("11:29 AM", "~/Desktop/Rewind"), commands: 0, memory: 16),
              ["Why did you refuse `~/Desktop/Rewind`?",
-              "Set up Grux Local 4B for this Mac's 16 GB",
+              "Set up Rewind Local 4B for this Mac's 16 GB",
               "Let Rewind see the window I am in"]),
             ("A fresh install (48 GB MacBook Pro, nothing granted yet)",
              state(commands: 0, memory: 48),
-             ["Set up Grux Local 9B for this Mac's 48 GB",
+             ["Set up Rewind Local 9B for this Mac's 48 GB",
               "Let Rewind see the window I am in",
               "Connect my calendar"]),
         ]

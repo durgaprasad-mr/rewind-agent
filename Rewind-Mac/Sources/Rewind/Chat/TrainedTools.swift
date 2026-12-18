@@ -1,7 +1,7 @@
 import CryptoKit
 import Foundation
 
-/// The tools Grux Local v4 is trained on, and the one-line signature a local
+/// The tools Rewind Local v4 is trained on, and the one-line signature a local
 /// turn sends for each instead of its full description.
 ///
 /// Rewind 3.1 sent about 6,360 prompt tokens per local turn, most of them tool
@@ -10,7 +10,7 @@ import Foundation
 /// only the short form. Every other model, and every tool the model was not
 /// trained on (new, changed, MCP), keeps its full description.
 ///
-/// A tool is compacted only when BOTH hold: the turn's model is a Grux Local
+/// A tool is compacted only when BOTH hold: the turn's model is a Rewind Local
 /// tag ending `-v4` (`isTrainedModel`), and the tool's name is in `v4` with the
 /// hash of its full definition unchanged since training (`schemaHash`). The
 /// training run reads Resources/RewindLocal/trained-tools-v4.json, written from
@@ -19,17 +19,17 @@ import Foundation
 enum TrainedTools {
 
     /// The contract and the model tag suffix it is for. Version 3 is what the
-    /// Grux Local -v3 candidates were trained on (Rewind 3.2.0's contract, file
-    /// sha256 3f5a0d40, 57 tools; staged on the test Mac as grux-local:4b-v3,
+    /// Rewind Local -v3 candidates were trained on (Rewind 3.2.0's contract, file
+    /// sha256 3f5a0d40, 57 tools; staged on the test Mac as rewind-local:4b-v3,
     /// never published). Rewind 3.3 changed three of those tools and the system
     /// text, so its contract is version 4: a -v3 model gets every tool in full
     /// under 3.3, as any other model does, and a -v4 model trains on this file.
     static let version = 4
     static let tagSuffix = "-v4"
 
-    /// Whether `modelId` is a Grux Local tag trained on this contract:
-    /// `grux-local:4b-v4`, `gruxai.com/grux/grux-local:4b-v4`. Older tags
-    /// (`grux-local:4b`) and every other model are not.
+    /// Whether `modelId` is a Rewind Local tag trained on this contract:
+    /// `rewind-local:4b-v4`, `gruxai.com/grux/grux-local:4b-v4`. Older tags
+    /// (`rewind-local:4b`) and every other model are not.
     static func isTrainedModel(_ modelId: String) -> Bool {
         let id = modelId.trimmingCharacters(in: .whitespaces).lowercased()
         guard let colon = id.lastIndex(of: ":") else { return false }
@@ -116,7 +116,7 @@ enum TrainedTools {
     }
 
     /// The tools a local turn on `modelId` sends: each trained, unchanged tool
-    /// as its signature when the model is a v4 Grux Local tag, every other
+    /// as its signature when the model is a v4 Rewind Local tag, every other
     /// tool, and every tool for every other model, exactly as given.
     static func forModel(_ modelId: String, _ tools: [ClaudeTool]) -> [ClaudeTool] {
         guard isTrainedModel(modelId) else { return tools }
@@ -167,7 +167,7 @@ enum TrainedTools {
                 + "TrainedTools.contract on ChatService.allTools()",
             "schema_sha256_of": "the full tool object {name, description, parameters} as JSON with sorted keys, no "
                 + "whitespace, slashes escaped (Foundation JSONSerialization, .sortedKeys): the bytes the app sends",
-            "compact_rule": "description replaced by signature; parameters unchanged; only on a grux-local tag ending "
+            "compact_rule": "description replaced by signature; parameters unchanged; only on a rewind-local tag ending "
                 + "\(tagSuffix), only for a tool whose schema_sha256 still matches. Every other tool keeps its full "
                 + "description on the same turn",
             "stable_head": LocalTurn.stableHead,
@@ -220,7 +220,7 @@ extension TrainedTools {
         // Do not edit by hand: TrainedToolsContractTests compares the two.
 
         extension TrainedTools {
-            /// Tool name to the schema hash Grux Local v4 is trained on.
+            /// Tool name to the schema hash Rewind Local v4 is trained on.
             static let v4: [String: String] = [
         \(rows.joined(separator: "\n"))
             ]

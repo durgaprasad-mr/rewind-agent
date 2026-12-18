@@ -20,7 +20,7 @@ enum FileNamingIO {
 
 /// "Files that name themselves": a new screenshot, or a new image or PDF in
 /// Downloads with a machine-made name, is renamed from the text it shows.
-/// Design: docs/superpowers/specs/2026-10-27-files-name-themselves-design.md.
+/// Design: the design notes
 ///
 /// Off by default, and while off it touches no folder at all: macOS protects
 /// Desktop, Documents and Downloads, and a read before there is a window to

@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D171, live 2026-11-05 11:51 AM on grux-local:2b: "Write a text that tells
+/// D171, live 2026-11-05 11:51 AM on rewind-local:2b: "Write a text that tells
 /// our story for the bakery website, two sentences" came back as the copy
 /// ("We started as a small family business in 1985, ...") and the local
 /// action-claim guard replaced it with "I have not done that. Want me to?".

@@ -95,7 +95,7 @@ struct ModelUpdateReport: Equatable {
     }
 
     /// The catalog model that fits this Mac best, whether it is here yet, and how
-    /// many more fit. It read "Grux Local 4B runs here (great fit), and 7 more."
+    /// many more fit. It read "Rewind Local 4B runs here (great fit), and 7 more."
     /// under "7 models installed", which counts as 8 installed models and claims
     /// "runs here" of a model never pulled (D138 item 5). Downloaded is said only
     /// when a running server lists it, as `chatSummary` reads it.

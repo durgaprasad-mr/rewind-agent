@@ -1,10 +1,10 @@
 import XCTest
 @testable import Rewind
 
-/// D189, sense pass 25 (D186's own live proof, 7:28 AM Nov 7, grux-local:2b with
+/// D189, sense pass 25 (D186's own live proof, 7:28 AM Nov 7, rewind-local:2b with
 /// the ABOUT_YOU block in the prompt): "Can I use a smarter model?" got "You'll
 /// need to add a new one in the Models tab" (there is no Models tab; Local
-/// Models offers Grux Local 4B with PULL, and a Claude key works), and "Do you
+/// Models offers Rewind Local 4B with PULL, and a Claude key works), and "Do you
 /// work without internet?" got "Yes, I run locally on this Mac so I don't need
 /// an internet connection to operate." (weather, web search and the update
 /// check go online). A prompt fact does not make a 2B model answer right, so
@@ -28,7 +28,7 @@ final class SelfAskTests: XCTestCase {
         "Can I use a smarter model, please?",
         "Can I use a smarter model? Thanks!",
         // D200 item 16 (sense pass 28, thread 9ABC7FE6): "right now" sent
-        // this to grux-local:2b, which added "I don't have access to the full
+        // this to rewind-local:2b, which added "I don't have access to the full
         // list of available models."
         "Which model are you using right now?",
         "What model are you using now?",
@@ -180,28 +180,28 @@ final class SelfAskTests: XCTestCase {
     static let paletteDoor = HowItWorksCopy.localModelsLine(door: .developer, developerUnlocked: false)
 
     func testOnTheSmallLocalModelItNamesTheBetterPickAndItsPullButton() {
-        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Grux Local 2B"), chatLocalModel: Self.twoB.id,
+        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Rewind Local 2B"), chatLocalModel: Self.twoB.id,
                                          pick: Self.fourB, pickInstalled: false, claudeKey: false,
                                          localModelsLine: Self.paletteDoor)
-        XCTAssertTrue(reply.contains("Grux Local 2B"), reply)
-        XCTAssertTrue(reply.contains("Grux Local 4B"), reply)
+        XCTAssertTrue(reply.contains("Rewind Local 2B"), reply)
+        XCTAssertTrue(reply.contains("Rewind Local 4B"), reply)
         XCTAssertTrue(reply.contains("PULL"), reply)
         XCTAssertTrue(reply.contains(Self.paletteDoor), reply)
         XCTAssertTrue(reply.contains("Anthropic API key in Settings, \(SettingsPane.models.label)"), reply)
         XCTAssertFalse(reply.contains("Models tab"), reply)
     }
 
-    /// Live 7:24 PM Nov 7: the route's name is the composer's ("Grux Local"),
-    /// so "Chat runs on Grux Local ... recommends Grux Local 4B" hid the size.
+    /// Live 7:24 PM Nov 7: the route's name is the composer's ("Rewind Local"),
+    /// so "Chat runs on Rewind Local ... recommends Rewind Local 4B" hid the size.
     func testACatalogModelIsNamedWithItsSize() {
-        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Grux Local"), chatLocalModel: Self.twoB.id,
+        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Rewind Local"), chatLocalModel: Self.twoB.id,
                                          pick: Self.fourB, pickInstalled: false, claudeKey: false,
                                          localModelsLine: Self.paletteDoor)
-        XCTAssertTrue(reply.hasPrefix("Chat runs on Grux Local 2B"), reply)
-        let offline = SelfAsk.offlineReply(route: .thisMac(model: "Grux Local"), offlineMode: false,
+        XCTAssertTrue(reply.hasPrefix("Chat runs on Rewind Local 2B"), reply)
+        let offline = SelfAsk.offlineReply(route: .thisMac(model: "Rewind Local"), offlineMode: false,
                                            searchReady: false, updateCheckOn: false, hostedVoice: false,
                                            localModelsLine: Self.paletteDoor, chatLocalModel: Self.twoB.id)
-        XCTAssertTrue(offline.contains("Grux Local 2B"), offline)
+        XCTAssertTrue(offline.contains("Rewind Local 2B"), offline)
     }
 
     /// A custom endpoint on this Mac is `.thisMac` under its own name: it is
@@ -215,7 +215,7 @@ final class SelfAskTests: XCTestCase {
     }
 
     func testAnInstalledPickIsChosenWithUse() {
-        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Grux Local 2B"), chatLocalModel: Self.twoB.id,
+        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Rewind Local 2B"), chatLocalModel: Self.twoB.id,
                                          pick: Self.fourB, pickInstalled: true, claudeKey: false,
                                          localModelsLine: Self.paletteDoor)
         XCTAssertTrue(reply.contains("USE"), reply)
@@ -223,7 +223,7 @@ final class SelfAskTests: XCTestCase {
     }
 
     func testOnThePickItSaysSoAndOffersClaude() {
-        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Grux Local 4B"), chatLocalModel: Self.fourB.id,
+        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Rewind Local 4B"), chatLocalModel: Self.fourB.id,
                                          pick: Self.fourB, pickInstalled: true, claudeKey: false,
                                          localModelsLine: Self.paletteDoor)
         XCTAssertTrue(reply.contains("already"), reply)
@@ -232,7 +232,7 @@ final class SelfAskTests: XCTestCase {
     }
 
     func testASavedKeyPointsAtUseClaude() {
-        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Grux Local 2B"), chatLocalModel: Self.twoB.id,
+        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Rewind Local 2B"), chatLocalModel: Self.twoB.id,
                                          pick: Self.fourB, pickInstalled: false, claudeKey: true,
                                          localModelsLine: Self.paletteDoor)
         XCTAssertTrue(reply.contains("Use Claude"), reply)
@@ -244,8 +244,8 @@ final class SelfAskTests: XCTestCase {
     /// only that press moves chat (`ClaudeSwitchOffer.needsKeyLine`).
     func testWithNoKeyOnALocalRouteItNamesUseClaudeToo() {
         for key in [false, nil] as [Bool?] {
-            for route in [PrivacyAsk.Route.thisMac(model: "Grux Local 2B"),
-                          .otherMachine(model: "Grux Local 2B", host: "studio.local")] {
+            for route in [PrivacyAsk.Route.thisMac(model: "Rewind Local 2B"),
+                          .otherMachine(model: "Rewind Local 2B", host: "studio.local")] {
                 let reply = SelfAsk.smarterReply(chosen: .local, route: route, chatLocalModel: Self.twoB.id, pick: Self.fourB,
                                                  pickInstalled: false, claudeKey: key, localModelsLine: Self.paletteDoor)
                 XCTAssertTrue(reply.contains("add an Anthropic API key in Settings, \(SettingsPane.models.label), "
@@ -282,8 +282,8 @@ final class SelfAskTests: XCTestCase {
     /// there (`ClaudeSwitchOffer.decide` is `.none`) and a saved key moves
     /// chat to Claude by itself, so the reply must not name the button.
     func testClaudeChosenRoutedLocalSaysAKeyAloneIsTheStep() {
-        for route in [PrivacyAsk.Route.thisMac(model: "Grux Local 2B"),
-                      .otherMachine(model: "Grux Local 2B", host: "studio.local")] {
+        for route in [PrivacyAsk.Route.thisMac(model: "Rewind Local 2B"),
+                      .otherMachine(model: "Rewind Local 2B", host: "studio.local")] {
             let reply = SelfAsk.smarterReply(chosen: .anthropic, route: route, chatLocalModel: Self.twoB.id,
                                              pick: Self.fourB, pickInstalled: false, claudeKey: false,
                                              localModelsLine: Self.paletteDoor)
@@ -297,8 +297,8 @@ final class SelfAskTests: XCTestCase {
     /// provider and every local state: it names the button exactly when a key
     /// saved now would make Settings draw it.
     func testTheStepAgreesWithTheButtonForEveryChoice() {
-        let routes: [PrivacyAsk.Route] = [.thisMac(model: "Grux Local 2B"),
-                                          .otherMachine(model: "Grux Local 2B", host: "studio.local"),
+        let routes: [PrivacyAsk.Route] = [.thisMac(model: "Rewind Local 2B"),
+                                          .otherMachine(model: "Rewind Local 2B", host: "studio.local"),
                                           .custom(name: "LM Studio", host: "127.0.0.1"),
                                           .none(step: "Start Ollama first.")]
         for chosen in [ActiveProvider.anthropic, .local, .custom(UUID())] {
@@ -330,7 +330,7 @@ final class SelfAskTests: XCTestCase {
     }
 
     func testWithNothingThatFitsItSaysSo() {
-        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Grux Local 2B"), chatLocalModel: Self.twoB.id,
+        let reply = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Rewind Local 2B"), chatLocalModel: Self.twoB.id,
                                          pick: nil, pickInstalled: false, claudeKey: false,
                                          localModelsLine: Self.paletteDoor)
         XCTAssertFalse(reply.contains("PULL"), reply)
@@ -340,11 +340,11 @@ final class SelfAskTests: XCTestCase {
     // MARK: Without the internet
 
     func testOnThisMacChatWorksOfflineAndItNamesWhatDoesNot() {
-        let reply = SelfAsk.offlineReply(route: .thisMac(model: "Grux Local 2B"), offlineMode: false,
+        let reply = SelfAsk.offlineReply(route: .thisMac(model: "Rewind Local 2B"), offlineMode: false,
                                          searchReady: true, updateCheckOn: true, hostedVoice: false,
                                          localModelsLine: Self.paletteDoor)
         XCTAssertTrue(reply.hasPrefix("Yes"), reply)
-        XCTAssertTrue(reply.contains("Grux Local 2B"), reply)
+        XCTAssertTrue(reply.contains("Rewind Local 2B"), reply)
         XCTAssertTrue(reply.contains("weather"), reply)
         XCTAssertTrue(reply.contains("web search"), reply)
         XCTAssertTrue(reply.contains("update check"), reply)
@@ -352,7 +352,7 @@ final class SelfAskTests: XCTestCase {
     }
 
     func testWhatIsOffIsNotNamedAsNeedingTheInternet() {
-        let reply = SelfAsk.offlineReply(route: .thisMac(model: "Grux Local 2B"), offlineMode: true,
+        let reply = SelfAsk.offlineReply(route: .thisMac(model: "Rewind Local 2B"), offlineMode: true,
                                          searchReady: false, updateCheckOn: false, hostedVoice: false,
                                          localModelsLine: Self.paletteDoor)
         XCTAssertFalse(reply.contains("web search,"), reply)
@@ -362,7 +362,7 @@ final class SelfAskTests: XCTestCase {
     }
 
     func testTheHostedVoiceIsNamed() {
-        let reply = SelfAsk.offlineReply(route: .thisMac(model: "Grux Local 2B"), offlineMode: false,
+        let reply = SelfAsk.offlineReply(route: .thisMac(model: "Rewind Local 2B"), offlineMode: false,
                                          searchReady: false, updateCheckOn: false, hostedVoice: true,
                                          localModelsLine: Self.paletteDoor)
         XCTAssertTrue(reply.contains("ElevenLabs"), reply)
@@ -386,7 +386,7 @@ final class SelfAskTests: XCTestCase {
 
     func testRepliesCarryNoDashes() {
         let replies = [
-            SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Grux Local 2B"), chatLocalModel: Self.twoB.id, pick: Self.fourB,
+            SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Rewind Local 2B"), chatLocalModel: Self.twoB.id, pick: Self.fourB,
                                  pickInstalled: false, claudeKey: false, localModelsLine: Self.paletteDoor),
             SelfAsk.offlineReply(route: .anthropic, offlineMode: true, searchReady: true, updateCheckOn: true,
                                  hostedVoice: true, localModelsLine: Self.paletteDoor),
@@ -473,7 +473,7 @@ final class SelfAskTests: XCTestCase {
             }
         }
         // On the local route USE does switch chat, so it stays.
-        let local = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Grux Local"), chatLocalModel: Self.twoB.id,
+        let local = SelfAsk.smarterReply(chosen: .local, route: .thisMac(model: "Rewind Local"), chatLocalModel: Self.twoB.id,
                                          pick: Self.fourB, pickInstalled: true, claudeKey: false,
                                          localModelsLine: Self.paletteDoor)
         XCTAssertTrue(local.contains("click USE on its card"), local)

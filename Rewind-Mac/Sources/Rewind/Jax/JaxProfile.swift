@@ -171,7 +171,7 @@ final class JaxProfile: ObservableObject {
         (learned ? cloneHeader(name: name) : newHeader(name: name)) + "\n\n" + guardrails(name: name)
     }
 
-    /// For a person nothing is learned about yet. Measured on Grux Local 2B
+    /// For a person nothing is learned about yet. Measured on Rewind Local 2B
     /// (`logs/s24exp/`): with this header and `AboutYou`, "Hi! What are you?"
     /// answered "I'm Jax, an assistant running on your Mac."
     private static func newHeader(name: String) -> String { """

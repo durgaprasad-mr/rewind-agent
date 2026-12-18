@@ -340,7 +340,7 @@ enum JaxToolGate {
         "shell_run", "shell_run_confirmed", "shell_start", "shell_end", "shell_undo",
         "shell_restore_snapshot",
         // The person's tasks and the suggestions above them. Measured 2026-11-12 on the
-        // Mac mini: Grux Local 2b answered "write a list" by checking off three of the
+        // Mac mini: Rewind Local 2b answered "write a list" by checking off three of the
         // person's real tasks, and nothing asked. A task the person asked for in their own
         // words still runs at once, because its card is the confirmation
         // (PIMConfirmationController.dispatch, personAsked); a model's call waits here.

@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// P-E-3: the Labs door opens onto a shelf. Eight cards, one line each on what
-/// the surface is for, in the accepted shape A (`docs/superpowers/visuals/
+/// the surface is for, in the accepted shape A (the design notes
 /// labs-a.png`, accepted 2026-09-22).
 ///
 /// The cards are read from the registry (every row whose door is Labs, in

@@ -1,7 +1,7 @@
 # Rewind Security Model
 
 LAST_UPDATED: 2026-08-26
-CONTACT: jack@dotcomjack.com
+CONTACT: see ../SECURITY.md (private vulnerability reporting)
 
 Rewind is a native macOS assistant that watches the active window, listens to
 mic and ambient audio, captures screens via ScreenCaptureKit, and talks to

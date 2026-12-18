@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// Grux Local v4 is trained on Resources/RewindLocal/trained-tools-v4.json, and
+/// Rewind Local v4 is trained on Resources/RewindLocal/trained-tools-v4.json, and
 /// a v4 turn sends those bytes (TrainedTools). These hold the file, the table
 /// and the app's own tools to one another, so the model never meets a tool it
 /// was not trained on as a signature.
@@ -30,7 +30,7 @@ final class TrainedToolsContractTests: XCTestCase {
     func test_noTrainedToolChangedSinceTraining() {
         XCTAssertFalse(TrainedTools.v4.isEmpty, "the table is empty, so this guards nothing")
         let drifted = TrainedTools.drifted(ChatService.allTools())
-        XCTAssertEqual(drifted, [], "These tools changed since Grux Local \(TrainedTools.tagSuffix) was trained on them: "
+        XCTAssertEqual(drifted, [], "These tools changed since Rewind Local \(TrainedTools.tagSuffix) was trained on them: "
             + "\(drifted.joined(separator: ", ")). Revert the change, or remove them from the contract and the table "
             + "(they then keep their full description), or bump TrainedTools.version, regenerate and retrain.")
     }
@@ -40,7 +40,7 @@ final class TrainedToolsContractTests: XCTestCase {
     /// new training run. A removal or a changed hash under the same version
     /// fails here either way, because the row is the whole table.
     ///   3: Rewind 3.2.0's contract (file 3f5a0d40, 57 tools), trained into the
-    ///      Grux Local -v3 candidates (grux-local:4b-v3 staged 2026-11-03, never
+    ///      Rewind Local -v3 candidates (rewind-local:4b-v3 staged 2026-11-03, never
     ///      published).
     ///   4: Rewind 3.3.0's contract (the loop changed compose_email, list_inbox
     ///      and remember_slang, and the system text). Written, not yet trained.
@@ -81,13 +81,13 @@ final class TrainedToolsContractTests: XCTestCase {
     }
 
     func test_onlyAV4RewindLocalTagIsTrained() {
-        for id in ["grux-local:4b-v4", "gruxai.com/grux/grux-local:2b-v4", "REWIND-LOCAL:9b-v4"] {
+        for id in ["rewind-local:4b-v4", "gruxai.com/grux/grux-local:2b-v4", "REWIND-LOCAL:9b-v4"] {
             XCTAssertTrue(TrainedTools.isTrainedModel(id), id)
         }
         // A -v3 model was trained on version 3, not this contract (3.3 merge).
-        for id in ["grux-local:4b", "gruxai.com/grux/grux-local:4b", "grux-local:4b-v2", "qwen3.5:4b-v4",
-                   "grux-local:4b-v3", "gruxai.com/grux/grux-local:4b-v3",
-                   "grux-local-v4", "grux-local", "", "my-grux-local:4b-v4", "grux-local:4b-v4x"] {
+        for id in ["rewind-local:4b", "gruxai.com/grux/grux-local:4b", "rewind-local:4b-v2", "qwen3.5:4b-v4",
+                   "rewind-local:4b-v3", "gruxai.com/grux/grux-local:4b-v3",
+                   "rewind-local-v4", "rewind-local", "", "my-rewind-local:4b-v4", "rewind-local:4b-v4x"] {
             XCTAssertFalse(TrainedTools.isTrainedModel(id), id)
         }
     }
@@ -100,14 +100,14 @@ final class TrainedToolsContractTests: XCTestCase {
         let changed = ClaudeTool(name: trained.name, description: trained.description + " Changed.",
                                  inputSchema: trained.inputSchema)
         let mcp = ClaudeTool(name: "mcp_files_read", description: "Read a file. Long text.", inputSchema: ["type": "object"])
-        let out = TrainedTools.forModel("grux-local:4b-v4", [trained, changed, mcp])
+        let out = TrainedTools.forModel("rewind-local:4b-v4", [trained, changed, mcp])
         XCTAssertEqual(out.map(\.name), [trained.name, trained.name, mcp.name], "order and membership hold")
         XCTAssertEqual(out[0].description, TrainedTools.signature(trained))
         XCTAssertNotEqual(out[0].description, trained.description, "control: the signature is not the description")
         XCTAssertEqual(TrainedTools.wire(out[0].inputSchema), TrainedTools.wire(trained.inputSchema), "parameters unchanged")
         XCTAssertEqual(out[1].description, changed.description, "a changed tool keeps its full description")
         XCTAssertEqual(out[2].description, mcp.description, "an untrained tool keeps its full description")
-        for model in ["grux-local:4b", "qwen3.5:4b", "claude-sonnet-5-5"] {
+        for model in ["rewind-local:4b", "qwen3.5:4b", "claude-sonnet-5-5"] {
             XCTAssertEqual(TrainedTools.forModel(model, [trained]).map(\.description), [trained.description], model)
         }
     }

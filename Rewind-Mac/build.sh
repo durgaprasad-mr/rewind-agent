@@ -113,7 +113,7 @@ cp Info.plist "$APP/Contents/Info.plist"
 # this bundle as .bundle resources.
 #
 # Measured 2026-08-23, before this block existed: the app carried zero licence
-# files while gruxai.com told visitors "the licence text is in the app bundle".
+# files while rewind-agent told visitors "the licence text is in the app bundle".
 # The notices are GENERATED from Package.resolved, so a new dependency cannot
 # quietly ship uncredited, and ThirdPartyNoticesTests fails when this file drifts.
 echo "  bundling licences…"

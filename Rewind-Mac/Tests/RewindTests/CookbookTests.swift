@@ -152,7 +152,7 @@ final class CookbookTests: XCTestCase {
     // bigger-is-better proxy D-COOKBOOK retired: the S1 eval measured gemma4:26b
     // (19.2 GB) above every larger model on Rewind's jobs. So the property is now
     // that a big machine gets the best measured model of all, rather than one the
-    // small machines are also offered. Grux Local (2026-10-23) went further: its
+    // small machines are also offered. Rewind Local (2026-10-23) went further: its
     // 4B measured above every larger model, so a 16 GB and a 128 GB Mac now share
     // the headline, and the property is only that the big machine is not handed
     // less than the best measured model.

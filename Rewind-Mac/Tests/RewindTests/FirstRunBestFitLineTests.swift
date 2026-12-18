@@ -2,7 +2,7 @@ import XCTest
 @testable import Rewind
 
 /// D138 item 5 (sense pass 15, `fr80/update-1.png`). First run's last screen read
-/// "Ollama is running, 7 models installed." over "Grux Local 4B runs here (great
+/// "Ollama is running, 7 models installed." over "Rewind Local 4B runs here (great
 /// fit), and 7 more.", which reads as 8 installed models, and said "runs here" of a
 /// model that was not downloaded. The catalog line now says which model fits this
 /// Mac best, whether it is on this Mac yet, and counts the other catalog models as

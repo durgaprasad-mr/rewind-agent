@@ -3,7 +3,7 @@ import XCTest
 
 /// D25: most of the catalog needs a recent Ollama. Read from each model's own
 /// registry config on 2026-10-29 (`requires`): Qwen 3.5, Qwen 3 VL and gpt-oss
-/// need 0.30.0, Gemma 4 0.30.9, Qwen 3.8 0.32.12, Grux Local 0.19.0. A Mac on an
+/// need 0.30.0, Gemma 4 0.30.9, Qwen 3.8 0.32.12, Rewind Local 0.19.0. A Mac on an
 /// older Ollama (this Mini ran 0.22.0 a week before) was offered Pull on a
 /// headline its server cannot run. Rewind now reads the server's version and
 /// recommends only what it runs, and says what needs updating.
@@ -97,7 +97,7 @@ final class CookbookOllamaVersionTests: XCTestCase {
 
     // MARK: - The recommendation
 
-    /// On an Ollama too old for Grux Local the headline is the best model it runs,
+    /// On an Ollama too old for Rewind Local the headline is the best model it runs,
     /// and the default written to config.json follows it.
     func test_theHeadlineIsTheBestModelThisOllamaRuns() {
         let sixteen = mac(ramGB: 16, gpuGB: 11.84)
@@ -114,13 +114,13 @@ final class CookbookOllamaVersionTests: XCTestCase {
         }
     }
 
-    /// Grux Local needs 0.19.0, so from there it headlines every tier again.
+    /// Rewind Local needs 0.19.0, so from there it headlines every tier again.
     func test_rewindLocalHeadlinesFromItsMinimumUp() {
         let tiers = [mac(ramGB: 8, gpuGB: 5.5), mac(ramGB: 16, gpuGB: 11.84), mac(ramGB: 64, gpuGB: 48)]
         for machine in tiers {
-            XCTAssertEqual(Cookbook.headline(for: machine, ollamaVersion: "0.19.0")?.displayName, "Grux Local")
-            XCTAssertEqual(Cookbook.headline(for: machine, ollamaVersion: "0.22.0")?.displayName, "Grux Local")
-            XCTAssertNotEqual(Cookbook.headline(for: machine, ollamaVersion: "0.18.99")?.displayName, "Grux Local")
+            XCTAssertEqual(Cookbook.headline(for: machine, ollamaVersion: "0.19.0")?.displayName, "Rewind Local")
+            XCTAssertEqual(Cookbook.headline(for: machine, ollamaVersion: "0.22.0")?.displayName, "Rewind Local")
+            XCTAssertNotEqual(Cookbook.headline(for: machine, ollamaVersion: "0.18.99")?.displayName, "Rewind Local")
         }
     }
 
@@ -131,7 +131,7 @@ final class CookbookOllamaVersionTests: XCTestCase {
         let ids = Set(live.needsNewerOllama.map(\.id))
         XCTAssertTrue(ids.contains("qwen3.5:4b"))
         XCTAssertTrue(ids.contains("qwen3.5:2b"))
-        XCTAssertFalse(ids.contains("gruxai.com/grux/grux-local:4b"), "0.22.0 runs Grux Local")
+        XCTAssertFalse(ids.contains("gruxai.com/grux/grux-local:4b"), "0.22.0 runs Rewind Local")
         XCTAssertTrue(Set(live.fitting.map(\.id)).isDisjoint(with: ids))
         XCTAssertTrue(Set(live.tooBig.map(\.id)).isDisjoint(with: ids), "too big wins: it is listed once")
         XCTAssertEqual(live.headline?.id, live.fitting.first?.id)

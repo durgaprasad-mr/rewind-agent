@@ -47,7 +47,7 @@ struct MacStarterState: Equatable, Sendable {
     var chatCanReadAuditLog = ChatStarterChips.chatCanReadAuditLog
     /// Whether chat is routed to a local model (ChatService.isLocalTurn). A local model gets
     /// the recovery tools in its slots for a chip's ask, and does not use them reliably yet
-    /// (measured 2026-11-12, Grux Local 2b), so the three shell chips are not offered there.
+    /// (measured 2026-11-12, Rewind Local 2b), so the three shell chips are not offered there.
     var chatOnLocalModel = false
 }
 
@@ -67,7 +67,7 @@ enum ChatStarterChips {
     /// today chips by `shell_audit_log` (`ShellRecoveryTools`). Set one false and its chips go
     /// dark with that reason, which is what they did before those tools existed.
     ///
-    /// The setup chips (Grux Local and the two unlocks) need no switch: chat has no tool that
+    /// The setup chips (Rewind Local and the two unlocks) need no switch: chat has no tool that
     /// grants a permission or pulls a model, but the reply they ask for is a walk through the
     /// one step, and chat's capability block (`FeatureRegistry.systemPromptBlock`) names every
     /// missing piece.
@@ -174,9 +174,9 @@ enum ChatStarterChips {
             guard !setUp else { return .skip("a local model is already set up") }
             guard let gb = s.memoryGB else { return .skip("this Mac's memory is unknown") }
             guard let fit = localSize(memoryGB: gb) else {
-                return .skip("no Grux Local size is made for a Mac under 8 GB")
+                return .skip("no Rewind Local size is made for a Mac under 8 GB")
             }
-            return .chip(Chip(ask: "Set up Grux Local \(fit.label) for this Mac's \(gb) GB",
+            return .chip(Chip(ask: "Set up Rewind Local \(fit.label) for this Mac's \(gb) GB",
                               because: "no local model yet, and the \(fit.label) is the size for Macs with \(fit.floor) GB and up"))
         }())
 
@@ -200,7 +200,7 @@ enum ChatStarterChips {
 
     // MARK: - Helpers, pure
 
-    /// The Grux Local size for this memory, from the same table the installer uses
+    /// The Rewind Local size for this memory, from the same table the installer uses
     /// (`FileNamingRoute.idealRewindLocalTag`), so the chip never names a size the setup would
     /// not pull. Under 8 GB nothing is offered: the 2B is made for 8 GB Macs.
     static func localSize(memoryGB gb: Int) -> (label: String, floor: Int)? {

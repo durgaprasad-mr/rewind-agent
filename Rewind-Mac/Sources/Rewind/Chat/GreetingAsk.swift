@@ -1,7 +1,7 @@
 import Foundation
 
 /// D211, sense pass 32 (8:12 PM Nov 9): a stranger's first message "hey" waited
-/// 8.5 s on Grux Local 2B and came back "Hey. How's your Monday off starting?",
+/// 8.5 s on Rewind Local 2B and came back "Hey. How's your Monday off starting?",
 /// a day off nobody mentioned (the same reply at 5:40 AM, D205 item 2). A
 /// message that is only a greeting is answered at once with no model, and says
 /// nothing about the person: in a chat that has asked nothing yet it names the

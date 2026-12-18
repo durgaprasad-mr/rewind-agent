@@ -2,7 +2,7 @@ import XCTest
 @testable import Rewind
 
 /// release/3.2: a stalled pull tries again. Measured 2026-10-31 on a MacBook,
-/// the first-run press of Grux Local 9B ended after 3m50s with Ollama's
+/// the first-run press of Rewind Local 9B ended after 3m50s with Ollama's
 /// "context canceled" during a registry stall, and the one click was spent.
 @MainActor
 final class PullRetryTests: XCTestCase {

@@ -78,7 +78,7 @@ enum ToolRelevance {
 
     /// The recovery tools a starter chip's ask needs, by its shape, in the order the model
     /// uses them; none for any other words. A lean local turn gives these slots of their
-    /// own (ChatService.assemblePendingContext), so a chip works on Grux Local.
+    /// own (ChatService.assemblePendingContext), so a chip works on Rewind Local.
     static func chipTools(for utterance: String) -> [String] {
         let lowered = utterance.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         if lowered.hasPrefix("undo `") { return [ShellRecoveryTools.listTool, ShellRecoveryTools.restoreTool] }

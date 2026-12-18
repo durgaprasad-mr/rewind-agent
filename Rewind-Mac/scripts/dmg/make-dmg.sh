@@ -7,8 +7,8 @@
 # Why a DMG and a stable name. Until 3.0 the release shipped zips and the site linked the
 # releases page, so a stranger had to pick the app out of release notes, two identical
 # zips and a source archive. A disk image that opens on "Drag Rewind into Applications" is
-# what a Mac user expects, and gruxai.com links
-#   https://github.com/dotcomjack/grux/releases/latest/download/Grux.dmg
+# what a Mac user expects, and rewind-agent links
+#   https://github.com/durgaprasad-mr/rewind-agent/releases/latest/download/Rewind.dmg
 # directly. That URL only works if EVERY release uploads an asset named exactly Rewind.dmg,
 # and the site's deploy refuses when it does not resolve.
 #

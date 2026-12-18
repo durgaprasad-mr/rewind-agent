@@ -88,8 +88,8 @@ final class AmbientFallbackRouteTests: XCTestCase {
 
     /// The caption says what the refusal means for a local route.
     func testTheCaptionSaysALocalRouteWritesNothingWhileItIsDown() {
-        for route in [PrivacyAsk.Route.thisMac(model: "Grux Local 2B"),
-                      .otherMachine(model: "Grux Local 2B", host: "mini.local")] {
+        for route in [PrivacyAsk.Route.thisMac(model: "Rewind Local 2B"),
+                      .otherMachine(model: "Rewind Local 2B", host: "mini.local")] {
             for brain in [false, true] {
                 let text = NightlyPassCaption.text(brainOn: brain, route: route, claudeKey: false)
                 XCTAssertTrue(text.contains("they write nothing while it is not running"), text)

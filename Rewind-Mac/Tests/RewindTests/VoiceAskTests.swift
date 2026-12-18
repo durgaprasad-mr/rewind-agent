@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D184, live 2026-11-07 12:27 AM on grux-local:2b (sense pass 23): "How do I
+/// D184, live 2026-11-07 12:27 AM on rewind-local:2b (sense pass 23): "How do I
 /// make you read your replies out loud?" came back "I don't have the ability to
 /// speak out loud or generate audio directly. You'll need to use a voice
 /// assistant or a separate app for that." Rewind reads its replies aloud: the

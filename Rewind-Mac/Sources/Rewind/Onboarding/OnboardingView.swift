@@ -182,7 +182,7 @@ struct ModelKeyStep: View {
     // the model instead, and deliberately: a rejected key has to survive a quit
     // and relaunch on the same stage, where a half-finished probe must not.
     @State private var probingLocal = false
-    /// The line a Grux Local download that gave up left: Try again shows
+    /// The line a Rewind Local download that gave up left: Try again shows
     /// only while that is the error on screen, never under another one.
     @State private var downloadStoppedLine: String?
     @State private var localError: String?
@@ -300,7 +300,7 @@ struct ModelKeyStep: View {
                 HStack(spacing: 8) {
                     if ModelGate.showsLocalButton(probe, recommended: recommendedLocal,
                                                   recommendedInstalled: recommendedLocal.map { ollama.isInstalled($0.id) } ?? false) {
-                        // NAMES GRUX LOCAL before anything downloads: the button
+                        // NAMES REWIND LOCAL before anything downloads: the button
                         // says which model and how big, and only this press fetches
                         // it (ModelGate.localButton).
                         Button(ModelGate.localButton(recommendedLocal,
@@ -537,7 +537,7 @@ struct ModelKeyStep: View {
         }
     }
 
-    /// The Grux Local this Mac's headline is, or nil when the headline is not
+    /// The Rewind Local this Mac's headline is, or nil when the headline is not
     /// one (a Mac too small or an Ollama too old for any of them).
     private var recommendedLocal: CookbookModel? {
         ModelGate.recommendedLocal(Cookbook.headline(for: HardwareProfile.detect()))
@@ -590,7 +590,7 @@ struct ModelKeyStep: View {
     /// turn, because reachability is not model availability. Closing it needs
     /// discovery to report the tag count as a first-class outcome, which is a
     /// larger change than this one and is not made here.
-    /// `fetchRecommended` is the Grux Local button: it fetches that model when
+    /// `fetchRecommended` is the Rewind Local button: it fetches that model when
     /// it is not here yet, even beside another model, and points chat at it.
     /// The pinned "use the model on this Mac" passes false.
     private func useLocalModel(fetchRecommended: Bool = false) {
@@ -641,7 +641,7 @@ struct ModelKeyStep: View {
             _ = await OllamaManager.shared.isHealthy()
             // What the speed check settled on, when this run downloaded a model.
             var settledPick: CookbookModel?
-            // The Grux Local the person pressed for, read after the version above.
+            // The Rewind Local the person pressed for, read after the version above.
             let wanted = fetchRecommended ? recommendedLocal : nil
             // USABLE, not merely present. A server holding only the superseded
             // model has nothing Rewind can drive, so it takes the fetch path.

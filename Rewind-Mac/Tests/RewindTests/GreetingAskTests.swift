@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D211: a stranger's first "hey" waited 8.5 s on Grux Local 2B and came back
+/// D211: a stranger's first "hey" waited 8.5 s on Rewind Local 2B and came back
 /// "Hey. How's your Monday off starting?" (sense pass 32, 8:12 PM Nov 9).
 @MainActor
 final class GreetingAskTests: XCTestCase {

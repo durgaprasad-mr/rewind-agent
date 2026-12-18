@@ -71,7 +71,7 @@ enum ModelGate {
     /// models remain available in the model catalogue for explicit selection.
     static func recommendedLocal(_ headline: CookbookModel?) -> CookbookModel? {
         guard let headline else { return nil }
-        if headline.id.hasPrefix("gruxai.com/") {
+        if headline.id.hasPrefix("rewind-agent/") {
             return Cookbook.catalog.first { $0.id == "llama3.2:3b" }
         }
         return headline
@@ -104,9 +104,9 @@ enum ModelGate {
     /// on this Mac", two buttons for one choice (D142 item 3).
     static func showsLocalPath(_ probe: Probe) -> Bool { probe == .none }
     /// The local button. With nothing found it is the local path above. With
-    /// a model found it still offers the Grux Local made for this Mac when that
+    /// a model found it still offers the Rewind Local made for this Mac when that
     /// is not on the Mac yet: a different choice from "Use the model on this
-    /// Mac" (it downloads and switches chat to Grux Local), so not the
+    /// Mac" (it downloads and switches chat to Rewind Local), so not the
     /// duplicate D142 removed. Never while the probe looks (W45-P3 item 4).
     static func showsLocalButton(_ probe: Probe, recommended: CookbookModel?, recommendedInstalled: Bool) -> Bool {
         showsLocalPath(probe) || (probe.model != nil && recommended != nil && !recommendedInstalled)
@@ -145,8 +145,8 @@ enum ModelGate {
         guard !usable.isEmpty else { return nil }
         // The model chat is set to when the server holds it, however the
         // server spells the tag: discovery may just have adopted an installed
-        // Grux Local under its gruxai.com name, and naming another model beside
-        // a chat on Grux Local would name the wrong one (3.2.0).
+        // Rewind Local under its rewind-agent name, and naming another model beside
+        // a chat on Rewind Local would name the wrong one (3.2.0).
         // The configured spelling first, so a name chat already uses is never
         // rewritten to another spelling of the same model.
         if usable.contains(configured) { return configured }

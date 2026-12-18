@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// Rewind 3.2: first run names the Grux Local this Mac's headline is, with its
+/// Rewind 3.2: first run names the Rewind Local this Mac's headline is, with its
 /// download, and one press of that button fetches it and points chat at it,
 /// even when another local model is already installed.
 @MainActor
@@ -15,8 +15,8 @@ final class RewindLocalFirstRunTests: XCTestCase {
         XCTAssertEqual(ModelGate.recommendedLocal(four)?.id, "llama3.2:3b")
         XCTAssertEqual(ModelGate.recommendedLocal(try entry("llama3.2:3b"))?.id, "llama3.2:3b")
         XCTAssertNil(ModelGate.recommendedLocal(nil))
-        XCTAssertEqual(ModelGate.localButton(four), "Use Grux Local 4B, recommended for this Mac (4.3 GB download)")
-        XCTAssertEqual(ModelGate.localButton(four, installed: true), "Use Grux Local 4B, recommended for this Mac")
+        XCTAssertEqual(ModelGate.localButton(four), "Use Rewind Local 4B, recommended for this Mac (4.3 GB download)")
+        XCTAssertEqual(ModelGate.localButton(four, installed: true), "Use Rewind Local 4B, recommended for this Mac")
         XCTAssertEqual(ModelGate.localButton(nil), "Use a local model instead")
         XCTAssertTrue(ModelGate.rewindLocalLine(four).contains("Nothing downloads until you press the button"))
         for text in [ModelGate.localButton(four), ModelGate.rewindLocalLine(four)] {
@@ -40,7 +40,7 @@ final class RewindLocalFirstRunTests: XCTestCase {
         XCTAssertTrue(src.contains("guard !probingLocal, !model.validating else { return }\n        localError = nil"),
                       "a second press runs beside the first")
         XCTAssertTrue(src.contains("installed: recommendedLocal.map { ollama.isInstalled($0.id) } ?? false)) {\n                            useLocalModel(fetchRecommended: true)"),
-                      "the Grux Local button does not fetch")
+                      "the Rewind Local button does not fetch")
         XCTAssertTrue(src.contains("Button(ModelGate.tryAgain) { useLocalModel(fetchRecommended: true) }"),
                       "a fetch other than the button and its Try again")
         XCTAssertFalse(src.contains("} else if probe.model != nil {\n            useLocalModel(fetchRecommended: true)"),
@@ -50,10 +50,10 @@ final class RewindLocalFirstRunTests: XCTestCase {
         XCTAssertTrue(src.contains("if let chosen = wanted.map({ settledPick ?? $0 }), OllamaManager.shared.isInstalled(chosen.id) {"))
     }
 
-    /// Every Grux Local tag in the catalog is the host-qualified one gruxai.com
+    /// Every Rewind Local tag in the catalog is the host-qualified one rewind-agent
     /// serves, so Pull never asks ollama.com for a model it does not have.
     func test_everyRewindLocalTagIsHostQualified() {
-        let ids = Cookbook.catalog.filter { $0.displayName == "Grux Local" }.map(\.id)
+        let ids = Cookbook.catalog.filter { $0.displayName == "Rewind Local" }.map(\.id)
         XCTAssertEqual(ids.sorted(), ["gruxai.com/grux/grux-local:2b", "gruxai.com/grux/grux-local:4b",
                                       "gruxai.com/grux/grux-local:9b"])
     }

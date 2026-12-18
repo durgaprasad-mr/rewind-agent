@@ -31,7 +31,7 @@ import XCTest
 /// ## Deliberately allowed
 ///
 /// `jax` / `Jax` is a product feature name the owner has explicitly kept.
-/// `Rewind`, `RewindAI`, `io.github.durgaprasadmr.rewind` and `gruxai.com` are product identity, not
+/// `Rewind`, `RewindAI`, `io.github.durgaprasadmr.rewind` and `rewind-agent` are product identity, not
 /// personal identity, and `io.github.durgaprasadmr.rewind` in particular is the shipping bundle
 /// id: changing it revokes every macOS TCC permission grant the app holds.
 final class NoPersonalIdentityTests: XCTestCase {
@@ -288,91 +288,7 @@ final class NoPersonalIdentityTests: XCTestCase {
     /// Any OTHER banned term in the same file still fails, which is what keeps
     /// these from becoming permanent blind spots in four files that are actively
     /// edited.
-    static let knownRemaining: [String: Set<String>] = [
-        // The ONE code file that must still contain the old `com.dcj.*` names,
-        // because reading them is its entire job. The Keychain service strings
-        // were renamed to `com.rewindai.*` for the open source release, and a
-        // service string is part of a Keychain item's primary key, so without
-        // a migrator every credential a user already stored becomes unreachable
-        // while still sitting in their login keychain.
-        //
-        // This exemption is safe in a way a blanket one would not be: the file
-        // holds those strings ONLY inside `renames`, as the left-hand side of
-        // pairs whose right-hand side is the current name, and
-        // `KeychainServiceMigratorTests` asserts every row's `new` value starts
-        // with `com.rewindai.`. It also cannot rot, because
-        // `testKnownRemainingIsNotStale` fails the moment this file stops
-        // matching, which is the day the migration can finally be deleted.
-
-        // The three documents that DESCRIBE that migration. They have to name
-        // the service being migrated away from, or the migration is undocumented
-        // and the next reader deletes it as dead code.
-        //
-        // Note the asymmetry with the file above, and why it is not an oversight:
-        // in Swift this guard reads string literals only, so a `io.github.durgaprasadmr.rewind.legacy` in
-        // a comment was never reported. In markdown the whole line is content,
-        // because a document is prose and has no literals. So prose describing
-        // the same fact needs an exemption where a code comment did not.
-        //
-        // These CANNOT be solved by allowlisting `io.github.durgaprasadmr.rewind.legacy` instead. Every
-        // `com.dcj.*` literal in the migrator begins with that exact prefix
-        // (`.graph`, `.vault`, `.webhooks`), so allowlisting it would stop the
-        // migrator matching at all and turn the entry above stale. Measured, not
-        // assumed.
-
-        // The repository's own instructions file. Same keychain migration story,
-        // plus the published author alias in the passage explaining why the
-        // LICENSE copyright line reads the way it does. `DotcomJack` is the
-        // public pen name the project ships under, so a document explaining the
-        // copyright line has to be able to quote it.
-        "Rewind-Mac/CLAUDE.md": ["dcj", "dotcomjack"],
-
-        // The governance document, for the same published alias and for a
-        // reason that is structural rather than incidental: naming who decides
-        // is the ENTIRE job of the file. A governance document that cannot say
-        // who the maintainer is describes a committee that does not exist,
-        // which is the first thing a reader discovers is false. `DotcomJack` is
-        // the alias the project ships under, the same one the LICENSE copyright
-        // line carries, so this is published identity like
-        // github.com/dotcomjack in allowedContexts, not a private detail that
-        // escaped.
-        //
-        // Do NOT "fix" this instead by writing the maintainer link with a
-        // trailing slash so `github.com/dotcomjack/` in allowedContexts catches
-        // it. In markdown the whole LINE is the span, so one allowed substring
-        // anywhere on a line skips that line for EVERY banned word, silently
-        // and forever. That is a blind spot dressed as a fix, and it would sit
-        // on the one line of this document a stranger is most likely to edit.
-        //
-        // Exempted for that ONE term, so any other banned word landing in
-        // GOVERNANCE.md still fails, and `testKnownRemainingIsNotStale` deletes
-        // this entry for us the day the line stops matching.
-        "GOVERNANCE.md": ["dotcomjack"],
-
-        // The maker section and the published benchmark, three terms, each deliberate.
-        //
-        // "detroit" is banned because it used to appear in RUNTIME strings, where it
-        // told a stranger's assistant it was somewhere it is not. In the README's
-        // "Who builds Rewind" section it is the opposite: where the product is built is
-        // published identity, deliberately stated, the same class as
-        // github.com/dotcomjack in allowedContexts.
-        //
-        // "dotcomjack" is the maker credit in that same section ("a DotcomJack
-        // project"), the alias the LICENSE line already carries. Keep it OFF the
-        // Detroit line: the scan records one term per line, first in list order, and
-        // "dotcomjack" precedes "detroit", so sharing a line turns the "detroit"
-        // entry stale.
-        //
-        // "mac mini" is the measurement hardware for every Grux Local number in the
-        // README, the same machine the public grux-local `results/v1.json` names
-        // ("Mac mini, Apple M4, 16 GB"). It is banned for runtime strings that told a
-        // stranger their host was a Mac mini; a benchmark that hides its hardware is
-        // a claim, not a measurement.
-        //
-        // Exempted for those three terms only. Any other banned word appearing in the
-        // README still fails, which is the point of keying this by term, not by file.
-        "README.md": ["detroit", "dotcomjack", "mac mini"],
-    ]
+    static let knownRemaining: [String: Set<String>] = [:]
 
     /// A budget that outlives its reason is just a hole. If an exempted term no
     /// longer appears, the exemption has to go, or the next real regression in
@@ -424,7 +340,7 @@ final class NoPersonalIdentityTests: XCTestCase {
         # Blueprint
 
         The engine posts a snapshot for Holdable, with no quotes anywhere.
-        Product identity is fine: gruxai.com and io.github.durgaprasadmr.rewind stay.
+        Product identity is fine: rewind-agent and io.github.durgaprasadmr.rewind stay.
         """.write(to: dir.appendingPathComponent("Blueprint.md"), atomically: true, encoding: .utf8)
 
         let hits = try Self.scan(root: dir)

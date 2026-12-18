@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D164, sense pass 20 on grux-local:2b: "Write a note to Day One about today"
+/// D164, sense pass 20 on rewind-local:2b: "Write a note to Day One about today"
 /// got "I have not done that. Want me to?" and "Write a note to Joplin about the
 /// recipe" got "I can't write notes directly to your specific app like Joplin.
 /// You'll have to..." with no note. Rewind writes to no notes app but its own, so

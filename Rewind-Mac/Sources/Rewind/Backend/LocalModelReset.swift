@@ -3,7 +3,7 @@ import Foundation
 /// Keeps the local model's memory bounded without giving up its speed.
 ///
 /// Ollama's MLX runner keeps up to 8 GiB of saved prompt readings and offers
-/// no setting for it. Measured 2026-10-24 on a 16 GB Mac mini: grux-local:4b
+/// no setting for it. Measured 2026-10-24 on a 16 GB Mac mini: rewind-local:4b
 /// reported 4.44 GB fresh and 13.06 GB (/api/ps) after 265 turns, 12 GB by
 /// `footprint`. Unloading frees it, but the next two turns then read every
 /// tool again: 18.39 s and 15.73 s there, against about 1.4 s warm.
@@ -117,7 +117,7 @@ final class LocalModelReset {
     }
 
     // A COLD FIRST TURN, measured 2026-10-31 on the 16 GB Mac mini (release/3.2,
-    // grux-local:2b, a 10 minute pause after launch): /api/ps was empty, so
+    // rewind-local:2b, a 10 minute pause after launch): /api/ps was empty, so
     // turn 1 loaded the model and read all 5,233 tokens (6.18 s) and turn 2
     // read them again for Qwen 3.5's snapshot (5.46 s); from turn 3, about 1 s.
     // Nothing warmed the prefix until a reset. So at launch and whenever Rewind

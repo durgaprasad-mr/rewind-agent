@@ -2,7 +2,7 @@ import XCTest
 @testable import Rewind
 
 /// D135 items 1 and 2 (sense pass 14, `fr75/update-1.png`, `fr75/modelKey-1.png`).
-/// (1) First run's last screen headlined "Grux Local 4B runs here (great fit)" and
+/// (1) First run's last screen headlined "Rewind Local 4B runs here (great fit)" and
 /// never named the model chat would use, which Connect a model had just set to
 /// Qwen 3.5 4B. It now says which model chat uses. (2) Connect a model showed
 /// "Get Ollama, free, at ollama.com" under "There is already a model on this Mac".
@@ -23,7 +23,7 @@ final class FirstRunNamesChatModelTests: XCTestCase {
     func test_routedLocal_namesTheChatModelByItsName() {
         XCTAssertEqual(report(cloud: false, chat: "qwen3.5:4b").chatSummary, "Qwen 3.5 4B, on this Mac.")
         XCTAssertEqual(report(cloud: false, chat: "gruxai.com/grux/grux-local:4b").chatSummary,
-                       "Grux Local 4B, on this Mac.")
+                       "Rewind Local 4B, on this Mac.")
     }
 
     func test_aModelTheCatalogDoesNotKnow_isNamedByItsTag() {

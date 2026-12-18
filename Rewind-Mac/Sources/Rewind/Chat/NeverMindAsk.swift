@@ -1,7 +1,7 @@
 import Foundation
 
 /// D170 item 6, sense pass 21 (12:29 AM Nov 5): "Actually never mind" after
-/// three note asks waited 9.5 s on Grux Local 2B and came back "I hear you.
+/// three note asks waited 9.5 s on Rewind Local 2B and came back "I hear you.
 /// What's up?", as if the person had started a new conversation. A message
 /// that only takes back the last ask is answered at once with no model, and
 /// says what still waits in Approvals, since that is the one thing an earlier

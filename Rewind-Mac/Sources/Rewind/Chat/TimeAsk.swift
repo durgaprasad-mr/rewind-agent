@@ -3,7 +3,7 @@ import Foundation
 /// "What time is it in Tokyo right now?" (D156), answered with the time.
 /// Sense pass 19 (11:09 AM Nov 4) got "I don't have access to real-time
 /// location data like your city's timezone. You'll need to check a weather app
-/// or website for that." from Grux Local 2B, about a question the Mac answers
+/// or website for that." from Rewind Local 2B, about a question the Mac answers
 /// exactly by itself.
 ///
 /// The zone comes from what this Mac knows first: its own time zone list

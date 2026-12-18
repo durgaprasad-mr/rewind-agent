@@ -95,7 +95,7 @@ final class ChatCompactorBackendTests: XCTestCase {
 
     private func title(from backend: RecordingBackend) async -> String? {
         await ChatCompactor.generateTitle(messages: transcript, backend: backend,
-                                          model: "grux-local:4b", apiKey: "")
+                                          model: "rewind-local:4b", apiKey: "")
     }
 
     /// The title is a short answer, so a backend whose model thinks first is

@@ -553,13 +553,13 @@ final class OnboardingModel: ObservableObject {
 
     func completeIdentity() { advance(from: .identity) }
 
-    /// The Grux Local button's press, asked from outside the window
+    /// The Rewind Local button's press, asked from outside the window
     /// (`fire-first-run-local`), so the one-click first run can be proved on a
     /// Mac nobody can click on. ModelKeyStep takes it and runs its own press.
     @Published private(set) var localPressPending = false
 
     /// Brings a showing flow to the model step and asks that step to press
-    /// its Grux Local button. False when no flow is showing.
+    /// its Rewind Local button. False when no flow is showing.
     @discardableResult
     func requestLocalPress() -> Bool {
         guard isPresenting else { return false }

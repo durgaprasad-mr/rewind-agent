@@ -161,7 +161,7 @@ enum LocalTurn {
     /// changes. Ollama reuses the prompt it read last only up to the first
     /// token that differs, and the tools open the prompt, so a list ranked per
     /// message makes every turn read its tools again. Measured 2026-10-24 on a
-    /// MacBook Pro (Ollama 0.40.8, grux-local:4b, the 265 chat turns of
+    /// MacBook Pro (Ollama 0.40.8, rewind-local:4b, the 265 chat turns of
     /// held-out v2): 8.54 s a turn at the median with the ranked list and
     /// 1.1 s with one list for every turn, with 201 passes against 198.
     /// `stableHead` leads it, then the core tools in their usual order.
@@ -345,7 +345,7 @@ enum LocalTurn {
 
     // D17: A LOCAL MODEL READS AGAIN WHATEVER DIFFERS FROM THE LAST PROMPT.
     // Ollama keeps the last prompt it read and reuses the part that matches,
-    // token by token from the start. qwen3.5's template (Grux Local's too) puts
+    // token by token from the start. qwen3.5's template (Rewind Local's too) puts
     // the tools first, then the system prompt, then the conversation. Measured on
     // a 16 GB Mac mini, 2026-10-29: every chat turn missed (`matched=32`, the
     // template's own words before the first tool) and waited 15 to 20 s, because

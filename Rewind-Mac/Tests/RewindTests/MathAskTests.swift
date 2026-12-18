@@ -2,7 +2,7 @@ import XCTest
 @testable import Rewind
 
 /// D155: a sum or a tip is worked out exactly, with no model. Sense pass 19
-/// (11:10 AM Nov 4) asked Grux Local 2B "What's 18% tip on $64.50?" and it
+/// (11:10 AM Nov 4) asked Rewind Local 2B "What's 18% tip on $64.50?" and it
 /// answered "$11.21"; the tip is $11.61.
 final class MathAskTests: XCTestCase {
     func testTheSenseFailureIsAnsweredExactly() {

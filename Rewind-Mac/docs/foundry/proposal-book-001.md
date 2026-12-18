@@ -28,7 +28,7 @@ Every proposal starts at Tier 0 (propose): you approve the build. Nothing in thi
 | 16 | Remote host probes: wire remote service checks into the Foundry verify gates | reliability | mini | 0.50 | low | $3 estimated |
 | 17 | Log rotation for wake.log and the other unbounded Application Support logs | reliability | mac | 0.48 | low | $2 estimated |
 | 18 | Phone verify rail: pick the best available simulator instead of assuming one exists | reliability | phone | 0.46 | low | $2 estimated |
-| 19 | Site verify gate: automated render and preview-clip probe for gruxai.com | reliability | site | 0.45 | low | $3 estimated |
+| 19 | Site verify gate: automated render and preview-clip probe for rewind-agent | reliability | site | 0.45 | low | $3 estimated |
 | 20 | DashScope spend is invisible: 13 generations priced at $0 in the spend tracker | cost | mac | 0.44 | low | $2 estimated |
 | 21 | Application Support hygiene: retire stale sibling backups and legacy stores | codeHealth | mac | 0.40 | low | $2 estimated |
 | 22 | Deterministic snapshot guard: enforce sortedKeys on every digest encoder | codeHealth | mac | 0.38 | low | $2 estimated |
@@ -255,7 +255,7 @@ Touched paths: `Rewind-Mac/Sources/Rewind/Foundry/`
 
 Proposal id: `%s`. The full ready-to-fire Claude Code prompt is stored on the proposal in `~/Library/Application Support/Rewind/foundry/proposals.json` and in `docs/foundry/proposal-book-001.json`.
 
-### 19. Site verify gate: automated render and preview-clip probe for gruxai.com
+### 19. Site verify gate: automated render and preview-clip probe for rewind-agent
 
 Lane reliability | domain site | expected gain 0.45 | risk low | $3 estimated | tier required: Propose
 

@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D206, live 2026-11-09 1:25 AM on Grux Local 2B: "When is my dentist
+/// D206, live 2026-11-09 1:25 AM on Rewind Local 2B: "When is my dentist
 /// appointment?" came back "I don't have access to your schedule or
 /// appointments" while Rewind could read the calendar. The ask is now answered
 /// by searching the names on the calendar, and a local reply that denies the

@@ -1,7 +1,7 @@
 import Foundation
 
 /// "Does anything I type leave my Mac?" (D177), answered from where chat
-/// really routes, with no model. Sense pass 22 measured Grux Local 2B's
+/// really routes, with no model. Sense pass 22 measured Rewind Local 2B's
 /// answer: "Nothing you type leaves your Mac unless you save it to the
 /// system.", a guess that is false on a Mac whose chat goes to a cloud key,
 /// a model server on another machine, or a web search. A person decides what

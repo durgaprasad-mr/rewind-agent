@@ -148,7 +148,12 @@ let package = Package(
         // MegapromptScaffold, AgentStore round-trip), and other pure logic.
         .testTarget(
             name: "RewindTests",
-            dependencies: ["Rewind", "RewindAgentCore", "RewindShellCore", "RewindMCPCore", "RewindSetupCore"],
+            dependencies: [
+                "Rewind", "RewindAgentCore", "RewindShellCore", "RewindMCPCore", "RewindSetupCore",
+                // WhisperDecodeTests imports WhisperKit directly; declare it
+                // rather than relying on the app target's transitive copy.
+                .product(name: "WhisperKit", package: "WhisperKit"),
+            ],
             path: "Tests/RewindTests"
         )
     ]

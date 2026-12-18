@@ -46,7 +46,7 @@ enum ChatTitleHygiene {
     /// greeting (their first fit line when every line is one); otherwise the
     /// neutral default.
     ///
-    /// Sense pass 31 (2026-11-09, grux-local:2b) measured "weather and task
+    /// Sense pass 31 (2026-11-09, rewind-local:2b) measured "weather and task
     /// assistant" over a person who asked "What can you do?" and "whats your
     /// name" over one who asked "Who are you?": the model named Rewind's reply,
     /// or guessed. A title is a label for what the person asked, so it must be

@@ -111,7 +111,7 @@ enum FileTextReader {
     /// page, the headline, the email's subject. Row order interleaves a sidebar
     /// with the page beside it, so without this line every settings screenshot
     /// in the eval came back "System Settings". Measured 2026-10-28 on the
-    /// tuning set: grux-local:4b 119 to 127 of 135 useful, 2b 93 to 105.
+    /// tuning set: rewind-local:4b 119 to 127 of 135 useful, 2b 93 to 105.
     static func withLargestText(_ observations: [VNRecognizedTextObservation], body: String) -> String {
         let sized = observations.compactMap { (obs: VNRecognizedTextObservation) -> (height: CGFloat, text: String)? in
             guard let text = obs.topCandidates(1).first?.string, text.filter(\.isLetter).count >= 3 else { return nil }

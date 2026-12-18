@@ -5,7 +5,7 @@ The markdown half of NoPersonalIdentityTests, with no Swift toolchain.
 The Swift guard scans every `.md` file in the shipping tree, but it only runs in
 the macOS job, and ci.yml skips that job on documentation-only commits. So the
 one file type this guard reads whole was the one file type that could reach
-`main` unchecked. Measured 2026-10-23: the commit that announced Grux Local
+`main` unchecked. Measured 2026-10-23: the commit that announced Rewind Local
 changed README.md and nothing else, the macOS job did not run, and five identity
 hits reached `main` with no identity verdict.
 This runs the same markdown scan in the Linux job, which has no path filter.

@@ -2,7 +2,7 @@ import SwiftUI
 import AVFoundation
 
 /// P-F-1: the question path's three screens, shape A as accepted
-/// (`docs/superpowers/visuals/first-run-a.png`, accepted 2026-09-22), and more
+/// (the design notes, accepted 2026-09-22), and more
 /// than one step, as the operator asked: personal from the first answer.
 ///
 ///   1. The question alone (`FirstPromptStep`).

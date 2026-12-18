@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D209 (sense pass 31, live on grux-local:2b, thread 4F88B967): "Thanks! Can
+/// D209 (sense pass 31, live on rewind-local:2b, thread 4F88B967): "Thanks! Can
 /// you remember that I prefer short answers?" called remember_slang and
 /// remember_fact on five hops in a row (the same two calls, ten seconds), and
 /// the bubble read "Okay.", so nobody could tell what was kept.

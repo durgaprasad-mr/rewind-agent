@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D174, live 2026-11-05 9:27 PM on grux-local:2b (sense pass 22): "Summarize
+/// D174, live 2026-11-05 9:27 PM on rewind-local:2b (sense pass 22): "Summarize
 /// this in one sentence: The meeting moved to Thursday because two people were
 /// out sick, and the budget review now happens first." was answered right, "The
 /// meeting moved to Thursday because two people were out sick, and the budget

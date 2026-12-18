@@ -127,7 +127,7 @@ final class WorkflowDryRunTests: XCTestCase {
         // endpoint has no signing secret, so none is actually sent).
         let manager = WebhookManager(sender: { _ in return (200, Data()) },
                                      sleeper: { _ in }, auditSink: { _ in await sends.add() })
-        let config = WebhookConfig(name: "Stub", url: "https://example.com/grux-hook", events: Set(WebhookEvent.allCases))
+        let config = WebhookConfig(name: "Stub", url: "https://example.com/rewind-hook", events: Set(WebhookEvent.allCases))
         WebhookStore.shared.upsert(config)
         defer { WebhookStore.shared.delete(id: config.id) }
         await manager.start()

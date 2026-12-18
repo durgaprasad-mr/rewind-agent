@@ -34,7 +34,7 @@ final class WeatherClaimGuardTests: XCTestCase {
         XCTAssertFalse(WeatherClaimGuard.howToAsk(remembered: nil).contains("\u{2014}"))
     }
 
-    /// D153, live 2026-11-04 5:08 AM on grux-local:2b: "Will it rain at the
+    /// D153, live 2026-11-04 5:08 AM on rewind-local:2b: "Will it rain at the
     /// beach?" (beach is not a place the fast path reads) got "I don't have
     /// access to real-time weather ...". Rewind reads Open-Meteo with no model,
     /// so a local reply to a weather ask saying it cannot check the weather is

@@ -15,7 +15,7 @@ final class NightlyPassCaptionTests: XCTestCase {
     }
 
     private let routes: [PrivacyAsk.Route] = [
-        .thisMac(model: "Grux Local 2B"),
+        .thisMac(model: "Rewind Local 2B"),
         .otherMachine(model: "qwen3.5:4b", host: "studio.local"),
         .anthropic,
         .custom(name: "OpenRouter", host: "openrouter.ai"),

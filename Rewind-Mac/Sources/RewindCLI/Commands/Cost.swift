@@ -6,7 +6,7 @@ import RewindSetupCore
 
 /// THE PRODUCT CLAIM, AS A COMMAND.
 ///
-/// gruxai.com says a permission is only ever requested because a feature you picked needs
+/// rewind-agent says a permission is only ever requested because a feature you picked needs
 /// it. That is either true of a given selection or it is not, so this prints the whole bill
 /// for a selection before anything is asked for, including the list of things that will
 /// never be asked for because nothing chosen uses them.

@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D178, live on grux-local:2b (sense pass 22): "Write a two sentence bio for
+/// D178, live on rewind-local:2b (sense pass 22): "Write a two sentence bio for
 /// my coffee cart, in the first person, starting with when I opened it" got
 /// "I opened my coffee cart in 2018 ...", and six more shops the same; on
 /// 2026-11-06 all seven said 2024 and "the corner of Elm and Main". A line

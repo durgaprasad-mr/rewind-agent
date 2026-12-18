@@ -289,9 +289,26 @@ public actor ShellSnapshotStore {
         proc.standardError = errPipe
 
         try proc.run()
+        // Drain both pipes concurrently BEFORE waiting for exit: reading only
+        // after waitUntilExit deadlocks once git emits more than a pipe
+        // buffer (~64 KB) of output, which large repositories easily do.
+        let group = DispatchGroup()
+        var outData = Data()
+        var errData = Data()
+        group.enter()
+        DispatchQueue.global(qos: .userInitiated).async {
+            outData = outPipe.fileHandleForReading.readDataToEndOfFile()
+            group.leave()
+        }
+        group.enter()
+        DispatchQueue.global(qos: .userInitiated).async {
+            errData = errPipe.fileHandleForReading.readDataToEndOfFile()
+            group.leave()
+        }
+        group.wait()
         proc.waitUntilExit()
-        let out = String(data: outPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-        let err = String(data: errPipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+        let out = String(data: outData, encoding: .utf8) ?? ""
+        let err = String(data: errData, encoding: .utf8) ?? ""
         return GitResult(stdout: out, stderr: err, exitCode: proc.terminationStatus)
     }
 }

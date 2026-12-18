@@ -800,7 +800,7 @@ final class ActionClaimGuardTests: XCTestCase {
         XCTAssertEqual(out.text, ActionClaimGuard.offer)
     }
 
-    /// D162, live on grux-local:2b (8:22 PM Nov 4): "Write a note to Day One about today"
+    /// D162, live on rewind-local:2b (8:22 PM Nov 4): "Write a note to Day One about today"
     /// ran no tool and came back "Okay. Not done yet: your note is waiting for your OK in
     /// Approvals. Nothing is saved until you approve it.", copied from the turn before, and
     /// Rewind added what Approvals held under it. Rewind's own waiting line is said only for a

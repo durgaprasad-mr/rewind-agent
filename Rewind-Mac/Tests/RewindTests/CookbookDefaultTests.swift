@@ -54,13 +54,13 @@ final class CookbookDefaultTests: XCTestCase {
     /// server no longer has is not a choice anyone can keep: the best catalog
     /// model this Mac HAS takes its place.
     func test_aMissingChosenModelIsReplacedByTheBestOneInstalled() {
-        let installed = ["grux-local:4b-v3", "gruxai.com/grux/grux-local:2b", "grux-local:9b", "llama3.2:3b"]
+        let installed = ["rewind-local:4b-v3", "gruxai.com/grux/grux-local:2b", "rewind-local:9b", "llama3.2:3b"]
         XCTAssertEqual(
             Cookbook.replacementForMissingModel(current: "qwen3.5:4b", installed: installed,
                                                 profile: laptopSixteenGB)?.id,
             "gruxai.com/grux/grux-local:2b")
         // Only catalog models are picked: an unknown tag is never guessed at.
-        XCTAssertNil(Cookbook.replacementForMissingModel(current: "qwen3.5:4b", installed: ["grux-local:9b", "nomic-embed-text:latest"],
+        XCTAssertNil(Cookbook.replacementForMissingModel(current: "qwen3.5:4b", installed: ["rewind-local:9b", "nomic-embed-text:latest"],
                                                          profile: laptopSixteenGB))
     }
 
@@ -100,7 +100,7 @@ final class CookbookDefaultTests: XCTestCase {
         let gone = CookbookState.ModelGone(from: "qwen3.5:4b", to: "gruxai.com/grux/grux-local:2b")
         XCTAssertEqual(
             Cookbook.modelGoneLine(gone, configured: "gruxai.com/grux/grux-local:2b", installed: []),
-            "qwen3.5:4b is no longer in Ollama, so Rewind's local model is now Grux Local 2B. Pick another here any time.")
+            "qwen3.5:4b is no longer in Ollama, so Rewind's local model is now Rewind Local 2B. Pick another here any time.")
         XCTAssertNil(Cookbook.modelGoneLine(gone, configured: "llama3.2:3b", installed: []),
                      "picked another model elsewhere")
         XCTAssertNil(Cookbook.modelGoneLine(gone, configured: "gruxai.com/grux/grux-local:2b",
@@ -118,7 +118,7 @@ final class CookbookDefaultTests: XCTestCase {
             XCTAssertTrue(Cookbook.sameModel(a, b), "\(a) vs \(b)")
             XCTAssertTrue(OllamaManager.isInstalled(a, in: ["nomic-embed-text:latest", b]), "\(a) in [\(b)]")
         }
-        for (a, b) in [("qwen3.5:4b", "qwen3.5:2b"), ("gruxai.com/grux/grux-local:2b", "grux-local:2b"),
+        for (a, b) in [("qwen3.5:4b", "qwen3.5:2b"), ("gruxai.com/grux/grux-local:2b", "rewind-local:2b"),
                        ("qwen3.5", "qwen3.5:4b"), ("", ":latest")] {
             XCTAssertFalse(Cookbook.sameModel(a, b), "\(a) vs \(b)")
             XCTAssertFalse(OllamaManager.isInstalled(a, in: [b]), "\(a) in [\(b)]")
@@ -143,7 +143,7 @@ final class CookbookDefaultTests: XCTestCase {
         let gone = CookbookState.ModelGone(from: "Qwen3.5:4B ", to: "gruxai.com/grux/grux-local:2b")
         XCTAssertNil(Cookbook.modelGoneLine(gone, configured: "gruxai.com/grux/grux-local:2b",
                                             installed: ["qwen3.5:4b"]), "pulled back")
-        XCTAssertNotNil(Cookbook.modelGoneLine(gone, configured: " REWINDAI.COM/rewind/grux-local:2b",
+        XCTAssertNotNil(Cookbook.modelGoneLine(gone, configured: " REWINDAI.COM/rewind/rewind-local:2b",
                                                installed: ["gruxai.com/grux/grux-local:2b"]))
     }
 
@@ -153,7 +153,7 @@ final class CookbookDefaultTests: XCTestCase {
         let gone = CookbookState.ModelGone(from: "qwen3.5:4b", to: "gruxai.com/grux/grux-local:2b")
         XCTAssertNil(Cookbook.modelGone(gone, afterConfigured: "llama3.2:3b"))
         XCTAssertEqual(Cookbook.modelGone(gone, afterConfigured: "gruxai.com/grux/grux-local:2b"), gone)
-        XCTAssertEqual(Cookbook.modelGone(gone, afterConfigured: " REWINDAI.com/rewind/grux-local:2b"), gone)
+        XCTAssertEqual(Cookbook.modelGone(gone, afterConfigured: " REWINDAI.com/rewind/rewind-local:2b"), gone)
         XCTAssertNil(Cookbook.modelGone(nil, afterConfigured: "x"))
     }
 
@@ -226,7 +226,7 @@ final class CookbookDefaultTests: XCTestCase {
     /// hardware" is decoration. Asserted separately from the ids so the failure
     /// message says which claim broke.
     ///
-    /// THREE DIFFERENT ANSWERS UNTIL GRUX LOCAL (2026-10-23). Rewind's own 4B
+    /// THREE DIFFERENT ANSWERS UNTIL REWIND LOCAL (2026-10-23). Rewind's own 4B
     /// scored 0.975 on Rewind's jobs, above every larger model, so the 16 GB and
     /// 64 GB Macs now rightly share it: a bigger machine is given the best model
     /// that fits, not a bigger one. What still has to differ is the small end,
@@ -350,7 +350,7 @@ final class CookbookDefaultTests: XCTestCase {
     /// gemma4:26b rates only Good, so the tie decides the headline, and the
     /// footprint break hands it to the smaller model every time. (The id break
     /// behind it is pinned on fabricated models in CookbookMeasuredQualityTests.)
-    /// Since Grux Local the tie decides the order behind the headline rather than
+    /// Since Rewind Local the tie decides the order behind the headline rather than
     /// the headline itself, so the whole ranked list is held still.
     func test_headline_isDeterministic_whenTwoModelsTieExactly() {
         let machine = mac(ramGB: 48, gpuGB: 36)
@@ -552,7 +552,7 @@ final class CookbookDefaultTests: XCTestCase {
         // Pinned per headroom. Before D-COOKBOOK all three differed; with the
         // measured figures the 2B is both the best fit at reduced headroom and
         // the only Good one at minimal, so two of the three agree, and the label
-        // still moves off what config.json holds. (Grux Local's 4B and 2B since
+        // still moves off what config.json holds. (Rewind Local's 4B and 2B since
         // 2026-10-23, in the places Qwen 3.5's held.)
         XCTAssertEqual(shown, ["gruxai.com/grux/grux-local:4b", "gruxai.com/grux/grux-local:2b",
                                "gruxai.com/grux/grux-local:2b"],
@@ -1048,7 +1048,7 @@ final class CookbookDefaultTests: XCTestCase {
 
         // And the machine is then offered something worth its RAM, rather than
         // being told a 12B is too big, which is what the VRAM budget did. (This
-        // asserted the headline's footprint until Grux Local, a 4B measured above
+        // asserted the headline's footprint until Rewind Local, a 4B measured above
         // every larger model, became the headline at every size; the budget is
         // what the defect was about, so the 12B's rating is asserted directly.)
         XCTAssertNotNil(Cookbook.headline(for: macPro), "a 64 GB Mac was offered no local model at all")

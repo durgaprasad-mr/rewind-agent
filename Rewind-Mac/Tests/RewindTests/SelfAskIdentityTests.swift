@@ -2,7 +2,7 @@ import XCTest
 @testable import Rewind
 
 /// D208 item 10, sense pass 30 (fresh thread DE570310, 6:13 AM Nov 9, and the
-/// D207 proof thread EB7D2831, grux-local:2b): a stranger's "Who are you?" got
+/// D207 proof thread EB7D2831, rewind-local:2b): a stranger's "Who are you?" got
 /// "I'm Jax ... I'm free to help with tasks, approvals" ("free" reads as no
 /// charge, or idle) and then "I'm Jax, an assistant running on this Mac. I
 /// don't have a specific name", which names itself and says it has no name.
@@ -41,7 +41,7 @@ final class SelfAskIdentityTests: XCTestCase {
         "Who are you and what can you do?",
         "Who are you? Add milk to my list.",
         "What is Rewind doing right now?",
-        "What is Grux Local?",
+        "What is Rewind Local?",
     ]
 
     func testEveryIdentityAskMatches() {
@@ -66,9 +66,9 @@ final class SelfAskIdentityTests: XCTestCase {
     static let twoB = "gruxai.com/grux/grux-local:2b"
 
     func testItNamesItselfTheAppAndTheModel() {
-        let reply = SelfAsk.identityReply(name: "Jax", route: .thisMac(model: "Grux Local"), chatLocalModel: Self.twoB)
+        let reply = SelfAsk.identityReply(name: "Jax", route: .thisMac(model: "Rewind Local"), chatLocalModel: Self.twoB)
         XCTAssertTrue(reply.hasPrefix("I'm Jax, the assistant in Rewind AI, a free app on this Mac that needs no account."), reply)
-        XCTAssertTrue(reply.contains("Chat runs on Grux Local 2B, on this Mac, now."), reply)
+        XCTAssertTrue(reply.contains("Chat runs on Rewind Local 2B, on this Mac, now."), reply)
         XCTAssertTrue(reply.contains("\"What can you do?\""), reply)
         XCTAssertTrue(reply.contains("What you call the assistant"), reply)
         XCTAssertTrue(reply.contains("Settings, \(SettingsPane.general.label)"), reply)
@@ -79,7 +79,7 @@ final class SelfAskIdentityTests: XCTestCase {
 
     /// The name is the one Settings holds, so a renamed assistant says its own.
     func testARenamedAssistantSaysItsOwnName() {
-        let reply = SelfAsk.identityReply(name: "Rewind", route: .thisMac(model: "Grux Local"), chatLocalModel: Self.twoB)
+        let reply = SelfAsk.identityReply(name: "Rewind", route: .thisMac(model: "Rewind Local"), chatLocalModel: Self.twoB)
         XCTAssertTrue(reply.hasPrefix("I'm Rewind, the assistant in Rewind AI"), reply)
     }
 
@@ -87,7 +87,7 @@ final class SelfAskIdentityTests: XCTestCase {
     /// answers never disagree about where chat goes.
     func testTheRouteLineMatchesTheModelAnswer() {
         let routes: [PrivacyAsk.Route] = [
-            .thisMac(model: "Grux Local"), .otherMachine(model: "Qwen3.5", host: "studio.local"), .anthropic,
+            .thisMac(model: "Rewind Local"), .otherMachine(model: "Qwen3.5", host: "studio.local"), .anthropic,
             .custom(name: "LM Studio", host: "localhost"), .none(step: "Chat needs a model first."),
         ]
         for route in routes {
@@ -106,7 +106,7 @@ final class SelfAskIdentityTests: XCTestCase {
     }
 
     func testTheReplyCarriesNoDashes() {
-        let reply = SelfAsk.identityReply(name: "Jax", route: .thisMac(model: "Grux Local"), chatLocalModel: Self.twoB)
+        let reply = SelfAsk.identityReply(name: "Jax", route: .thisMac(model: "Rewind Local"), chatLocalModel: Self.twoB)
         XCTAssertFalse(reply.contains("\u{2014}") || reply.contains("\u{2013}"))
     }
 
