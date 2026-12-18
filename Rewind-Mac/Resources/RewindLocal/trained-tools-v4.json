@@ -1,6 +1,6 @@
 {
-  "compact_rule" : "description replaced by signature; parameters unchanged; only on a grux-local tag ending -v4, only for a tool whose schema_sha256 still matches. Every other tool keeps its full description on the same turn",
-  "contract" : "grux-local-trained-tools",
+  "compact_rule" : "description replaced by signature; parameters unchanged; only on a rewind-local tag ending -v4, only for a tool whose schema_sha256 still matches. Every other tool keeps its full description on the same turn",
+  "contract" : "rewind-local-trained-tools",
   "cut_line_template" : "TOOLS NOT OFFERED IN THIS LOCAL TURN: {names, comma separated, in the order above}. If the request needs one of these, say plainly that it cannot be done in this local turn, and that a bigger local model or a cloud key in Settings, Models enables it.",
   "fallback" : "A turn takes the ranked list instead of the stable one when a message points past it, a tool used in the last 15 minutes is off it, the message has an image, a tool that opens another app was switched on by the words, or the turn would not fit. The ranked list is a subset of the same tools, sent in the same order; tools outside this contract keep their full description",
   "keep_alive" : "30m",
