@@ -59,8 +59,9 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-**jack@dotcomjack.com**.
+reported to the maintainers through this repository's private reporting
+channels (Security → Report a vulnerability) or, for non-sensitive matters,
+a GitHub issue.
 
 All complaints will be reviewed and investigated promptly and fairly.
 

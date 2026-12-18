@@ -46,7 +46,7 @@ Install [ComfyUI](https://docs.comfy.org/installation/desktop/macos) and run it 
 
 - **Images** use an installed SD 1.5 or SDXL-compatible checkpoint. Put the checkpoint in ComfyUI’s `models/checkpoints/` directory and choose it in **Media Studio**.
 - **Short videos** use [Wan 2.1 1.3B Text-to-Video](https://comfyanonymous.github.io/ComfyUI_examples/wan/). Install `wan2.1_t2v_1.3B_fp16.safetensors` under `models/diffusion_models/`, `umt5_xxl_fp8_e4m3fn_scaled.safetensors` under `models/text_encoders/`, and `wan_2.1_vae.safetensors` under `models/vae/`. Use a current ComfyUI release with the built-in Create Video and Save Video nodes.
-- Choose a prompt, aspect ratio, and optional seed. Jobs update as ComfyUI queues and renders them. Review and download each result in Rewind Agent. Video renders are roughly two seconds long. Render time varies with hardware and model size.
+- Choose a prompt, aspect ratio, and optional seed, then queue the render (or press Ctrl/Cmd+Enter). Drafts are kept while you move between views; use **Clear draft** to start over. A queued render can be cancelled from its card. Video readiness checks every required ComfyUI node and model file before submission and names anything missing. Jobs update as ComfyUI queues and renders them. Review and download each result in Rewind Agent. Video renders are roughly two seconds long. Render time varies with hardware and model size.
 
 ## Workspace tools
 
@@ -54,17 +54,18 @@ Install [ComfyUI](https://docs.comfy.org/installation/desktop/macos) and run it 
 - **Overview**. See daily activity for the last 7 or 30 days alongside counts for pending edits, files, and snapshots.
 
 - **Review queue**. Stage edits, additions, and removals. Apply or reject them after reviewing a unified diff.
-- **Files**. Edit workspace text or import one UTF-8 text file at a time. Approve the import through the same queue. Export approved files as a ZIP.
+- **Files**. Search file names and contents, edit workspace text, or import one UTF-8 text file at a time. Approve the import through the same queue. Export approved files as a ZIP.
 - **Snapshots**. Stage a restore from any previous approved change. An intervening edit prevents a stale proposal from overwriting newer content.
 - **Activity**. Review changes and download an audit log as JSON.
-- **Media Studio**. Queue text-to-image PNGs and short text-to-video MP4s through local ComfyUI.
+- **Media Studio**. Queue text-to-image PNGs and short text-to-video MP4s through local ComfyUI, with draft preservation and queued-job cancellation.
+- **Health check**. `GET /api/health` reports whether Ollama and ComfyUI are reachable from the companion.
 - **Media gallery**. View screenshots and a walkthrough recorded in Rewind Agent.
 
 Workspace data lives in SQLite at `~/.rewind-workbench/workspace.sqlite3` unless you supply `--database`. Edits apply to imported files in that workspace. Export the ZIP to use the files elsewhere. The server listens on loopback by default. The app runs in your browser and the model runs in Ollama. Media Studio uses a separate local ComfyUI process, and generated files remain in its output directory.
 
 ## Media
 
-The included screenshots and [walkthrough](static/media/workbench-walkthrough.mp4) show Rewind Agent running in its light theme, including a real response from Grux Local 2B through Ollama.
+The included screenshots and [walkthrough](static/media/workbench-walkthrough.mp4) show Rewind Agent running in its light theme, including a real response from Rewind Local 2B through Ollama.
 
 ## License
 
