@@ -53,13 +53,26 @@ jobs:
           xcodebuild -version
           swift --version
           ./scripts/build-macos.sh
-      - name: Verify Mac CLI launcher
-        run: npm test --prefix npm
-      - name: Verify native identity and onboarding
-        working-directory: Rewind-Mac
-        run: swift test -c release --filter 'RewindIdentityTests|RewindLocalFirstRunTests'
       - uses: actions/upload-artifact@v4
         with:
           name: rewind-native-macos-arm64
           path: dist/rewind-agent-macos-arm64.zip
           if-no-files-found: error
+
+  native-tests:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify setup contract
+        run: python3 Rewind-Mac/scripts/check-contract.py
+      - name: Verify Mac CLI launcher
+        run: npm test --prefix npm
+      - name: Verify native identity and onboarding
+        working-directory: Rewind-Mac
+        run: swift test -c debug --filter 'RewindIdentityTests|RewindLocalFirstRunTests'
