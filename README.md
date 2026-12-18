@@ -15,6 +15,8 @@ Ask about your work, inspect the actions an agent proposes, and keep a way back 
 
 Use Ollama for local chat, or configure a supported model provider in the native app. Media Studio connects to ComfyUI running on your machine. You choose the model, the services, and which capabilities to enable.
 
+Rewind Agent is an independent, open-source product. It runs on your machine, with your models and your credentials; there is no Rewind account or hosted service behind it.
+
 **[Get a Mac build](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml) · [Build from source](#build-from-source) · [Watch the video](Companion/static/media/workbench-walkthrough.mp4)**
 
 ## Live demo and screenshots
@@ -104,13 +106,13 @@ Local chat does not make every integration offline. Mail still connects to your 
 
 ### Use the browser workspace
 
-Start with a small text file: import it in **Files**, approve the import, select it in **Local agent**, and ask for a summary. To make a change, choose **Propose edits**, then inspect the result in **Review queue**. The model's proposal stays pending until you approve it.
+Start with a small text file: import it in **Files**, approve the import, select it in **Local agent**, and ask for a summary. The **Files** view also searches file names and contents across the workspace. To make a change, choose **Propose edits**, then inspect the result in **Review queue**. The model's proposal stays pending until you approve it.
 
 For example, select a launch checklist and ask: “Add a step to verify the backup before release. Keep the existing items.” After approval, open **Snapshots** to see the earlier version. Export the workspace ZIP when you want to use the changed files outside the companion.
 
 ### Create media locally
 
-In **Media Studio**, choose an image or video workflow, enter a prompt, set an aspect ratio and optional seed, and submit the job. ComfyUI performs the rendering; Rewind shows job status and the resulting media.
+In **Media Studio**, choose an image or video workflow, enter a prompt, set an aspect ratio and optional seed, and submit the job (or press Ctrl/Cmd+Enter). ComfyUI performs the rendering; Rewind shows job status and the resulting media. Your unfinished draft is kept while you move between views, a queued render can be cancelled from its card, and video readiness checks every node the workflow needs before submission.
 
 An example prompt for the light visual style is: “A white desktop workspace, soft daylight, pale blue accents, minimal composition, no lettering.” Generation speed depends on your hardware and model. Status updates are live; image and video rendering is not guaranteed to be instantaneous.
 
@@ -325,7 +327,7 @@ Before distributing a native release, test first-run setup, a local chat turn, s
 | No local models appear | Start Ollama, run `ollama list`, install a model, then click **Refresh models**. Check the configured Ollama port. |
 | Media Studio cannot start | Check `python3 --version` reports 3.10 or newer. If the bundled archive is missing, rebuild with `scripts/build-macos.sh`. |
 | Browser companion port is occupied | Run `python3 Companion/app.py --port 3001 --open`. The native launcher already selects a free port. |
-| ComfyUI is unavailable | Start ComfyUI and check its port; pass `--comfy-port` when launching the companion manually if needed. |
+| ComfyUI is unavailable | Start ComfyUI and check its port; pass `--comfy-port` when launching the companion manually if needed. `GET /api/health` on the companion reports whether Ollama and ComfyUI are reachable. |
 | Image checkpoint is missing | Install a compatible checkpoint under `models/checkpoints/` and select it in Media Studio. |
 | Video job fails | Check all three Wan model files, the required video nodes, and available memory. Inspect ComfyUI's error output. |
 | Proposed edit cannot be applied | The file may have changed since the proposal was created. Inspect the current file and generate a fresh proposal. |
