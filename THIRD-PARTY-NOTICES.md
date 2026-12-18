@@ -16,7 +16,7 @@ is included verbatim below.
 
 | Package | Version | Licence |
 |---|---|---|
-| [grux-guardrails](https://github.com/dotcomjack/grux-guardrails) | 0.8.2 | MIT |
+| [RewindGuardrails](Rewind-Mac/Sources/RewindGuardrails) | vendored | MIT |
 | [swift-argument-parser](https://github.com/apple/swift-argument-parser) | 1.7.1 | Apache 2.0 |
 | [swift-asn1](https://github.com/apple/swift-asn1) | 1.7.0 | Apache 2.0 |
 | [swift-collections](https://github.com/apple/swift-collections) | 1.4.1 | Apache 2.0 |
@@ -28,9 +28,9 @@ is included verbatim below.
 
 ---
 
-## grux-guardrails
+## RewindGuardrails
 
-https://github.com/dotcomjack/grux-guardrails, version 0.8.2, MIT
+Rewind-Mac/Sources/RewindGuardrails, version vendored, MIT
 
 ### Licence
 

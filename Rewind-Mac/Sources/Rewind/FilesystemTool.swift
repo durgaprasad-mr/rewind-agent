@@ -1,5 +1,5 @@
 import Foundation
-import GruxGuardrails
+import RewindGuardrails
 import RewindShellCore
 
 // MARK: - Safety boundary
@@ -161,7 +161,7 @@ enum FilesystemTool {
     ]
 
     // THE SECRET TABLE THAT USED TO BE HERE IS GONE. It carried seven patterns while
-    // grux-guardrails carried twenty six, so `fs_read` refused fewer shapes than the
+    // RewindGuardrails carried twenty six, so `fs_read` refused fewer shapes than the
     // shell path redacts. That is the same asymmetry ShellOutputGuard was written to
     // close, reappearing on the other side of the door: a Google API key, a Stripe key,
     // a HuggingFace token, a Linear key, a Supabase token, a Mongo URI with credentials

@@ -1,5 +1,5 @@
 import Foundation
-import GruxGuardrails
+import RewindGuardrails
 
 /// The naming call: the instruction, the text wrapped for the model, and the
 /// boundary every reply crosses before it can become a file name.

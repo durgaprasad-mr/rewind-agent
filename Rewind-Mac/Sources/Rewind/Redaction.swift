@@ -1,7 +1,7 @@
 import Foundation
-import GruxGuardrails
+import RewindGuardrails
 
-/// The redactor is `grux-guardrails`, not this file.
+/// The redactor is `RewindGuardrails`, not this file.
 ///
 /// ## What used to be here, and why it is gone
 ///
@@ -37,4 +37,4 @@ import GruxGuardrails
 /// The call sites did not change. `SecretRedactor.redact` and
 /// `SecretRedactor.wrapAsUntrusted` have identical signatures in the package, which is
 /// unsurprising: the package was extracted from this file.
-typealias SecretRedactor = GruxGuardrails.SecretRedactor
+typealias SecretRedactor = RewindGuardrails.SecretRedactor
