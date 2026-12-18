@@ -31,9 +31,15 @@ The dashboard brings workspace activity, pending changes, and file differences t
 
 ### Local chat and model-proposed changes
 
-| Ask about selected files | Review a proposed edit |
-| --- | --- |
-| [![A real local model reply about selected launch notes](Companion/static/media/local-agent.png)](Companion/static/media/local-agent.png) | [![A model-proposed checklist edit awaiting approval](docs/rewind-proof/grux-local-edit-review.png)](docs/rewind-proof/grux-local-edit-review.png) |
+Ask questions using selected workspace files as context.
+
+[![A real local model reply about selected launch notes](Companion/static/media/local-agent.png)](Companion/static/media/local-agent.png)
+
+### Inspect changes before applying them
+
+Review the proposed edit and approve it when you are ready.
+
+[![A model-proposed checklist edit awaiting approval](docs/rewind-proof/grux-local-edit-review.png)](docs/rewind-proof/grux-local-edit-review.png)
 
 ### Keep a way back
 
@@ -226,31 +232,25 @@ The standalone companion defaults to `http://127.0.0.1:3000`. The native launche
 
 ## Architecture and data storage
 
-![Rewind Agent architecture: the native app connects to native tools, a model layer, the bundled CLI, and Media Studio Launcher. The launcher starts the Python companion, which connects to SQLite, Ollama, and ComfyUI.](docs/media/rewind-architecture.png)
+![Rewind Agent architecture: the native macOS app starts Media Studio Launcher, which launches the Python browser companion. The companion uses SQLite for files and snapshots, Ollama for chat and edit proposals, and ComfyUI for image and video generation.](docs/media/rewind-architecture.png)
 
-The Media Studio launcher belongs directly to the native app. It starts the Python companion, which serves the browser workspace and connects to local storage and model services.
+### How the parts work together
 
-```text
-Rewind Agent.app (Swift / SwiftUI)
-  |-- Native tools, approvals, shell, meetings, Mac integrations
-  |-- Model connection --> Ollama or configured provider
-  |-- Bundled CLI --> native configuration and tool interface
-  `-- Media Studio launcher
-        `-- Python companion --> browser on loopback
-              |-- SQLite workspace: files, proposals, snapshots, activity
-              |-- Ollama: local chat and edit proposals
-              `-- ComfyUI: image/video jobs and generated output
-```
+**Native app.** The Swift app provides the Command Panel, Mac integrations, shell approvals, model connections, and bundled CLI.
 
-| Data | Location or lifetime |
-| --- | --- |
-| Native app data and file audit log | `~/Library/Application Support/Rewind/` and `~/.rewind/` |
-| Native credentials | macOS Keychain under the `io.github.durgaprasadmr.rewind` service |
-| Companion files, proposals, snapshots, and review log | `~/.rewind-workbench/workspace.sqlite3`, or the path passed with `--database` |
-| Companion conversation | Current browser session |
-| Generated images and videos | Local ComfyUI output directory |
+**Browser workspace.** Media Studio Launcher starts the Python companion and opens it in your browser. The companion listens on local loopback by default.
 
-The companion listens on loopback by default. Native modules, command names, and local service identifiers use the Rewind namespace.
+**Local services.** SQLite stores workspace files, proposals, snapshots, and activity. Ollama handles local chat and edit proposals. ComfyUI renders images and video.
+
+### Where your data lives
+
+- **Native workspace:** `~/Library/Application Support/Rewind/` and `~/.rewind/`.
+- **Credentials:** macOS Keychain, under the service `io.github.durgaprasadmr.rewind`.
+- **Companion workspace:** `~/.rewind-workbench/workspace.sqlite3`, or the database selected with `--database`.
+- **Companion conversation:** the current browser session.
+- **Generated media:** ComfyUI's local output directory.
+
+Native and companion workspaces are separate. Opening Media Studio does not automatically import native project files.
 
 ## Permissions and privacy
 
@@ -349,23 +349,35 @@ Before distributing a native release, test first-run setup, a local chat turn, s
 
 ## Repository layout
 
-```text
-Rewind-Mac/                 Native Swift package and Rewind modules
-  Sources/Rewind/           Mac app, Command Panel, and Studio launcher
-  Sources/RewindShellCore/  Shell sessions, gates, and snapshot storage
-  Sources/RewindAgentCore/  Agent orchestration
-  Tests/                  Native test suites
-  docs/                   CLI grammar, contracts, and feature documentation
-Companion/                Python workspace and Media Studio
-  app.py                  Local server entry point
-  static/                 Browser interface and recorded media
-  test_agent.py           Local-agent tests
-  test_media.py           Media workflow tests
-RewindPhone/                Existing experimental iOS companion source
-scripts/build-macos.sh    Rewind app packaging and signing
-.github/workflows/        Companion checks and native CI build
-docs/rewind-proof/        Recorded local-model and restore evidence
-```
+Start with the component you want to explore. Each link opens its source or guide.
+
+### Native macOS app
+
+[Rewind-Mac](Rewind-Mac/) contains the Swift package and native modules.
+
+- [App and Command Panel](Rewind-Mac/Sources/Rewind/) — native interface and Media Studio launcher.
+- [Shell core](Rewind-Mac/Sources/RewindShellCore/) — shell sessions, approval gates, and snapshot storage.
+- [Agent core](Rewind-Mac/Sources/RewindAgentCore/) — agent orchestration.
+- [Native tests](Rewind-Mac/Tests/) — Swift test suites.
+- [Developer guides](Rewind-Mac/docs/) — CLI grammar, contracts, and feature documentation.
+
+### Browser workspace and Media Studio
+
+[Companion](Companion/) contains the Python server and browser interface.
+
+- [Server](Companion/app.py) — local HTTP entry point.
+- [Interface and media](Companion/static/) — browser assets and recorded demonstrations.
+- [Local-agent tests](Companion/test_agent.py) — chat and proposal checks.
+- [Media tests](Companion/test_media.py) — media workflow checks.
+- [Workspace tests](Companion/test_workspace.py) — approvals, snapshots, exports, and file boundaries.
+- [Browser tests](Companion/test_browser.py) — interface workflows and regression checks.
+
+### Builds and supporting material
+
+- [macOS packaging](scripts/build-macos.sh) — build and sign the native app.
+- [GitHub Actions](.github/workflows/) — automated tests and builds.
+- [Recorded demonstrations](docs/rewind-proof/) — local-model sessions and restore evidence.
+- [Experimental iOS source](RewindPhone/) — development source, not a verified iPhone release.
 
 ## License
 
