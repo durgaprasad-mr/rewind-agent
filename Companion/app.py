@@ -12,17 +12,21 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import secrets
+import socket
 import sqlite3
 import unicodedata
 from threading import BoundedSemaphore
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile
 from zipimport import zipimporter
 from uuid import uuid4
 import webbrowser
 
 from agent import AgentError, checked_request, installed_models, run_agent
-from media import MediaError, build_workflow, capabilities, job_status, options as media_options, result_bytes, submit
+from media import (
+    MediaError, build_workflow, cancel_queued, capabilities, job_status,
+    options as media_options, result_bytes, submit,
+)
 
 STATIC = Path(__file__).resolve().parent / "static"
 MAX_TEXT = 128 * 1024
@@ -49,7 +53,7 @@ CREATE TABLE IF NOT EXISTS activity (
 CREATE TABLE IF NOT EXISTS metadata (key TEXT PRIMARY KEY);
 CREATE TABLE IF NOT EXISTS media_jobs (
     id TEXT PRIMARY KEY, backend_id TEXT NOT NULL, kind TEXT NOT NULL, prompt TEXT NOT NULL,
-    seed INTEGER NOT NULL, created TEXT NOT NULL, output TEXT
+    seed INTEGER NOT NULL, created TEXT NOT NULL, output TEXT, status TEXT
 );
 """
 
@@ -82,6 +86,10 @@ def initialize(database, demo):
     database.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     with closing(sqlite3.connect(database)) as db:
         db.executescript(SCHEMA)
+        # Databases created before job cancellation have no status column.
+        columns = {row[1] for row in db.execute("PRAGMA table_info(media_jobs)")}
+        if "status" not in columns:
+            db.execute("ALTER TABLE media_jobs ADD COLUMN status TEXT")
     with connect(database, write=True) as db:
         if not db.execute("INSERT OR IGNORE INTO metadata VALUES ('initialized')").rowcount:
             return
@@ -203,6 +211,33 @@ def diff(item):
     return rendered
 
 
+def service_reachable(port):
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=0.25):
+            return True
+    except OSError:
+        return False
+
+
+def search_workspace(db, query):
+    if not isinstance(query, str) or not query.strip() or len(query) > 100:
+        raise RequestError("Enter a search of up to 100 characters.")
+    needle = query.strip().casefold()
+    matches = []
+    for row in db.execute("SELECT path, content FROM files ORDER BY path"):
+        if needle in row["path"].casefold():
+            matches.append({"path": row["path"], "line": 0, "snippet": row["path"]})
+        for number, line in enumerate(row["content"].splitlines(), 1):
+            if needle in line.casefold():
+                matches.append({
+                    "path": row["path"], "line": number,
+                    "snippet": line.strip()[:200],
+                })
+            if len(matches) >= 50:
+                return {"query": query.strip(), "matches": matches, "truncated": True}
+    return {"query": query.strip(), "matches": matches, "truncated": False}
+
+
 class Handler(BaseHTTPRequestHandler):
     def send_payload(self, content, kind, status=200, filename=None, headers=None):
         self.send_response(status)
@@ -240,6 +275,20 @@ class Handler(BaseHTTPRequestHandler):
                 self.static(route)
                 return
             payload = self.read_json() if write else {}
+            if route == "/api/health" and not write:
+                self.json({
+                    "status": "ok",
+                    "services": {
+                        "ollama": service_reachable(self.server.ollama_port),
+                        "comfyui": service_reachable(self.server.comfy_port),
+                    },
+                })
+                return
+            if route == "/api/search" and not write:
+                query = parse_qs(urlsplit(self.path).query).get("q", [""])[0]
+                with connect(self.server.database) as db:
+                    self.json(search_workspace(db, query))
+                return
             if route.startswith("/api/media/"):
                 self.dispatch_media(route.removeprefix("/api/media/").split("/"), payload, write)
                 return
@@ -270,7 +319,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.json(capabilities(port))
             case (False, ["jobs"]):
                 with connect(self.server.database) as db:
-                    rows = db.execute("SELECT id, kind, prompt, seed, created, output FROM media_jobs ORDER BY created DESC, rowid DESC LIMIT 24")
+                    rows = db.execute("SELECT id, kind, prompt, seed, created, output, status FROM media_jobs ORDER BY created DESC, rowid DESC LIMIT 24")
                     jobs = [dict(row) for row in rows]
                 self.json({"jobs": jobs})
             case (True, ["jobs"]):
@@ -288,27 +337,45 @@ class Handler(BaseHTTPRequestHandler):
                     not isinstance(model, str) or model not in media_options(port, "CheckpointLoaderSimple", "ckpt_name")
                 ):
                     raise RequestError("Choose a checkpoint installed in ComfyUI.")
-                if kind == "video" and capabilities(port)["video_missing"]:
-                    raise RequestError("Install the listed Wan video models and update ComfyUI before rendering.")
+                if kind == "video":
+                    missing = capabilities(port)["video_missing"]
+                    if missing:
+                        raise RequestError(
+                            "Install the missing Wan video dependencies in ComfyUI before rendering: "
+                            + ", ".join(missing) + "."
+                        )
                 backend_id = submit(port, graph)
                 with connect(self.server.database, write=True) as db:
-                    db.execute("INSERT INTO media_jobs VALUES (?, ?, ?, ?, ?, ?, NULL)",
-                               (run_id, backend_id, kind, prompt.strip(), seed, now()))
+                    db.execute(
+                        "INSERT INTO media_jobs(id, backend_id, kind, prompt, seed, created)"
+                        " VALUES (?, ?, ?, ?, ?, ?)",
+                        (run_id, backend_id, kind, prompt.strip(), seed, now()),
+                    )
                     record(db, "Media queued", f"{kind.capitalize()} · {run_id[:8]}")
                 self.json({"id": run_id, "seed": seed}, HTTPStatus.ACCEPTED)
+            case (True, ["jobs", item_id, "cancel"]):
+                self.cancel_media_job(port, item_id)
             case (False, ["jobs", item_id] | ["jobs", item_id, "output"]):
                 with connect(self.server.database) as db:
                     row = get_row(db, "media_jobs", item_id)
                 if len(route) == 3:
                     if not row["output"]:
-                        raise RequestError("This render is still in progress.", HTTPStatus.CONFLICT)
+                        message = (
+                            "This render was cancelled." if row["status"] == "cancelled"
+                            else "This render is still in progress."
+                        )
+                        raise RequestError(message, HTTPStatus.CONFLICT)
                     media = result_bytes(port, row["output"], row["kind"])
                     if row["kind"] == "video":
                         self.send_video(media, "video/mp4")
                     else:
                         self.send_payload(media, "image/png")
                     return
-                report = job_status(port, row)
+                # A cancelled job stays cancelled even if ComfyUI is gone.
+                report = (
+                    {"status": "cancelled"} if row["status"] == "cancelled"
+                    else job_status(port, row)
+                )
                 if "output" in report and not row["output"]:
                     with connect(self.server.database, write=True) as db:
                         if db.execute("UPDATE media_jobs SET output = ? WHERE id = ? AND output IS NULL",
@@ -317,6 +384,33 @@ class Handler(BaseHTTPRequestHandler):
                 self.json({"id": item_id, "kind": row["kind"], "seed": row["seed"], **report})
             case _:
                 raise RequestError("Unknown media endpoint.", HTTPStatus.NOT_FOUND)
+
+    def cancel_media_job(self, port, item_id):
+        """Cancel one queued render; safe to repeat, never interrupts others."""
+        with connect(self.server.database) as db:
+            row = get_row(db, "media_jobs", item_id)
+        if row["status"] == "cancelled":
+            self.json({"id": item_id, "status": "cancelled"})
+            return
+        if row["output"]:
+            raise RequestError("This render already finished and cannot be cancelled.", HTTPStatus.CONFLICT)
+        outcome = cancel_queued(port, row["backend_id"])
+        if outcome == "running":
+            raise RequestError(
+                "This render already started, so it can no longer be cancelled from the queue.",
+                HTTPStatus.CONFLICT,
+            )
+        if outcome == "finished":
+            raise RequestError("This render already finished and cannot be cancelled.", HTTPStatus.CONFLICT)
+        with connect(self.server.database, write=True) as db:
+            changed = db.execute(
+                "UPDATE media_jobs SET status = 'cancelled'"
+                " WHERE id = ? AND output IS NULL AND (status IS NULL OR status != 'cancelled')",
+                (item_id,),
+            ).rowcount
+            if changed:
+                record(db, "Media cancelled", f'{row["kind"].capitalize()} · {item_id[:8]}')
+        self.json({"id": item_id, "status": "cancelled"})
 
     def agent_chat(self, payload):
         model, prompt, history, paths, propose = checked_request(payload)
