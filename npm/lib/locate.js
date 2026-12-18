@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 export const BUNDLE_ID = 'io.github.durgaprasadmr.rewind'
 // The disk image itself, not the releases page. A stable name that every release
-// uploads, so this never needs bumping; gruxai.com links the same URL.
+// uploads, so this never needs bumping; the project page links the same URL.
 export const DOWNLOAD = 'https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml'
 
 // The binary lives inside the app bundle. It is not a separate download and

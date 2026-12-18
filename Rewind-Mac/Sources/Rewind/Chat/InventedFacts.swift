@@ -1,6 +1,6 @@
 import Foundation
 
-/// D178, live on grux-local:2b (sense pass 22, and again 2026-11-06): writing
+/// D178, live on rewind-local:2b (sense pass 22, and again 2026-11-06): writing
 /// Rewind was asked for about the person's own business ("a two sentence bio for
 /// my coffee cart, starting with when I opened it") came back with a year, a
 /// span of years and a street the person never gave: seven shops, each "in

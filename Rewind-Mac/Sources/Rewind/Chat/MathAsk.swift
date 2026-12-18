@@ -1,7 +1,7 @@
 import Foundation
 
 /// "What's 18% tip on $64.50?" (D155), worked out exactly with no model.
-/// Sense pass 19 (11:10 AM Nov 4) asked Grux Local 2B exactly that and it
+/// Sense pass 19 (11:10 AM Nov 4) asked Rewind Local 2B exactly that and it
 /// answered "$11.21"; the tip is $11.61. A person pays what Rewind says, so a
 /// sum is never left to a model's guess.
 ///

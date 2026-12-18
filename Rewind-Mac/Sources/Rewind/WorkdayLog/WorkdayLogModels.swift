@@ -6,7 +6,7 @@ import CryptoKit
 // ambient transcripts (via hourly summaries), and git history.
 //
 // Persisted as JSON locally and mirrored as Markdown in iCloud for reading
-// anywhere. See docs/superpowers/specs/2026-04-23-workday-log-design.md.
+// anywhere. See the design notes
 
 struct WorkdayLog: Codable, Identifiable, Equatable {
     // Deterministic UUID derived from dayKey so re-rollups overwrite rather

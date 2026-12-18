@@ -12,7 +12,7 @@ enum FileNamePrompt {
     /// Measured 2026-10-27 with `think: false` on the base qwen3.5:4b, once
     /// loaded: "Stripe Invoice Oct 2026", "Swift Build Error Log", "Delta
     /// Boarding Pass Nov 14", 0.6 to 0.9 s each. This is that probe prompt.
-    /// Tuned 2026-10-28 on the eval's 150-item tuning set (grux-local:4b went
+    /// Tuned 2026-10-28 on the eval's 150-item tuning set (rewind-local:4b went
     /// from 112 to 126 of 135 useful names with the reader's largest-text line);
     /// the score that counts is the held-out set's, run once after tuning.
     /// The examples are general, not taken from the tuning items.
@@ -30,7 +30,7 @@ enum FileNamePrompt {
     """
 
     /// The example names the system prompt shows. A small model sometimes
-    /// hands one back: measured 2026-10-28, grux-local:4b named a TypeScript
+    /// hands one back: measured 2026-10-28, rewind-local:4b named a TypeScript
     /// error "Rust Borrow Checker Error", grounded only by "Error". `clean`
     /// refuses a name that carries an example's words the file does not have.
     static let examples = ["Amtrak Train Ticket", "Corner Bakery Receipt", "School Picture Day Email",

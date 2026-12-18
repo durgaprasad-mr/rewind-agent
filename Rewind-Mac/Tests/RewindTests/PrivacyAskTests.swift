@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D177, live on grux-local:2b (sense pass 22): "Does anything I type leave my
+/// D177, live on rewind-local:2b (sense pass 22): "Does anything I type leave my
 /// Mac?" got "Nothing you type leaves your Mac unless you save it to the
 /// system.", a model's guess that is false on a Mac whose chat goes to a cloud
 /// key or whose turn searches the web. The answer is Rewind's own, from the route.
@@ -57,9 +57,9 @@ final class PrivacyAskTests: XCTestCase {
     }
 
     func testOnThisMacTheReplySaysChatStaysAndNamesWhatGoesOut() {
-        let r = PrivacyAsk.reply(route: .thisMac(model: "Grux Local"), searchReady: false,
+        let r = PrivacyAsk.reply(route: .thisMac(model: "Rewind Local"), searchReady: false,
                                  decisionsKey: false, updateCheckOn: true)
-        XCTAssertTrue(r.contains("Grux Local"), r)
+        XCTAssertTrue(r.contains("Rewind Local"), r)
         XCTAssertTrue(r.contains("does not leave this Mac"), r)
         XCTAssertTrue(r.contains("Open-Meteo"), r)
         XCTAssertTrue(r.contains("GitHub"), r)
@@ -93,11 +93,11 @@ final class PrivacyAskTests: XCTestCase {
     }
 
     func testTheDecisionsKeyAndTheUpdateCheckAreNamedOnlyWhenOn() {
-        let on = PrivacyAsk.reply(route: .thisMac(model: "Grux Local"), searchReady: true, decisionsKey: true,
+        let on = PrivacyAsk.reply(route: .thisMac(model: "Rewind Local"), searchReady: true, decisionsKey: true,
                                   updateCheckOn: true)
         XCTAssertTrue(on.contains("TypeSafe"), on)
         XCTAssertTrue(on.contains("Brave Search"), on)
-        let off = PrivacyAsk.reply(route: .thisMac(model: "Grux Local"), searchReady: false, decisionsKey: false,
+        let off = PrivacyAsk.reply(route: .thisMac(model: "Rewind Local"), searchReady: false, decisionsKey: false,
                                    updateCheckOn: false)
         XCTAssertFalse(off.contains("GitHub"), off)
         XCTAssertTrue(off.contains("update check is off"), off)
@@ -109,10 +109,10 @@ final class PrivacyAskTests: XCTestCase {
         XCTAssertEqual(PrivacyAsk.route(canSend: true, pin: nil, resolved: .anthropic, localBaseURL: "http://localhost:11434",
                                         model: "x", endpoint: nil, step: nil), .anthropic)
         XCTAssertEqual(PrivacyAsk.route(canSend: true, pin: nil, resolved: .local, localBaseURL: "http://127.0.0.1:11434",
-                                        model: "Grux Local", endpoint: nil, step: nil), .thisMac(model: "Grux Local"))
+                                        model: "Rewind Local", endpoint: nil, step: nil), .thisMac(model: "Rewind Local"))
         XCTAssertEqual(PrivacyAsk.route(canSend: true, pin: nil, resolved: .local, localBaseURL: "http://192.168.1.20:11434",
-                                        model: "Grux Local", endpoint: nil, step: nil),
-                       .otherMachine(model: "Grux Local", host: "192.168.1.20"))
+                                        model: "Rewind Local", endpoint: nil, step: nil),
+                       .otherMachine(model: "Rewind Local", host: "192.168.1.20"))
         XCTAssertEqual(PrivacyAsk.route(canSend: true, pin: nil, resolved: .custom(UUID()), localBaseURL: "",
                                         model: "m", endpoint: ep, step: nil),
                        .custom(name: "OpenRouter", host: "openrouter.ai"))
@@ -129,11 +129,11 @@ final class PrivacyAskTests: XCTestCase {
                                         localBaseURL: "http://localhost:11434", model: "Claude", endpoint: nil, step: nil),
                        .anthropic)
         XCTAssertEqual(PrivacyAsk.route(canSend: true, pin: "local", resolved: .anthropic,
-                                        localBaseURL: "http://localhost:11434", model: "Grux Local", endpoint: nil, step: nil),
-                       .thisMac(model: "Grux Local"))
+                                        localBaseURL: "http://localhost:11434", model: "Rewind Local", endpoint: nil, step: nil),
+                       .thisMac(model: "Rewind Local"))
         XCTAssertEqual(PrivacyAsk.route(canSend: true, pin: "local", resolved: .anthropic,
-                                        localBaseURL: "http://10.0.0.5:11434", model: "Grux Local", endpoint: nil, step: nil),
-                       .otherMachine(model: "Grux Local", host: "10.0.0.5"))
+                                        localBaseURL: "http://10.0.0.5:11434", model: "Rewind Local", endpoint: nil, step: nil),
+                       .otherMachine(model: "Rewind Local", host: "10.0.0.5"))
         XCTAssertEqual(PrivacyAsk.route(canSend: true, pin: nil, resolved: .custom(UUID()), localBaseURL: "",
                                         model: "qwen", endpoint: (name: "LM Studio", baseURL: "http://localhost:1234/v1"),
                                         step: nil),
@@ -144,11 +144,11 @@ final class PrivacyAskTests: XCTestCase {
     /// over-discloses rather than leaves out a send. P3s: hosted speech and a
     /// memory mirror are named when on.
     func testUnknownKeysHostedSpeechAndTheMirrorAreNamed() {
-        let unknown = PrivacyAsk.reply(route: .thisMac(model: "Grux Local"), searchReady: true, decisionsKey: nil,
+        let unknown = PrivacyAsk.reply(route: .thisMac(model: "Rewind Local"), searchReady: true, decisionsKey: nil,
                                        updateCheckOn: true)
         XCTAssertTrue(unknown.contains("If a Decisions key is set"), unknown)
         XCTAssertFalse(unknown.contains("ElevenLabs"), unknown)
-        let voiced = PrivacyAsk.reply(route: .thisMac(model: "Grux Local"), searchReady: false, decisionsKey: false,
+        let voiced = PrivacyAsk.reply(route: .thisMac(model: "Rewind Local"), searchReady: false, decisionsKey: false,
                                       updateCheckOn: true, hostedVoice: true, memoryMirrorHost: "mini.local")
         XCTAssertTrue(voiced.contains("ElevenLabs"), voiced)
         XCTAssertTrue(voiced.contains("copies memories and what it indexes to mini.local"), voiced)
@@ -161,7 +161,7 @@ final class PrivacyAskTests: XCTestCase {
         XCTAssertEqual(PrivacyAsk.route(canSend: true, pin: nil, resolved: .local, localBaseURL: "http://localhost:11434",
                                         model: "Gpt Oss", endpoint: nil, step: nil, cloudModel: true),
                        .otherMachine(model: "Gpt Oss", host: "Ollama's cloud"))
-        let r = PrivacyAsk.reply(route: .thisMac(model: "Grux Local"), searchReady: false, decisionsKey: false,
+        let r = PrivacyAsk.reply(route: .thisMac(model: "Rewind Local"), searchReady: false, decisionsKey: false,
                                  updateCheckOn: true, memoryMirrorHost: "mini.local")
         XCTAssertTrue(r.contains("what it indexes"), r)
         XCTAssertTrue(PrivacyAsk.isCloudModel("gpt-oss:120b-cloud") && PrivacyAsk.isCloudModel("deepseek-v3.1:671b-cloud")
@@ -173,19 +173,19 @@ final class PrivacyAskTests: XCTestCase {
     /// here but thread titles, summaries of long chats and web answers go by
     /// the route (`AppState.chatBackgroundRouting`): the answer names it.
     func testABackgroundRouteThatLeavesIsNamed() {
-        let pinned = PrivacyAsk.reply(route: .thisMac(model: "Grux Local"), searchReady: false, decisionsKey: false,
+        let pinned = PrivacyAsk.reply(route: .thisMac(model: "Rewind Local"), searchReady: false, decisionsKey: false,
                                       updateCheckOn: true, backgroundRoute: .anthropic)
         XCTAssertTrue(pinned.contains("also goes to Anthropic"), pinned)
         // Round 10 P3: no web answers are named while web search cannot run.
         XCTAssertFalse(pinned.contains("web search answers"), pinned)
-        let searching = PrivacyAsk.reply(route: .thisMac(model: "Grux Local"), searchReady: true, decisionsKey: false,
+        let searching = PrivacyAsk.reply(route: .thisMac(model: "Rewind Local"), searchReady: true, decisionsKey: false,
                                          updateCheckOn: true, backgroundRoute: .anthropic)
         XCTAssertTrue(searching.contains("web search answers"), searching)
-        let endpoint = PrivacyAsk.reply(route: .thisMac(model: "Grux Local"), searchReady: false, decisionsKey: false,
+        let endpoint = PrivacyAsk.reply(route: .thisMac(model: "Rewind Local"), searchReady: false, decisionsKey: false,
                                         updateCheckOn: true, backgroundRoute: .custom(name: "OpenRouter", host: "openrouter.ai"))
         XCTAssertTrue(endpoint.contains("OpenRouter (openrouter.ai)"), endpoint)
-        for same in [PrivacyAsk.Route.thisMac(model: "Grux Local"), .none(step: nil)] {
-            let r = PrivacyAsk.reply(route: .thisMac(model: "Grux Local"), searchReady: false, decisionsKey: false,
+        for same in [PrivacyAsk.Route.thisMac(model: "Rewind Local"), .none(step: nil)] {
+            let r = PrivacyAsk.reply(route: .thisMac(model: "Rewind Local"), searchReady: false, decisionsKey: false,
                                      updateCheckOn: true, backgroundRoute: same)
             XCTAssertFalse(r.contains("also goes"), r)
         }

@@ -1,7 +1,7 @@
 import Foundation
 import Network
 
-// The 3.2 update check (spec docs/superpowers/specs/2026-10-17-update-check-scope.md).
+// The 3.2 update check (the design notes).
 // Rewind had no way to learn that a newer release exists: shipping 3.1.0 reached the site,
 // GitHub, Homebrew and npm, and none of the copies already installed. This asks GitHub's
 // public latest-release page, the same page anyone can open, at most once a day. It

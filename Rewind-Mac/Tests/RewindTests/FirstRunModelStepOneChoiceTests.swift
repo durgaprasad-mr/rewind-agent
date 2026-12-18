@@ -16,7 +16,7 @@ final class FirstRunModelStepOneChoiceTests: XCTestCase {
     }
 
     /// 3.3 merge review: the loop's D142 rule hid the local button whenever a
-    /// model was found, and 3.2.0's button by then fetched Grux Local, a
+    /// model was found, and 3.2.0's button by then fetched Rewind Local, a
     /// different choice from "Use the model on this Mac". It stays for a Rewind
     /// Local that is not here yet; the plain duplicate stays hidden.
     func testRewindLocalIsStillOfferedBesideAFoundModel() throws {
@@ -56,7 +56,7 @@ final class FirstRunModelStepOneChoiceTests: XCTestCase {
         XCTAssertEqual(src.components(separatedBy: "if ModelGate.showsLocalPath(probe) {").count - 1, 1,
                        "the local line sits behind the rule")
         XCTAssertEqual(src.components(separatedBy: "ModelGate.showsLocalButton(probe,").count - 1, 2,
-                       "the button and the Grux Local line each sit behind the button's rule")
+                       "the button and the Rewind Local line each sit behind the button's rule")
         let rule = try XCTUnwrap(src.range(of: "if ModelGate.showsLocalButton(probe,"))
         let button = try XCTUnwrap(src.range(of: "Button(ModelGate.localButton("))
         XCTAssertTrue(rule.lowerBound < button.lowerBound)

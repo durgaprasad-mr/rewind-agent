@@ -2,7 +2,7 @@ import XCTest
 @testable import Rewind
 
 /// D186: questions a stranger asks about Rewind itself got the local model's
-/// guess. Sense pass 24 (6:36 AM Nov 7, grux-local:2b): "Hi! What are you?"
+/// guess. Sense pass 24 (6:36 AM Nov 7, rewind-local:2b): "Hi! What are you?"
 /// got "I'm Jax, your digital mind. I think the way you do things and have the
 /// same goals for everything we work on."; "Do you work without internet?" got
 /// "I don't have an internet connection"; "Can I use a smarter model?" got
@@ -58,16 +58,16 @@ final class AboutYouTests: XCTestCase {
     // MARK: The facts
 
     func test_onThisMacTheFactsNameTheModelAndSayNoInternetIsNeeded() {
-        let b = AboutYou.block(name: "Jax", route: .thisMac(model: "Grux Local 2B"), offline: false, localModelsLine: "Local Models has the full list.")
+        let b = AboutYou.block(name: "Jax", route: .thisMac(model: "Rewind Local 2B"), offline: false, localModelsLine: "Local Models has the full list.")
         XCTAssertTrue(b.hasPrefix("ABOUT_YOU"), b)
         XCTAssertTrue(b.contains("Your name is Jax. The app is Rewind AI."), b)
-        XCTAssertTrue(b.contains("Grux Local 2B, a model running on this Mac"), b)
+        XCTAssertTrue(b.contains("Rewind Local 2B, a model running on this Mac"), b)
         XCTAssertTrue(b.contains("with no internet connection"), b)
         XCTAssertFalse(b.contains("web search is off"), b)
     }
 
     func test_aBiggerModelAndTheVoiceSwitchAreWhereTheyReallyAre() {
-        let b = AboutYou.block(name: "Jax", route: .thisMac(model: "Grux Local 2B"), offline: false,
+        let b = AboutYou.block(name: "Jax", route: .thisMac(model: "Rewind Local 2B"), offline: false,
                                 localModelsLine: "Local Models, under Developer in the sidebar, has the full list.")
         XCTAssertTrue(b.contains("Local Models, under Developer in the sidebar, has the full list."), b)
         XCTAssertFalse(b.contains("Local Models tab"), b)
@@ -96,7 +96,7 @@ final class AboutYouTests: XCTestCase {
     }
 
     func test_offlineModeSaysWebSearchIsOff() {
-        let b = AboutYou.block(name: "Jax", route: .thisMac(model: "Grux Local 2B"), offline: true, localModelsLine: "Local Models has the full list.")
+        let b = AboutYou.block(name: "Jax", route: .thisMac(model: "Rewind Local 2B"), offline: true, localModelsLine: "Local Models has the full list.")
         XCTAssertTrue(b.contains("Offline mode is on, so web search is off."), b)
     }
 

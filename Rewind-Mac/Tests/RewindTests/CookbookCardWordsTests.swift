@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D108: Local Models put "CONTEXT 256K" beside "MEMORY ~4 GB" for Grux Local 4B.
+/// D108: Local Models put "CONTEXT 256K" beside "MEMORY ~4 GB" for Rewind Local 4B.
 /// The memory figure was measured at the window Rewind runs a model at (16K on a
 /// 16 GB Mac, `LocalTurn.contextTokens`), and 256K is the model's own maximum,
 /// which a 16 GB Mac never runs; read side by side they promised a long context
@@ -52,14 +52,14 @@ final class CookbookCardWordsTests: XCTestCase {
 
     func test_recommendedLine_namesTheModel_notItsPullTag() throws {
         let local = try XCTUnwrap(Cookbook.catalog.first { $0.id == "gruxai.com/grux/grux-local:4b" })
-        XCTAssertEqual(Cookbook.recommendedLine(local), "Recommended: Grux Local 4B")
+        XCTAssertEqual(Cookbook.recommendedLine(local), "Recommended: Rewind Local 4B")
         for model in Cookbook.catalog {
             XCTAssertFalse(Cookbook.recommendedLine(model).contains(model.id), model.id)
         }
     }
 
     /// D115 (sense pass 10): the top of Local Models named only the pick ("Recommended:
-    /// Grux Local 4B", with PULL) while Rewind ran Qwen 3.5 4B, whose Selected card sat out of
+    /// Rewind Local 4B", with PULL) while Rewind ran Qwen 3.5 4B, whose Selected card sat out of
     /// view further down, so the pane read as if nothing was in use. The hardware card now
     /// names the local model set for Rewind whenever that is not the pick. It names the
     /// setting, not what chat runs on: with a Claude key or a custom endpoint chat goes

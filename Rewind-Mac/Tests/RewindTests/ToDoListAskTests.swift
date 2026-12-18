@@ -2,7 +2,7 @@ import XCTest
 @testable import Rewind
 
 /// D180 item 1, live 8:19 AM Nov 6: with the task card gone, "Make a to-do list
-/// for the weekend" reached grux-local:2b, which tried add_task with the whole
+/// for the weekend" reached rewind-local:2b, which tried add_task with the whole
 /// ask as the task (not offered: the "list" word ranked every list_* tool above
 /// it) and answered "You'll need to use one of the available functions like
 /// `add_task`". An ask to start a list with nothing on it is answered by Rewind:

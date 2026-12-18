@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// P-E-2: Tuning, the accepted shape C (`docs/superpowers/visuals/tuning-c.png`,
+/// P-E-2: Tuning, the accepted shape C (the design notes,
 /// accepted 2026-09-22). One card per thing Rewind does for the person, each
 /// opening to its dials, organised by what Rewind does rather than by subsystem.
 ///

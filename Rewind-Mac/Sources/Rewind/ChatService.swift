@@ -321,7 +321,7 @@ final class ChatService {
         }
 
         // "Does anything I type leave my Mac?" (D177): answered from the route
-        // chat really takes, because Grux Local 2B said nothing leaves the Mac
+        // chat really takes, because Rewind Local 2B said nothing leaves the Mac
         // on any route. Needs no model, so it sits above the readiness guard;
         // not stored as a memory, since the route changes.
         if imageData == nil, PrivacyAsk.matches(trimmed, earlier: CapabilityAsk.earlierTurns(state.chat)) {
@@ -336,7 +336,7 @@ final class ChatService {
 
         // "Is my calendar private?", "Who can read my messages?" (D182): whether
         // Rewind reads that kind and where what it reads goes, from the permission
-        // and the route, because Grux Local 2B said "Your calendar is private"
+        // and the route, because Rewind Local 2B said "Your calendar is private"
         // on a Mac where Rewind reads it. Needs no model; not stored as a memory.
         if imageData == nil, let kind = PrivacyAsk.kind(of: trimmed) {
             let reply = PrivacyAsk.kindReply(kind, state: state)
@@ -349,7 +349,7 @@ final class ChatService {
         }
 
         // "How do I make you read your replies out loud?" (D184): answered from
-        // the switch and the session mute, because Grux Local 2B said it cannot
+        // the switch and the session mute, because Rewind Local 2B said it cannot
         // speak. Needs no model; not stored as a memory, since the switch changes.
         if imageData == nil, VoiceAsk.matches(trimmed) {
             // An ask for quiet is answered on screen only, and cuts a reply
@@ -368,7 +368,7 @@ final class ChatService {
 
         // "Can I use a smarter model?", "Do you work without internet?" (D189):
         // answered from the route, Local Models' pick for this Mac and what goes
-        // online, because Grux Local 2B answered both wrong with the facts in its
+        // online, because Rewind Local 2B answered both wrong with the facts in its
         // prompt. Needs no model; not stored as a memory, since the route changes.
         if imageData == nil, let kind = SelfAsk.kind(of: trimmed, earlier: CapabilityAsk.earlierTurns(state.chat),
                                                          name: UserIdentity.assistantName) {
@@ -407,7 +407,7 @@ final class ChatService {
         }
 
         // "How many days until Christmas?" (D195): counted on the Mac's own
-        // calendar, because Grux Local 2B answered "41 days" on Nov 8 (it was
+        // calendar, because Rewind Local 2B answered "41 days" on Nov 8 (it was
         // 47). Needs no model; not stored as a memory.
         if imageData == nil, let reply = DayCountAsk.reply(for: trimmed) {
             WakeLog.shared.log("chat: day-count-ask fast-path")
@@ -419,7 +419,7 @@ final class ChatService {
         }
 
         // "What date is next Friday?" (D202): read from the Mac's own calendar,
-        // because Grux Local 2B answered "Next Friday is Monday, November 14"
+        // because Rewind Local 2B answered "Next Friday is Monday, November 14"
         // on Monday, Nov 9 (it was Friday, November 13). Needs no model; not
         // stored as a memory.
         if imageData == nil, let reply = DateAsk.reply(for: trimmed, afterImage: DateAsk.followsImage(state.chat)) {
@@ -432,7 +432,7 @@ final class ChatService {
         }
 
         // "Write a note to Joplin about the recipe" (D164): Rewind writes to no
-        // notes app but its own, and Grux Local 2B refused every such ask, so
+        // notes app but its own, and Rewind Local 2B refused every such ask, so
         // the note's words are written out here to paste in, or Rewind says how
         // to send them (never by reading the next message as the note).
         // Needs no model; not stored as a memory.
@@ -446,7 +446,7 @@ final class ChatService {
         }
 
         // "What time is it in Tokyo?" (D156): answered from the Mac's own time
-        // zones, because Grux Local 2B said it had no access to time zones and
+        // zones, because Rewind Local 2B said it had no access to time zones and
         // pointed at a weather app. Only a place the Mac does not know is looked
         // up, by name, on the weather ask's geocoder. Needs no model.
         if imageData == nil, let ask = TimeAsk.match(trimmed) {
@@ -479,7 +479,7 @@ final class ChatService {
         }
 
         // "When is my dentist appointment?" (D206): answered by searching the
-        // names on the calendar, because Grux Local 2B, offered `list_events`
+        // names on the calendar, because Rewind Local 2B, offered `list_events`
         // (one date range), said it had no access to the person's schedule.
         // Not stored as a memory, for the calendar ask's reason.
         if imageData == nil, let search = CalendarSearchAsk.match(trimmed) {
@@ -523,7 +523,7 @@ final class ChatService {
             }
         }
 
-        // "Actually never mind" (D170 item 6): Grux Local 2B took 9.5 s to
+        // "Actually never mind" (D170 item 6): Rewind Local 2B took 9.5 s to
         // answer "I hear you. What's up?". Answered at once, with what still
         // waits in Approvals. Below the weather ask, which reads "never mind"
         // after its own question as no city. Not stored as a memory. Inside a
@@ -604,7 +604,7 @@ final class ChatService {
             return
         }
 
-        // "hey" (D211): Grux Local 2B took 8.5 s to answer "Hey. How's your
+        // "hey" (D211): Rewind Local 2B took 8.5 s to answer "Hey. How's your
         // Monday off starting?", a day off nobody mentioned. A greeting alone is
         // answered at once and says nothing about the person. Below the
         // readiness guard, so with no model the guard says what to set up and
@@ -1057,7 +1057,7 @@ final class ChatService {
         }
     }
 
-    /// What a chat reply asks for, every route (the Grux Local contract
+    /// What a chat reply asks for, every route (the Rewind Local contract
     /// records both, TrainedTools.contract).
     static let chatMaxTokens = 2000
     static let chatTemperature = 0.5
@@ -1078,7 +1078,7 @@ final class ChatService {
         let apiKey: String
         let presetApp: PresetApplication?
         /// A local turn that took the stable list (LocalTurn.stableHead)
-        /// rather than the ranked one. For the Grux Local request dump.
+        /// rather than the ranked one. For the Rewind Local request dump.
         var localStable = false
     }
 
@@ -1130,7 +1130,7 @@ final class ChatService {
             tools = LocalTurn.rank(tools, utterance: lastUser?.content ?? "")
             // A starter chip's ask names the recovery tools that answer it (ChatStarterChips).
             // They go to the front of the ranked list, so the fit below keeps them and drops
-            // the lowest-ranked tools instead: the window and the ceiling stay what Grux Local
+            // the lowest-ranked tools instead: the window and the ceiling stay what Rewind Local
             // was sized for. Measured 2026-11-12 on the Mac mini: before this every chip ask
             // took the stable core list, so no recovery tool ever reached a local model.
             let chipTools = noTools ? [] : ToolRelevance.chipTools(for: lastUser?.content ?? "")
@@ -1190,7 +1190,7 @@ final class ChatService {
         }
         let routing = ModelRegistry.shared.resolvedRouting(
             provider: presetApp?.providerOverride, modelOverride: presetApp?.modelIdOverride)
-        // A Grux Local v3 turn sends the tools it was trained on as their
+        // A Rewind Local v3 turn sends the tools it was trained on as their
         // one-line signatures (TrainedTools), after ranking and fitting, which
         // read the full descriptions.
         if lean { tools = TrainedTools.forModel(routing.modelId, tools) }

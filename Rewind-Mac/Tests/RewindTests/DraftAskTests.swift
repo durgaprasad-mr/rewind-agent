@@ -186,7 +186,7 @@ final class DraftAskTests: XCTestCase {
         XCTAssertTrue(cloud.tools.contains("create_note"), "a cloud turn lost a tool")
     }
 
-    /// D163, live on grux-local:2b (8:49 PM Wednesday Nov 4): "Write a short email to
+    /// D163, live on rewind-local:2b (8:49 PM Wednesday Nov 4): "Write a short email to
     /// Sarah about lunch tomorrow" came back "I'm thinking of grabbing some food on
     /// Tuesday." The NOW block carried the date; a 2B model still counted wrong. The
     /// draft line names the day the person said, and a weekday the draft names that

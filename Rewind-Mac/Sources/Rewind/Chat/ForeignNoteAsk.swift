@@ -1,12 +1,12 @@
 import Foundation
 
-/// D164, sense pass 20 on grux-local:2b: "Write a note to Day One about today"
+/// D164, sense pass 20 on rewind-local:2b: "Write a note to Day One about today"
 /// got "I have not done that. Want me to?" and "Write a note to Joplin about the
 /// recipe" got "I can't write notes directly to your specific app like Joplin.
 /// You'll have to..." with no note at all. Rewind writes to no notes app but its
 /// own (Notion only through its push tools, so Notion is not named here). A line
 /// telling the model to write the note out was tried first: measured on this
-/// Mini, grux-local:2b refused in 12 of 12 calls across two wordings, with and
+/// Mini, rewind-local:2b refused in 12 of 12 calls across two wordings, with and
 /// without the thread's history, and where it wrote anything for "about today"
 /// it made up the weather. So Rewind answers the ask itself, with no model: the
 /// words the person gave are written out to paste in, with the offer to keep

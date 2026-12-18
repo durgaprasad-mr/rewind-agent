@@ -13,7 +13,7 @@ extension RelevanceState {
         var chatNeedsModel = false
 
         /// Chat needs a model only once the local model check has answered.
-        /// Before it, a Mac whose Grux Local is installed and chosen read as
+        /// Before it, a Mac whose Rewind Local is installed and chosen read as
         /// having none, and Now said "Connect a model" for the first minute
         /// after launch (D172).
         static func chatNeedsModel(canSend: Bool, localChecked: Bool) -> Bool {

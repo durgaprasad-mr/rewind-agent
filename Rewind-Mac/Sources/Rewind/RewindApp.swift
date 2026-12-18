@@ -216,7 +216,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppDelegate.shared = self
         #if DEBUG
         // Hidden dev mode, debug builds only: `--trained-tools-contract <dir>`
-        // writes the Grux Local training contract, its table and two real
+        // writes the Rewind Local training contract, its table and two real
         // request bodies (TrainedTools) from this build's own tools, and
         // `--trained-tools-check` exits 1 naming any trained tool whose
         // definition changed. Exit 2 is a usage or write failure. Run it

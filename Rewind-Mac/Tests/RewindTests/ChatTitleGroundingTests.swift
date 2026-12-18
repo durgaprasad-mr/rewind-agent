@@ -3,7 +3,7 @@ import XCTest
 
 /// A thread title names what the PERSON asked about, never Rewind's own reply.
 ///
-/// Measured in sense pass 31 (2026-11-09) on grux-local:2b: a fresh thread
+/// Measured in sense pass 31 (2026-11-09) on rewind-local:2b: a fresh thread
 /// whose person said "hi there", "What can you do?" and "Explain what an API
 /// is in one sentence." was titled "weather and task assistant", from Rewind's
 /// capability list; another whose person said "hello", "Who are you?", "What

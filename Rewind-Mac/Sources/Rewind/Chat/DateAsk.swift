@@ -1,7 +1,7 @@
 import Foundation
 
 /// "What date is next Friday?" (D202), read from the Mac's own calendar.
-/// Sense pass 29 (12:46 AM Monday Nov 9) asked Grux Local 2B exactly that and
+/// Sense pass 29 (12:46 AM Monday Nov 9) asked Rewind Local 2B exactly that and
 /// it answered "It's November 15, 2026. Next Friday is Monday, November 14.";
 /// the coming Friday was November 13. The Mac knows today's date, so which
 /// date a weekday or "in 10 days" falls on is never left to a model's guess.

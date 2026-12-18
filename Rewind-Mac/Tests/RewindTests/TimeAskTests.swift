@@ -4,7 +4,7 @@ import XCTest
 /// D156: "What time is it in Tokyo right now?" is answered with the time.
 /// Sense pass 19 (11:09 AM Nov 4) got "I don't have access to real-time
 /// location data like your city's timezone. You'll need to check a weather app
-/// or website for that." from Grux Local 2B.
+/// or website for that." from Rewind Local 2B.
 @MainActor
 final class TimeAskTests: XCTestCase {
     /// 11:09 AM in New York on Wednesday, November 4, 2026 (Eastern Standard Time).

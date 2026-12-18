@@ -188,10 +188,10 @@ enum FileNamingRoute {
 
     // MARK: - Which model
 
-    /// Grux Local's published tags (README), one per memory tier.
+    /// Rewind Local's published tags (README), one per memory tier.
     nonisolated static let rewindLocalPrefix = "gruxai.com/grux/grux-local:"
 
-    /// The Grux Local size made for this Mac's memory: 8 GB class `2b`,
+    /// The Rewind Local size made for this Mac's memory: 8 GB class `2b`,
     /// 16 GB class `4b`, 24 GB and up `9b`. The same thresholds as
     /// `MemoryTier` and `LocalTurn.contextTokens`.
     nonisolated static func idealRewindLocalTag(memoryGB: Double) -> String {
@@ -202,16 +202,16 @@ enum FileNamingRoute {
         }
     }
 
-    /// Chat's own Grux Local when the server holds it, else the installed
-    /// Grux Local for this Mac, else any installed Grux Local, else the chat
+    /// Chat's own Rewind Local when the server holds it, else the installed
+    /// Rewind Local for this Mac, else any installed Rewind Local, else the chat
     /// model already configured. Using the chat model rather than pulling or
     /// loading a second one keeps one model in memory, which is what fits
     /// beside chat on a 16 GB Mac.
     ///
     /// Both names count. Ollama lists a model pulled from the registry as
     /// `gruxai.com/grux/grux-local:4b` and one built or copied locally as
-    /// `grux-local:4b`. Measured in a live run on the 16 GB test Mac (review
-    /// 2026-10-28): its Ollama listed `grux-local:2b`, `:4b`, `:9b` and
+    /// `rewind-local:4b`. Measured in a live run on the 16 GB test Mac (review
+    /// 2026-10-28): its Ollama listed `rewind-local:2b`, `:4b`, `:9b` and
     /// `:latest`, none matched the registry name, and the preview named files
     /// with the chat model, qwen3.5:4b, instead.
     ///
@@ -222,7 +222,7 @@ enum FileNamingRoute {
     nonisolated static func pickModel(memoryGB: Double, installed: [String], fallback: String) -> String? {
         let onThisMac = installed.filter { !isCloudTag($0) }
         // release/3.2, one local model: when chat already runs an installed
-        // Grux Local, naming uses that one rather than loading another size
+        // Rewind Local, naming uses that one rather than loading another size
         // beside it (measured 2026-10-31 on a 48 GB MacBook: two models
         // resident, one grown to 13 GB, swap full).
         if isRewindLocal(fallback), let chat = onThisMac.first(where: { sameTag($0, fallback) }) { return chat }
@@ -245,18 +245,18 @@ enum FileNamingRoute {
         canonicalTag(reported) == canonicalTag(wanted)
     }
 
-    /// Any size of Grux Local, by either name.
+    /// Any size of Rewind Local, by either name.
     nonisolated static func isRewindLocal(_ tag: String) -> Bool {
         let t = canonicalTag(tag)
         return t == "grux-local" || t.hasPrefix("grux-local:")
     }
 
     /// Lowercased, the registry host and namespace off, and a trailing
-    /// `:latest` off: `gruxai.com/grux/grux-local:4b` and `grux-local:4b`
+    /// `:latest` off: `gruxai.com/grux/grux-local:4b` and `rewind-local:4b`
     /// are one model.
     nonisolated static func canonicalTag(_ tag: String) -> String {
         var t = tag.lowercased().trimmingCharacters(in: .whitespaces)
-        let registry = "gruxai.com/grux/"
+        let registry = "rewind-agent/rewind/"
         if t.hasPrefix(registry) { t.removeFirst(registry.count) }
         if t.hasSuffix(":latest") { t.removeLast(":latest".count) }
         return t

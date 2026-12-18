@@ -45,7 +45,7 @@ final class FirstRunChatTests: XCTestCase {
         var fresh = MacStarterState()
         fresh.memoryGB = 16
         let chips = ChatStarterChips.build(fresh).chips.map(\.ask)
-        XCTAssertEqual(chips, ["Set up Grux Local 4B for this Mac's 16 GB",
+        XCTAssertEqual(chips, ["Set up Rewind Local 4B for this Mac's 16 GB",
                                "Let Rewind see the window I am in",
                                "Connect my calendar"])
     }

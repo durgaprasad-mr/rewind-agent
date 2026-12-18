@@ -2,7 +2,7 @@ import Foundation
 
 // The shapes "Files that name themselves" shares with the app: Settings, the
 // notification, and the three ~/.rewind triggers read these and nothing else.
-// Design: docs/superpowers/specs/2026-10-27-files-name-themselves-design.md.
+// Design: the design notes
 //
 // None of them carries the text read from a file. A name a person can see in
 // Finder is the most any of them holds, and only the ledger and the preview
@@ -97,7 +97,7 @@ struct FileNamingStatus: Codable, Equatable {
         case "notLoopback":
             return "Paused: the model server in Settings is not on this Mac, and file text never leaves this Mac."
         case "noLocalModel":
-            return "Paused: no model is running on this Mac yet. Start Grux Local or another Ollama model to begin."
+            return "Paused: no model is running on this Mac yet. Start Rewind Local or another Ollama model to begin."
         default:
             break
         }

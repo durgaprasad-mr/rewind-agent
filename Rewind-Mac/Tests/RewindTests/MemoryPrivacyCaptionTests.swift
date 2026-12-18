@@ -15,8 +15,8 @@ final class MemoryPrivacyCaptionTests: XCTestCase {
     private let kept = "Rewind keeps memories on this Mac and finds them with Apple's on-device embeddings."
 
     func testOnThisMacTheMemoriesStayHere() {
-        XCTAssertEqual(MemoryPrivacyCaption.line(route: .thisMac(model: "Grux Local 2B"), memoryMirrorHost: nil, memoryOn: true),
-                       kept + " Each chat turn gives the few that best match your message to Grux Local 2B on this Mac, so they stay here.")
+        XCTAssertEqual(MemoryPrivacyCaption.line(route: .thisMac(model: "Rewind Local 2B"), memoryMirrorHost: nil, memoryOn: true),
+                       kept + " Each chat turn gives the few that best match your message to Rewind Local 2B on this Mac, so they stay here.")
     }
 
     func testACloudOrOtherMachineRouteSaysTheyLeave() {
@@ -46,8 +46,8 @@ final class MemoryPrivacyCaptionTests: XCTestCase {
     /// W69-FIX round 1: with a mirror the memories do not "stay here", even when
     /// chat runs on this Mac.
     func testAMirrorOnThisMacDoesNotSayTheyStay() {
-        let line = MemoryPrivacyCaption.line(route: .thisMac(model: "Grux Local 2B"), memoryMirrorHost: "mini.example.net", memoryOn: true)
-        XCTAssertEqual(line, kept + " Each chat turn gives the few that best match your message to Grux Local 2B on this Mac."
+        let line = MemoryPrivacyCaption.line(route: .thisMac(model: "Rewind Local 2B"), memoryMirrorHost: "mini.example.net", memoryOn: true)
+        XCTAssertEqual(line, kept + " Each chat turn gives the few that best match your message to Rewind Local 2B on this Mac."
                        + " Rewind also copies memories to mini.example.net, where memory searches go too.")
         XCTAssertFalse(line.contains("stay here"), line)
     }

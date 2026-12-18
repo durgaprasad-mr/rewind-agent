@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D194, live on grux-local:2b (D193's proof): the model wrote no text before a held
+/// D194, live on rewind-local:2b (D193's proof): the model wrote no text before a held
 /// `deep_research` call and the reply read "Okay. / Not done yet: that request is
 /// waiting for your OK in Approvals.", so Rewind seemed to agree to something it had not
 /// done. An empty reply with a write waiting this turn is Rewind's waiting line alone.

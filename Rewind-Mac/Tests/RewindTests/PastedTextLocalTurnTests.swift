@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D183, live 2026-11-07 12:26 AM on grux-local:2b (sense pass 23): "Rewrite
+/// D183, live 2026-11-07 12:26 AM on rewind-local:2b (sense pass 23): "Rewrite
 /// this to sound friendlier: Send me the report by 5." came back "I can send
 /// that to you by 5.": the model answered the person's own text as a request to
 /// it. D174 made Rewind keep a summary, rewrite or translation of pasted text,

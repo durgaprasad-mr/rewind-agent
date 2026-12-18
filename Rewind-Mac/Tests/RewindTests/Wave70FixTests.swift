@@ -75,7 +75,7 @@ final class Wave70FixTests: XCTestCase {
     // MARK: P2, the proxy caption names exactly what the switch sends and reads the switch
 
     private let routes: [PrivacyAsk.Route] = [
-        .thisMac(model: "Grux Local 2B"),
+        .thisMac(model: "Rewind Local 2B"),
         .otherMachine(model: "qwen3.5:4b", host: "studio.local"),
         .anthropic,
         .custom(name: "OpenRouter", host: "openrouter.ai"),

@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D193: one research ask on grux-local:2b made five identical approval cards,
+/// D193: one research ask on rewind-local:2b made five identical approval cards,
 /// because the model called `deep_research` again on every hop after reading
 /// "pending". A later hop's repeat of a call already waiting makes no new card.
 @MainActor

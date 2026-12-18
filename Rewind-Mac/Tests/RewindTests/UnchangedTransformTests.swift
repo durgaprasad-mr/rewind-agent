@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D188, live 2026-11-07 2:03 PM on grux-local:2b (sense pass 25, a fresh
+/// D188, live 2026-11-07 2:03 PM on rewind-local:2b (sense pass 25, a fresh
 /// thread): "Rewrite this to sound friendlier: Send me the report by 5." came
 /// back "Send me the report by 5.", the person's own words, shown as if the
 /// rewrite were done. D183 measured that no framing makes this model rewrite

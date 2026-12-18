@@ -16,11 +16,11 @@ final class D179PaneLinesTests: XCTestCase {
     // MARK: - Item 14: the stage caption named Claude on a Mac without it
 
     /// "Claude decides when a beat deserves it" (`settings-appearance-page1.png`)
-    /// on a Mac whose chat runs on Grux Local. The stage tool is offered to
+    /// on a Mac whose chat runs on Rewind Local. The stage tool is offered to
     /// whichever model chat runs on, so the line names no provider.
     func test_theStageCaptionNamesNoProvider() {
         let line = AppearanceSettingsView.brandCaption
-        for provider in ["Claude", "Anthropic", "OpenAI", "Grux Local", "Ollama"] {
+        for provider in ["Claude", "Anthropic", "OpenAI", "Rewind Local", "Ollama"] {
             XCTAssertFalse(line.contains(provider), "\(provider): \(line)")
         }
         XCTAssertTrue(line.contains("the model your chat runs on decides when a moment deserves it"), line)

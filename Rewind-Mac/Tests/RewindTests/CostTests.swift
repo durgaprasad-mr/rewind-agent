@@ -4,7 +4,7 @@ import RewindSetupCore
 
 /// THE ONLY PROMISE THE PRODUCT MAKES ABOUT SETUP, AS ARITHMETIC.
 ///
-/// gruxai.com says a permission is requested because a feature you picked needs it, and for
+/// rewind-agent says a permission is requested because a feature you picked needs it, and for
 /// no other reason. That is either true of a given selection or it is not. These are the
 /// same assertions the reviewed prototype holds, moved into Swift so the shipped binary is
 /// held to them rather than the mockup.

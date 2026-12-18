@@ -1529,7 +1529,7 @@ enum AppTriggers {
             }
         }
 
-        // fire-first-run-local: press the Grux Local button on the model step,
+        // fire-first-run-local: press the Rewind Local button on the model step,
         // the same press a click makes (OnboardingModel.requestLocalPress), so
         // the one-click first run is provable on a Mac nobody can click on.
         // Brings a showing flow to that step first. Logs whether a flow was up.

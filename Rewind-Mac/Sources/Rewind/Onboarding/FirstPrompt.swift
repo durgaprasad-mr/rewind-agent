@@ -4,7 +4,7 @@ import Foundation
 /// so "one question and nothing else" is something a test can hold.
 ///
 /// The view itself waits on the operator choosing a shape from the 1:1
-/// visuals (`docs/superpowers/visuals/first-run-*.png`), because the decision
+/// visuals (the design notes), because the decision
 /// record puts the first-run prompt with Tuning and Labs: rethought, and
 /// shown before it is built. Everything the view will say lives here now.
 @MainActor

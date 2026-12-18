@@ -93,7 +93,7 @@ final class FileNamePromptTests: XCTestCase {
         XCTAssertNotNil(FileNamePrompt.clean("Unit Price Sheet", sourceText: invoice), "control")
     }
 
-    /// grux-local:4b once handed back a prompt example for a file it did not
+    /// rewind-local:4b once handed back a prompt example for a file it did not
     /// describe (2026-10-28). A name carrying an example's words the file
     /// lacks is refused; the same words drawn from the file are fine.
     func testACopiedPromptExampleIsRefused() {

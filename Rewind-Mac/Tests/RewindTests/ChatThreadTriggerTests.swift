@@ -2,7 +2,7 @@ import XCTest
 @testable import Rewind
 
 /// D186: every sense pass's stranger turns ran in one thread holding 90 older
-/// turns, and Grux Local 2B copied its own earlier answers from it word for
+/// turns, and Rewind Local 2B copied its own earlier answers from it word for
 /// word (7:08 AM Nov 7: the fixed prompt, the 6:36 AM replies). A stranger's
 /// first chat has no history, and nothing but a click started one, so
 /// `fire-chat-thread` does what New chat does ("new") or what picking a thread

@@ -3,13 +3,13 @@ import XCTest
 
 /// THE NOTICES HAVE TO SHIP, AND THEY HAVE TO STAY TRUE.
 ///
-/// Grux is MIT, and MIT's single obligation is that the copyright and permission
+/// Rewind is MIT, and MIT's single obligation is that the copyright and permission
 /// notice travel with the software. Six of the eight things Rewind links are
 /// Apache 2.0, which asks for more: retain the notices, include the licence, and
 /// where the work ships a NOTICE file, reproduce its contents (section 4d).
 ///
 /// Measured 2026-08-23, the day before this file existed: the repo carried no
-/// notices, `Rewind.app` carried none either, and gruxai.com told visitors "the
+/// notices, `Rewind.app` carried none either, and rewind-agent told visitors "the
 /// licence text is in the app bundle". Three separate ways of saying nothing was
 /// there, and nothing in the suite could see any of them.
 ///

@@ -382,7 +382,7 @@ final class LocalModelSpeedCheckTests: XCTestCase {
                                     hasUnifiedMemory: true, isAppleSilicon: true)
         // The shape of the bug: with the shipped default in config, discovery writes the
         // hardware headline, which is not the kept fallback. (It was gemma4:12b itself
-        // until Grux Local became the 32 GB headline; the shape is the same.)
+        // until Rewind Local became the 32 GB headline; the shape is the same.)
         XCTAssertNotEqual(Cookbook.defaultModelID(for: mac32, userHasChosen: false,
                                                   current: RewindConfig.defaultLocalModel), "qwen3.5:4b")
         for configured in [RewindConfig.defaultLocalModel, "gemma4:12b", "", "not-installed:7b"] {

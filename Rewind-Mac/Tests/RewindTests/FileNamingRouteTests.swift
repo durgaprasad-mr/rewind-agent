@@ -138,8 +138,8 @@ final class FileNamingRouteTests: XCTestCase {
     /// compatible server on this Mac can be a proxy to anywhere; only Ollama's
     /// own `/api/version` counts (review 2026-10-28: nothing tested this).
     func testALoopbackServerThatIsNotOllamaGivesNoRoute() async throws {
-        let compat = try stub(["/v1/models": #"{"data":[{"id":"grux-local:4b"}]}"#,
-                               "/api/tags": Self.tags(["grux-local:4b"])])
+        let compat = try stub(["/v1/models": #"{"data":[{"id":"rewind-local:4b"}]}"#,
+                               "/api/tags": Self.tags(["rewind-local:4b"])])
         AppState.shared.config.ollamaBaseURL = compat.baseURL
         let resolution = await FileNamingRoute.resolution()
         XCTAssertEqual(resolution.statusName, "noLocalModel", "a server that is not Ollama became the route")
@@ -148,12 +148,12 @@ final class FileNamingRouteTests: XCTestCase {
 
         // Control: the same models behind a server that IS Ollama make a route.
         var routes = Self.ollama
-        routes["/api/tags"] = Self.tags(["grux-local:4b"])
+        routes["/api/tags"] = Self.tags(["rewind-local:4b"])
         let real = try stub(routes)
         AppState.shared.config.ollamaBaseURL = real.baseURL
         let ok = await FileNamingRoute.resolution()
         XCTAssertEqual(ok.statusName, "ok", "control: an Ollama with a model gave no route")
-        XCTAssertEqual(ok.route?.model, "grux-local:4b")
+        XCTAssertEqual(ok.route?.model, "rewind-local:4b")
     }
 
     /// A LOCAL ALIAS OF A CLOUD MODEL IS NOT LOCAL. `ollama cp
@@ -181,13 +181,13 @@ final class FileNamingRouteTests: XCTestCase {
 
     func testOnlyEntriesWithNoRemoteRunOnThisMac() {
         let models: [[String: Any]] = [
-            ["name": "grux-local:4b"],
+            ["name": "rewind-local:4b"],
             ["name": "qwen3.5:4b", "remote_host": "", "remote_model": NSNull()],
             ["name": "gpt-oss-big", "remote_host": "https://ollama.com:443", "remote_model": "gpt-oss:120b"],
             ["name": "kimi-alias", "remote_model": "kimi-k2:1t"],
             ["name": "odd-alias", "remote_host": ["host": "elsewhere"]],
         ]
-        XCTAssertEqual(FileNamingRoute.localModelNames(models), ["grux-local:4b", "qwen3.5:4b"])
+        XCTAssertEqual(FileNamingRoute.localModelNames(models), ["rewind-local:4b", "qwen3.5:4b"])
     }
 
     func testAnOllamaWithNothingPulledGivesNoRoute() async throws {
@@ -207,7 +207,7 @@ final class FileNamingRouteTests: XCTestCase {
     /// config moves on, and it must receive nothing more.
     func testAStaleDiscoveredBackendIsNeverUsed() async throws {
         var staleRoutes = Self.ollama
-        staleRoutes["/api/tags"] = Self.tags(["grux-local:4b"])
+        staleRoutes["/api/tags"] = Self.tags(["rewind-local:4b"])
         let stale = try stub(staleRoutes)
         AppState.shared.config.ollamaBaseURL = stale.baseURL
         await ModelRegistry.shared.discoverLocal()
@@ -225,8 +225,8 @@ final class FileNamingRouteTests: XCTestCase {
         // And when the config names a real Ollama, the naming call goes there
         // and nowhere else.
         var liveRoutes = Self.ollama
-        liveRoutes["/api/tags"] = Self.tags(["grux-local:4b"])
-        liveRoutes["/api/chat"] = #"{"model":"grux-local:4b","message":{"role":"assistant","content":"Northwind Invoice"},"done":true}"#
+        liveRoutes["/api/tags"] = Self.tags(["rewind-local:4b"])
+        liveRoutes["/api/chat"] = #"{"model":"rewind-local:4b","message":{"role":"assistant","content":"Northwind Invoice"},"done":true}"#
         let live = try stub(liveRoutes)
         AppState.shared.config.ollamaBaseURL = live.baseURL
         let resolved = await FileNamingRoute.resolution()
@@ -242,14 +242,14 @@ final class FileNamingRouteTests: XCTestCase {
     }
 
     /// ONE LOCAL MODEL, END TO END (release/3.2). A server holding the
-    /// shipped default and locally built Grux Local sizes (short names): for an
-    /// unchosen chat model, discovery writes the Grux Local this Mac should
+    /// shipped default and locally built Rewind Local sizes (short names): for an
+    /// unchosen chat model, discovery writes the Rewind Local this Mac should
     /// run, as the server names it, and naming then picks that same model
     /// rather than loading a second one. The old exact-name check wrote
     /// nothing here, so chat stayed on llama3.2:3b while naming loaded Rewind
     /// Local beside it (measured 2026-10-31, 48 GB MacBook, swap full).
     func testDiscoveryAdoptsAnInstalledRewindLocalAndNamingUsesIt() async throws {
-        let installed = ["llama3.2:3b", "grux-local:2b", "grux-local:4b", "grux-local:9b"]
+        let installed = ["llama3.2:3b", "rewind-local:2b", "rewind-local:4b", "rewind-local:9b"]
         // The stub's version, so a version another test recorded cannot
         // change which sizes run.
         let savedVersion = Cookbook.knownOllamaVersion
@@ -262,9 +262,9 @@ final class FileNamingRouteTests: XCTestCase {
         // rather than skips.
         let twoB = try XCTUnwrap(Cookbook.catalog.first { $0.id == "gruxai.com/grux/grux-local:2b" })
         guard Cookbook.fit(of: twoB, in: HardwareProfile.detect()) != .tooBig else {
-            throw XCTSkip("no Grux Local size fits this host (\(HardwareProfile.detect().modelBudgetGB) GB budget)")
+            throw XCTSkip("no Rewind Local size fits this host (\(HardwareProfile.detect().modelBudgetGB) GB budget)")
         }
-        XCTAssertTrue(FileNamingRoute.isRewindLocal(expected), "no installed Grux Local adopted: \(expected)")
+        XCTAssertTrue(FileNamingRoute.isRewindLocal(expected), "no installed Rewind Local adopted: \(expected)")
         var routes = Self.ollama
         routes["/api/tags"] = Self.tags(installed)
         let server = try stub(routes)
@@ -290,38 +290,38 @@ final class FileNamingRouteTests: XCTestCase {
         let two = "gruxai.com/grux/grux-local:2b"
         XCTAssertEqual(FileNamingRoute.pickModel(memoryGB: 16, installed: ["qwen3.5:4b", two, four], fallback: "llama3.2:3b"), four)
         XCTAssertEqual(FileNamingRoute.pickModel(memoryGB: 8, installed: ["qwen3.5:4b", four], fallback: "llama3.2:3b"), four,
-                       "an installed Grux Local of another size beats the chat model")
+                       "an installed Rewind Local of another size beats the chat model")
         XCTAssertEqual(FileNamingRoute.pickModel(memoryGB: 16, installed: ["qwen3.5:4b", "llama3.2:3b"], fallback: "llama3.2:3b"), "llama3.2:3b",
-                       "with no Grux Local the chat model is used, so no second model loads")
+                       "with no Rewind Local the chat model is used, so no second model loads")
         XCTAssertNil(FileNamingRoute.pickModel(memoryGB: 16, installed: ["qwen3.5:4b"], fallback: "llama3.2:3b"),
                      "a chat model the server does not hold is no route")
         XCTAssertTrue(FileNamingRoute.sameTag(four + ":latest", four))
         XCTAssertFalse(FileNamingRoute.sameTag(two, four))
     }
 
-    /// BOTH NAMES OLLAMA GIVES A GRUX LOCAL. Pulled from the registry it is
+    /// BOTH NAMES OLLAMA GIVES A REWIND LOCAL. Pulled from the registry it is
     /// `gruxai.com/grux/grux-local:4b`; built or copied locally it is
-    /// `grux-local:4b`. The 16 GB test Mac listed the short form only, and
+    /// `rewind-local:4b`. The 16 GB test Mac listed the short form only, and
     /// the preview named files with qwen3.5:4b (review 2026-10-28).
     func testThePickKnowsBothNamesOfRewindLocal() {
-        let measured = ["qwen3.5:4b", "grux-local:2b", "grux-local:4b", "grux-local:9b", "grux-local:latest"]
+        let measured = ["qwen3.5:4b", "rewind-local:2b", "rewind-local:4b", "rewind-local:9b", "rewind-local:latest"]
         let rows: [(memory: Double, installed: [String], expected: String, why: String)] = [
-            (16, measured, "grux-local:4b", "the 16 GB test Mac's own list"),
-            (8, measured, "grux-local:2b", "the short form, 8 GB size"),
-            (32, measured, "grux-local:9b", "the short form, 24 GB and up size"),
+            (16, measured, "rewind-local:4b", "the 16 GB test Mac's own list"),
+            (8, measured, "rewind-local:2b", "the short form, 8 GB size"),
+            (32, measured, "rewind-local:9b", "the short form, 24 GB and up size"),
             (16, ["qwen3.5:4b", "gruxai.com/grux/grux-local:4b"], "gruxai.com/grux/grux-local:4b", "the registry form"),
-            (16, ["qwen3.5:4b", "grux-local:4b:latest"], "grux-local:4b:latest", "with :latest"),
+            (16, ["qwen3.5:4b", "rewind-local:4b:latest"], "rewind-local:4b:latest", "with :latest"),
             (16, ["qwen3.5:4b", "REWIND-LOCAL:4B"], "REWIND-LOCAL:4B", "any case"),
-            (16, ["qwen3.5:4b", "grux-local:2b"], "grux-local:2b", "another size before the chat model"),
-            (16, ["qwen3.5:4b", "grux-local:latest"], "grux-local:latest", "an untagged size before the chat model"),
+            (16, ["qwen3.5:4b", "rewind-local:2b"], "rewind-local:2b", "another size before the chat model"),
+            (16, ["qwen3.5:4b", "rewind-local:latest"], "rewind-local:latest", "an untagged size before the chat model"),
             (16, ["qwen3.5:4b", "gruxai.com/grux/grux-local"], "gruxai.com/grux/grux-local", "the registry form untagged"),
-            (16, ["qwen3.5:4b", "my-grux-local:4b", "grux-localish:4b"], "qwen3.5:4b", "a lookalike is not Grux Local"),
+            (16, ["qwen3.5:4b", "my-rewind-local:4b", "rewind-localish:4b"], "qwen3.5:4b", "a lookalike is not Rewind Local"),
         ]
         for row in rows {
             XCTAssertEqual(FileNamingRoute.pickModel(memoryGB: row.memory, installed: row.installed, fallback: "qwen3.5:4b"),
                            row.expected, row.why)
         }
-        XCTAssertTrue(FileNamingRoute.sameTag("grux-local:4b", "gruxai.com/grux/grux-local:4b"))
+        XCTAssertTrue(FileNamingRoute.sameTag("rewind-local:4b", "gruxai.com/grux/grux-local:4b"))
         XCTAssertFalse(FileNamingRoute.isRewindLocal("qwen3.5:4b"))
     }
 
@@ -335,7 +335,7 @@ final class FileNamingRouteTests: XCTestCase {
         XCTAssertTrue(FileNamingRoute.isCloudTag("gpt-oss:120b-cloud"))
         XCTAssertTrue(FileNamingRoute.isCloudTag("deepseek-v3.1:671b-cloud"))
         XCTAssertTrue(FileNamingRoute.isCloudTag("some-model:cloud"))
-        XCTAssertFalse(FileNamingRoute.isCloudTag("grux-local:4b"), "control")
+        XCTAssertFalse(FileNamingRoute.isCloudTag("rewind-local:4b"), "control")
         XCTAssertFalse(FileNamingRoute.isCloudTag("qwen3.5:4b"), "control")
     }
 

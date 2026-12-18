@@ -4,7 +4,7 @@ import XCTest
 /// A local turn offers the same tools in the same order turn after turn, so
 /// Ollama reuses the prompt it already read instead of reading every tool
 /// again (LocalTurn.stableHead). Measured 2026-10-24 on a MacBook Pro, the
-/// 265 chat turns of held-out v2 on grux-local:4b: 8.54 s a turn at the
+/// 265 chat turns of held-out v2 on rewind-local:4b: 8.54 s a turn at the
 /// median with a list ranked per message, about 1.1 s with one list.
 @MainActor
 final class LocalTurnStableToolsTests: XCTestCase {
@@ -207,8 +207,8 @@ final class LocalModelKeepAliveTests: XCTestCase {
     func test_onlyModelsRewindAskedToKeepAreUnloaded() {
         _ = LocalModelUnload.takeRequests()
         XCTAssertTrue(LocalModelUnload.takeRequests().isEmpty, "nothing was kept, so nothing may be unloaded")
-        LocalModelUnload.noteKept(baseURL: "http://127.0.0.1:11434", model: "grux-local:4b")
-        LocalModelUnload.noteKept(baseURL: "http://127.0.0.1:11434", model: "grux-local:4b")
+        LocalModelUnload.noteKept(baseURL: "http://127.0.0.1:11434", model: "rewind-local:4b")
+        LocalModelUnload.noteKept(baseURL: "http://127.0.0.1:11434", model: "rewind-local:4b")
         LocalModelUnload.noteKept(baseURL: "http://studio.local:11434", model: "other")
         let reqs = LocalModelUnload.takeRequests()
         XCTAssertEqual(reqs.count, 1, "one model on this Mac was kept; a server elsewhere is never unloaded")
@@ -216,11 +216,11 @@ final class LocalModelKeepAliveTests: XCTestCase {
     }
 
     func test_theUnloadCallIsOllamasAndLocalOnly() throws {
-        let req = try XCTUnwrap(LocalModelUnload.request(baseURL: "http://127.0.0.1:11434/", model: "grux-local:4b"))
+        let req = try XCTUnwrap(LocalModelUnload.request(baseURL: "http://127.0.0.1:11434/", model: "rewind-local:4b"))
         XCTAssertEqual(req.url?.absoluteString, "http://127.0.0.1:11434/api/generate")
         XCTAssertEqual(req.httpMethod, "POST")
         let body = try XCTUnwrap(JSONSerialization.jsonObject(with: req.httpBody ?? Data()) as? [String: Any])
-        XCTAssertEqual(body["model"] as? String, "grux-local:4b")
+        XCTAssertEqual(body["model"] as? String, "rewind-local:4b")
         XCTAssertEqual(body["keep_alive"] as? Int, 0)
         XCTAssertNil(LocalModelUnload.request(baseURL: "http://studio.local:11434", model: "m"), "a server elsewhere was unloaded")
         XCTAssertNil(LocalModelUnload.request(baseURL: "http://localhost:11434", model: ""))
@@ -264,8 +264,8 @@ final class LocalModelResetTests: XCTestCase {
                        "a fresh load above its disk size would reset on every idle spell")
         XCTAssertTrue(LocalModelReset.shouldReset(reportedBytes: 4 * gb, modelBytes: 2 * gb,
                                                   smallestSeen: 3 * gb, physicalBytes: eight / 2))
-        XCTAssertTrue(LocalModelReset.sameModel("grux-local:latest", "grux-local"))
-        XCTAssertFalse(LocalModelReset.sameModel("grux-local:2b", "grux-local"))
+        XCTAssertTrue(LocalModelReset.sameModel("rewind-local:latest", "rewind-local"))
+        XCTAssertFalse(LocalModelReset.sameModel("rewind-local:2b", "rewind-local"))
     }
 
     /// The warm-up only helps if it sends the bytes a real turn sends.

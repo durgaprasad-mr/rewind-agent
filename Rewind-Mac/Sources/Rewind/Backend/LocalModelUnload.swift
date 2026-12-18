@@ -31,7 +31,7 @@ private let keptModels = KeptModelsBox()
 
 /// Lets go of the local model's memory. While a model is loaded, Ollama holds
 /// its weights and up to 8 GiB of saved prompt readings (`maxPagedOutBytes` in
-/// its MLX runner); measured 2026-10-24 on a MacBook Pro, grux-local:4b's runner
+/// its MLX runner); measured 2026-10-24 on a MacBook Pro, rewind-local:4b's runner
 /// held 12 GB of graphics memory after 265 turns, while RSS read 0.79 GB. Rewind
 /// asks Ollama to keep the model for LocalTurn.keepAlive so the next turn reuses
 /// what it read, so Rewind unloads it itself when the Mac is critically short of

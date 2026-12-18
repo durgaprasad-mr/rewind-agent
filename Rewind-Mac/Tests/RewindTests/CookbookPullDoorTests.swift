@@ -13,7 +13,7 @@ final class CookbookPullDoorTests: XCTestCase {
     }
 
     func testAnythingTheButtonCannotReachIsRefusedWithTheReason() {
-        for token in ["", "  \n", "grux-local:2b", "gruxai.com/grux/grux-local", "evil.example/x:1b"] {
+        for token in ["", "  \n", "rewind-local:2b", "gruxai.com/grux/grux-local", "evil.example/x:1b"] {
             guard case .failure(let refusal) = OllamaManager.catalogPullTarget(token: token) else {
                 return XCTFail("\(token) was accepted")
             }

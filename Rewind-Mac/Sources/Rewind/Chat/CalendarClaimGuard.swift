@@ -68,7 +68,7 @@ enum CalendarClaimGuard {
         return false
     }
 
-    /// D206, live 2026-11-09 1:25 AM on Grux Local 2B: "When is my dentist
+    /// D206, live 2026-11-09 1:25 AM on Rewind Local 2B: "When is my dentist
     /// appointment?" got "I don't have access to your schedule or appointments"
     /// while Rewind could read the calendar. A local reply that says Rewind cannot
     /// see the person's calendar is replaced by the calendar's own answer, or,

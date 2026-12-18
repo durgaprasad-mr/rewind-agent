@@ -1,9 +1,9 @@
 import XCTest
 @testable import Rewind
 
-/// The starter chips on Grux Local, and the task tools a model may not use unasked.
+/// The starter chips on Rewind Local, and the task tools a model may not use unasked.
 ///
-/// Measured 2026-11-12 on the Mac mini, Grux Local 2b, real chat turns: every chip ask got
+/// Measured 2026-11-12 on the Mac mini, Rewind Local 2b, real chat turns: every chip ask got
 /// the same 15 tools as "write a list", none of them a recovery tool, because a lean local
 /// turn sent its stable core list whatever the words said. And "write a list" called
 /// complete_task three times on the person's real tasks, which ran with no approval.

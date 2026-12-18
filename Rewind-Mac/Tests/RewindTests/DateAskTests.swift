@@ -2,7 +2,7 @@ import XCTest
 @testable import Rewind
 
 /// D202: "What date is next Friday?" is answered from the Mac's own calendar,
-/// with no model. Sense pass 29 (12:46 AM Monday Nov 9) asked Grux Local 2B
+/// with no model. Sense pass 29 (12:46 AM Monday Nov 9) asked Rewind Local 2B
 /// exactly that and it answered "It's November 15, 2026. Next Friday is
 /// Monday, November 14."; the coming Friday was November 13.
 final class DateAskTests: XCTestCase {

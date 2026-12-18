@@ -116,7 +116,7 @@ final class FileNamingTriggersTests: XCTestCase {
         s.enabled = true
         s.armed = true
         s.route = "ok"
-        s.model = "grux-local:4b"
+        s.model = "rewind-local:4b"
         s.folders = ["/tmp/Northwind Studio/Downloads"]
         s.named = 3
         s.undone = 1
@@ -129,7 +129,7 @@ final class FileNamingTriggersTests: XCTestCase {
         XCTAssertEqual(object["named"] as? Int, 3)
         XCTAssertEqual(object["undone"] as? Int, 1)
         XCTAssertEqual(object["route"] as? String, "ok")
-        XCTAssertEqual(object["model"] as? String, "grux-local:4b")
+        XCTAssertEqual(object["model"] as? String, "rewind-local:4b")
         XCTAssertEqual(object["folders"] as? [String], ["/tmp/Northwind Studio/Downloads"])
         XCTAssertEqual(object["skipped"] as? [String: Int], ["humanName": 2, "noText": 1])
         XCTAssertEqual(object["lastNamedAt"] as? String, "1970-01-01T00:00:00Z")
@@ -163,7 +163,7 @@ final class FileNamingTriggersTests: XCTestCase {
         let service = FileNamingService(
             folders: [FileNamingFolder(url: folder, screenshots: false, downloads: true)],
             backend: FixedNameBackend(reply: newBase),
-            model: "grux-local-test",
+            model: "rewind-local-test",
             fileManager: fm,
             ledgerURL: root.appendingPathComponent("ledger/ledger.json"),
             textReader: { _, _ in "Northwind Studio\nInvoice 2041\nOctober 2026" },
@@ -302,7 +302,7 @@ final class FileNamingTriggersTests: XCTestCase {
         let service = FileNamingService(
             folders: [FileNamingFolder(url: folder, screenshots: false, downloads: true)],
             backend: FixedNameBackend(reply: newBase),
-            model: "grux-local-test",
+            model: "rewind-local-test",
             fileManager: fm,
             ledgerURL: root.appendingPathComponent("ledger/ledger.json"),
             textReader: { [gate] _, _ in

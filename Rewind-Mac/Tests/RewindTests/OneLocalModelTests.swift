@@ -3,7 +3,7 @@ import XCTest
 
 /// release/3.2: a Mac runs ONE local model. Measured 2026-10-31 on a 48 GB
 /// MacBook: chat on the shipped default llama3.2:3b and file naming on the
-/// installed Grux Local 4B kept two models resident; one grew to 13 GB and
+/// installed Rewind Local 4B kept two models resident; one grew to 13 GB and
 /// swap filled.
 @MainActor
 final class OneLocalModelTests: XCTestCase {
@@ -13,7 +13,7 @@ final class OneLocalModelTests: XCTestCase {
                         hasUnifiedMemory: true, isAppleSilicon: true)
     }
 
-    /// The background path follows a Grux Local chat model unless somebody
+    /// The background path follows a Rewind Local chat model unless somebody
     /// typed another model for it.
     func test_theBackgroundModelFollowsARewindLocalChatModel() {
         let four = "gruxai.com/grux/grux-local:4b"
@@ -22,7 +22,7 @@ final class OneLocalModelTests: XCTestCase {
             RewindConfig.backgroundLocalModel(local: local, offline: offline, endpoint: endpoint)
         }
         XCTAssertEqual(model(RewindConfig.defaultLocalModel, four), four)
-        XCTAssertEqual(model("", "grux-local:4b"), "grux-local:4b")
+        XCTAssertEqual(model("", "rewind-local:4b"), "rewind-local:4b")
         XCTAssertEqual(model("qwen3.5:4b", four), "qwen3.5:4b", "a typed choice")
         XCTAssertEqual(model("", "qwen3.5:4b"), RewindConfig.defaultLocalModel)
         XCTAssertEqual(model(RewindConfig.defaultLocalModel, "qwen3.5:4b"), RewindConfig.defaultLocalModel)
@@ -94,14 +94,14 @@ final class OneLocalModelTests: XCTestCase {
     /// is pinned there.
     func test_theFirstRunProbeNamesChatsModel() throws {
         let installed = ["llama3.2:3b", "gruxai.com/grux/grux-local:4b"]
-        XCTAssertEqual(ModelGate.modelToUse(configured: "grux-local:4b", installed: installed, headline: nil),
+        XCTAssertEqual(ModelGate.modelToUse(configured: "rewind-local:4b", installed: installed, headline: nil),
                        "gruxai.com/grux/grux-local:4b", "the probe names the first listed tag again")
         XCTAssertEqual(ModelGate.modelToUse(configured: "gruxai.com/grux/grux-local:4b", installed: installed,
                                             headline: "llama3.2:3b"),
                        "gruxai.com/grux/grux-local:4b", "chat's own model, not the headline")
-        XCTAssertEqual(ModelGate.modelToUse(configured: "grux-local:4b",
-                                            installed: ["gruxai.com/grux/grux-local:4b", "grux-local:4b"], headline: nil),
-                       "grux-local:4b", "a spelling chat already uses is rewritten to another")
+        XCTAssertEqual(ModelGate.modelToUse(configured: "rewind-local:4b",
+                                            installed: ["gruxai.com/grux/grux-local:4b", "rewind-local:4b"], headline: nil),
+                       "rewind-local:4b", "a spelling chat already uses is rewritten to another")
         let sources = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Sources/Rewind")
         let view = try String(contentsOf: sources.appendingPathComponent("Onboarding/OnboardingView.swift"),
@@ -114,23 +114,23 @@ final class OneLocalModelTests: XCTestCase {
         XCTAssertTrue(body.contains("probe = .found(usable)"))
     }
 
-    /// File naming uses chat's Grux Local rather than loading the size made
+    /// File naming uses chat's Rewind Local rather than loading the size made
     /// for this Mac beside it.
     func test_namingUsesChatsRewindLocal() {
         let installed = ["llama3.2:3b", "gruxai.com/grux/grux-local:4b", "gruxai.com/grux/grux-local:9b"]
         XCTAssertEqual(FileNamingRoute.pickModel(memoryGB: 48, installed: installed,
                                                  fallback: "gruxai.com/grux/grux-local:4b"),
                        "gruxai.com/grux/grux-local:4b")
-        XCTAssertEqual(FileNamingRoute.pickModel(memoryGB: 48, installed: installed, fallback: "grux-local:4b"),
+        XCTAssertEqual(FileNamingRoute.pickModel(memoryGB: 48, installed: installed, fallback: "rewind-local:4b"),
                        "gruxai.com/grux/grux-local:4b", "chat's short name, the server's long one")
         XCTAssertEqual(FileNamingRoute.pickModel(memoryGB: 48, installed: installed, fallback: "llama3.2:3b"),
-                       "gruxai.com/grux/grux-local:9b", "control: a chat model that is not Grux Local keeps the old order")
+                       "gruxai.com/grux/grux-local:9b", "control: a chat model that is not Rewind Local keeps the old order")
         XCTAssertEqual(FileNamingRoute.pickModel(memoryGB: 48, installed: ["gruxai.com/grux/grux-local:9b"],
                                                  fallback: "gruxai.com/grux/grux-local:4b"),
-                       "gruxai.com/grux/grux-local:9b", "chat's Grux Local is not installed, so the old order")
+                       "gruxai.com/grux/grux-local:9b", "chat's Rewind Local is not installed, so the old order")
     }
 
-    /// Discovery adopts an installed Grux Local for an unchosen chat model
+    /// Discovery adopts an installed Rewind Local for an unchosen chat model
     /// when the headline is not installed, and never touches a choice.
     func test_discoveryAdoptsAnInstalledRewindLocal() {
         let big = mac(48, 36)
@@ -140,14 +140,14 @@ final class OneLocalModelTests: XCTestCase {
                                       current: current, ollamaVersion: nil)
         }
         XCTAssertEqual(pick(["llama3.2:3b", "gruxai.com/grux/grux-local:4b"]), "gruxai.com/grux/grux-local:4b")
-        XCTAssertEqual(pick(["llama3.2:3b", "grux-local:4b"]), "grux-local:4b", "as the server names it")
+        XCTAssertEqual(pick(["llama3.2:3b", "rewind-local:4b"]), "rewind-local:4b", "as the server names it")
         XCTAssertEqual(pick(["gruxai.com/grux/grux-local:4b", "gruxai.com/grux/grux-local:9b"]),
                        "gruxai.com/grux/grux-local:9b", "the headline when it is here")
         XCTAssertEqual(pick(["gruxai.com/grux/grux-local:4b"], chosen: true, current: "qwen3.5:4b"),
                        "qwen3.5:4b", "a choice stands")
         XCTAssertEqual(pick(["llama3.2:3b"]), current, "nothing better installed")
-        XCTAssertEqual(pick(["grux-local:4b"], chosen: Cookbook.userHasChosenModel("grux-local:4b"),
-                            current: "grux-local:4b"), "grux-local:4b", "a second discovery changes nothing")
+        XCTAssertEqual(pick(["rewind-local:4b"], chosen: Cookbook.userHasChosenModel("rewind-local:4b"),
+                            current: "rewind-local:4b"), "rewind-local:4b", "a second discovery changes nothing")
         XCTAssertEqual(Cookbook.installedDefault(for: mac(8, 5), installed: ["llama3.2:3b", "gruxai.com/grux/grux-local:2b",
                                                                            "gruxai.com/grux/grux-local:9b"],
                                                  userHasChosen: false, current: current, ollamaVersion: nil),

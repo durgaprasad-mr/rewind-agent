@@ -77,7 +77,7 @@ enum WeatherClaimGuard {
             + "and your city, and I'll check Open-Meteo, a free weather service."
     }
 
-    /// D153, live 2026-11-04 on grux-local:2b: "Will it rain at the beach?"
+    /// D153, live 2026-11-04 on rewind-local:2b: "Will it rain at the beach?"
     /// got "I don't have access to real-time weather for your specific
     /// location. You'll need to check a weather app or website for that."
     /// Rewind reads Open-Meteo with no model, so that reply is false. A reply

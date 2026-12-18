@@ -1,6 +1,6 @@
 import Foundation
 
-/// D206, live 2026-11-09 1:25 AM on Grux Local 2B: "When is my dentist
+/// D206, live 2026-11-09 1:25 AM on Rewind Local 2B: "When is my dentist
 /// appointment?" came back "I don't have access to your schedule or
 /// appointments. You'll need to check your calendar" while Rewind could read
 /// the calendar. `list_events` lists one date range (today unless told), so a

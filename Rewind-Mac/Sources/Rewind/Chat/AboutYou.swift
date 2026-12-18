@@ -1,7 +1,7 @@
 import Foundation
 
 /// D186: what the chat model is told about itself, so a question about Rewind is
-/// answered from facts. Sense pass 24 (6:36 AM Nov 7) measured Grux Local 2B
+/// answered from facts. Sense pass 24 (6:36 AM Nov 7) measured Rewind Local 2B
 /// with nothing to go on: "Do you work without internet?" got "I don't have an
 /// internet connection", "Can I use a smarter model?" got "switch to one
 /// through your system settings", and "How do I turn off Talks back?" got "the

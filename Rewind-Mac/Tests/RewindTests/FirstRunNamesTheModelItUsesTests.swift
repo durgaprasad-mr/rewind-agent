@@ -33,12 +33,12 @@ final class FirstRunNamesTheModelItUsesTests: XCTestCase {
     /// Ollama listed first.
     func test_aConfiguredInstalledModelIsTheOneNamed() {
         XCTAssertEqual(ModelGate.modelToUse(configured: "qwen3.5:4b",
-                                            installed: [rewind2, "grux-local:4b", "qwen3.5:4b"],
+                                            installed: [rewind2, "rewind-local:4b", "qwen3.5:4b"],
                                             headline: rewind4),
                        "qwen3.5:4b")
     }
 
-    /// A stranger who pulled Grux Local after another model: the headline wins
+    /// A stranger who pulled Rewind Local after another model: the headline wins
     /// over the shipped default and over the listing order.
     func test_theInstalledHeadlineIsNamedOverTheListingOrder() {
         XCTAssertEqual(ModelGate.modelToUse(configured: RewindConfig.defaultLocalModel,
@@ -86,15 +86,15 @@ final class FirstRunNamesTheModelItUsesTests: XCTestCase {
     // MARK: - In words
 
     func test_aCatalogModelIsNamedByItsCatalogName() {
-        XCTAssertEqual(Cookbook.personName(for: rewind2), "Grux Local 2B")
-        XCTAssertEqual(Cookbook.personName(for: rewind4), "Grux Local 4B")
+        XCTAssertEqual(Cookbook.personName(for: rewind2), "Rewind Local 2B")
+        XCTAssertEqual(Cookbook.personName(for: rewind4), "Rewind Local 4B")
         XCTAssertEqual(Cookbook.personName(for: "qwen3.5:4b"), "Qwen 3.5 4B")
-        XCTAssertEqual(Cookbook.personName(for: "REWINDAI.COM/rewind/grux-local:2b"), "Grux Local 2B")
+        XCTAssertEqual(Cookbook.personName(for: "REWINDAI.COM/rewind/rewind-local:2b"), "Rewind Local 2B")
     }
 
     func test_aTagOutsideTheCatalogIsNamedAsItIs() {
         XCTAssertEqual(Cookbook.personName(for: "mistral:7b"), "mistral:7b")
-        XCTAssertEqual(Cookbook.personName(for: "grux-local:2b"), "grux-local:2b")
+        XCTAssertEqual(Cookbook.personName(for: "rewind-local:2b"), "rewind-local:2b")
     }
 
     /// The next screen counted "7 model(s) installed".

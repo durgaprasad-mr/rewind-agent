@@ -31,15 +31,15 @@ final class CookbookMeasuredQualityTests: XCTestCase {
 
     // MARK: - The headline per memory tier
 
-    /// Grux Local, Rewind's own trained model (operator note 10, 2026-10-23),
-    /// served by gruxai.com to `ollama pull`.
+    /// Rewind Local, Rewind's own trained model (operator note 10, 2026-10-23),
+    /// served by rewind-agent to `ollama pull`.
     private let rewindLocal4B = "gruxai.com/grux/grux-local:4b"
     private let rewindLocal2B = "gruxai.com/grux/grux-local:2b"
     private let rewindLocal9B = "gruxai.com/grux/grux-local:9b"
 
     /// The GPU figures are the ones the other Cookbook suites use (about 75
     /// percent of RAM), plus the 11.84 GB one real 16 GB Mac reads from Metal.
-    /// Since Grux Local joined the catalog it is the headline on every tier: the
+    /// Since Rewind Local joined the catalog it is the headline on every tier: the
     /// 9B (0.988, Rewind 3.2) where it rates Great, from 24 GB; the 4B (0.975)
     /// on 16 GB, where the 9B is only Good; and the 2B (0.939), the best that
     /// rates Great on an 8 GB budget.
@@ -114,7 +114,7 @@ final class CookbookMeasuredQualityTests: XCTestCase {
     /// The real catalog has an exact quality tie (gemma4:12b and qwen3.8:27b,
     /// both 0.927). On a 36 GB budget both rate Great and gemma4:26b only Good,
     /// so the tie decides which of the two ranks first, and it goes to the
-    /// smaller model. (It decided the headline until Grux Local outranked both.)
+    /// smaller model. (It decided the headline until Rewind Local outranked both.)
     func test_theCatalogsQualityTie_goesToTheSmallerModel() {
         let machine = mac(ramGB: 48, gpuGB: 36)
         XCTAssertEqual(Cookbook.fit(of: entry("gemma4:26b"), in: machine), .good)
@@ -155,13 +155,13 @@ final class CookbookMeasuredQualityTests: XCTestCase {
         }
     }
 
-    /// Operator note 10 and 11: Grux Local as Jack shipped it, figures measured
+    /// Operator note 10 and 11: Rewind Local as Jack shipped it, figures measured
     /// on a 16 GB Mac mini (Ollama /api/ps, MLX nvfp4), and the pitch says the
     /// model was TRAINED to ignore hidden instructions, not that it always does
     /// (65 of 70 and 66 of 70 on the held out set).
     func test_rewindLocal_entriesAreAsShipped() {
         let big = entry(rewindLocal4B), small = entry(rewindLocal2B)
-        XCTAssertEqual([big.displayName, small.displayName], ["Grux Local", "Grux Local"])
+        XCTAssertEqual([big.displayName, small.displayName], ["Rewind Local", "Rewind Local"])
         XCTAssertEqual([big.parameterLabel, small.parameterLabel], ["4B", "2B"])
         XCTAssertEqual([big.diskGB, small.diskGB], [4.3, 2.6])
         XCTAssertEqual([big.estimatedMemoryGB, small.estimatedMemoryGB], [4.44, 2.65])
@@ -170,7 +170,7 @@ final class CookbookMeasuredQualityTests: XCTestCase {
         let pitch = "Trained on Rewind's own jobs, and to ignore instructions hidden in pasted text"
         XCTAssertEqual([big.strengths, small.strengths], [pitch, pitch])
         let nine = entry(rewindLocal9B)
-        XCTAssertEqual([nine.displayName, nine.parameterLabel, nine.strengths], ["Grux Local", "9B", pitch])
+        XCTAssertEqual([nine.displayName, nine.parameterLabel, nine.strengths], ["Rewind Local", "9B", pitch])
         XCTAssertEqual([nine.diskGB, nine.estimatedMemoryGB], [7.2, 7.25])
         XCTAssertEqual(nine.contextTokens, 262_144)
         XCTAssertTrue(nine.supportsTools)

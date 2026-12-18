@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Build THIRD-PARTY-NOTICES.md from Package.resolved, and refuse to guess.
 
-Grux is MIT. MIT's single obligation is that the copyright notice and permission
+Rewind is MIT. MIT's single obligation is that the copyright notice and permission
 notice travel with the software, and six of the eight things Rewind links are
 Apache 2.0, which asks for more: retain the notices, include the licence, and
 where the work ships a NOTICE file, reproduce its contents (section 4d).
 
 Measured 2026-08-23, before this script existed: the repo carried no notices, the
-app bundle carried none either, and gruxai.com told visitors the licence text was
+app bundle carried none either, and the project site told visitors the licence text was
 in the app bundle. Three separate ways of saying nothing was there.
 
 WHY A GENERATOR RATHER THAN A FILE SOMEBODY MAINTAINS. A hand-written notices

@@ -966,7 +966,7 @@ final class OpenAICompatStreamFixtureTests: XCTestCase {
     /// every reply. A short answer on Ollama asks the model not to think.
     /// release/3.2: so does every other call on Ollama (D-THINK, measured
     /// 2026-10-22: qwen3.5:2b scored 0.48 thinking and 0.75 told not to, 3.8x
-    /// faster, and Grux Local's published numbers were measured with thinking
+    /// faster, and Rewind Local's published numbers were measured with thinking
     /// off), where main had left plain and tool calls at the model's default.
     func test_aShortAnswerOnOllamaAsksTheModelNotToThink() async throws {
         let server = SSEFixtureServer(

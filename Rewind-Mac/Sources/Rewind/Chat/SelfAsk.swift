@@ -2,7 +2,7 @@ import Foundation
 
 /// "Can I use a smarter model?" and "Do you work without internet?" (D189),
 /// answered from Rewind's own state, with no model. D186 put the facts in the
-/// prompt (ABOUT_YOU), and sense pass 25 read Grux Local 2B answering from it
+/// prompt (ABOUT_YOU), and sense pass 25 read Rewind Local 2B answering from it
 /// anyway: "add a new one in the Models tab" (there is none) and "I don't need
 /// an internet connection to operate" (weather, web search and the update check
 /// do). A prompt fact does not make a 2B model answer right, so these are
@@ -309,8 +309,8 @@ enum SelfAsk {
         return out
     }
 
-    /// Chat's local model in the catalog, named by its id ("Grux Local 2B",
-    /// "Qwen 3.8 27B"): the route carries the composer's name ("Grux Local",
+    /// Chat's local model in the catalog, named by its id ("Rewind Local 2B",
+    /// "Qwen 3.8 27B"): the route carries the composer's name ("Rewind Local",
     /// "Qwen3.8"), which hid the size. Only when chat routes to it, so a
     /// custom endpoint on this Mac (LM Studio) keeps its own name.
     private static func catalogModel(_ id: String?) -> CookbookModel? {

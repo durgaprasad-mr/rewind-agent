@@ -1,11 +1,11 @@
 # Third party notices
 
-Grux is MIT licensed. It also links the software below, and each of those
+Rewind is MIT licensed. It also links the software below, and each of those
 licences asks to travel with it.
 
-This file is GENERATED from `Grux-Mac/Package.resolved` and from each
+This file is GENERATED from `Rewind-Mac/Package.resolved` and from each
 dependency's own `LICENSE` and `NOTICE` bytes, by
-`Grux-Mac/scripts/gen-third-party-notices.py`. Do not edit it by hand: add a
+`Rewind-Mac/scripts/gen-third-party-notices.py`. Do not edit it by hand: add a
 dependency and the generator picks it up, and `ThirdPartyNoticesTests` fails if
 this file has drifted from what actually ships.
 

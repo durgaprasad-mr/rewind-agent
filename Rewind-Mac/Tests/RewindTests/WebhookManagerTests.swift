@@ -203,7 +203,7 @@ final class WebhookManagerTests: XCTestCase {
     private func makeConfig() -> WebhookConfig {
         WebhookConfig(
             name: "Test endpoint",
-            url: "https://example.com/hooks/grux",
+            url: "https://example.com/hooks/rewind",
             events: [.agentJobCompleted]
         )
     }

@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D167, sense pass 21, live 6:59 AM Nov 5 on grux-local:2b: "Write a short,
+/// D167, sense pass 21, live 6:59 AM Nov 5 on rewind-local:2b: "Write a short,
 /// polite reply declining a meeting on Friday" came back "I can't send meeting
 /// invitations directly. I can draft the email for you to review, ..." with 9
 /// tools offered. The ask names no recipient, so the "to <person>" grammar never
@@ -61,7 +61,7 @@ final class DraftAskNoRecipientTests: XCTestCase {
     }
 
     /// Live after the first fix (7:27 AM, 0 tools, the DRAFT line in the turn):
-    /// grux-local:2b still answered "I can draft that message for you." Measured
+    /// rewind-local:2b still answered "I can draft that message for you." Measured
     /// on the dumped wire (`logs/d167/probe-*.txt`): the line alone drafted 5 of
     /// 8, a reply that opens with the greeting already written drafted 6 of 6 and
     /// 3 of 3. So a local draft turn ends with the greeting as the start of the

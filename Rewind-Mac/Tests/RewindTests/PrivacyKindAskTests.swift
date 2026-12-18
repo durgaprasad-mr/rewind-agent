@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D182, live on grux-local:2b: "Is my calendar private?" got "Your calendar
+/// D182, live on rewind-local:2b: "Is my calendar private?" got "Your calendar
 /// is private. I don't have access to your events or dates." on a Mac where
 /// Rewind had calendar access, and "Who can read my messages?" got "Only you can
 /// read your messages.". Both are guesses about one kind of data. The answer is
@@ -52,9 +52,9 @@ final class PrivacyKindAskTests: XCTestCase {
     }
 
     func testAnAllowedCalendarSaysRewindReadsItAndWhereItGoes() {
-        let here = reply(.calendar, access: .allowed, route: .thisMac(model: "Grux Local"))
+        let here = reply(.calendar, access: .allowed, route: .thisMac(model: "Rewind Local"))
         XCTAssertTrue(here.contains("can read your calendar"), here)
-        XCTAssertTrue(here.contains("Grux Local") && here.contains("does not leave this Mac"), here)
+        XCTAssertTrue(here.contains("Rewind Local") && here.contains("does not leave this Mac"), here)
         XCTAssertFalse(here.lowercased().contains("is private"), here)
         let cloud = reply(.calendar, access: .allowed, route: .anthropic)
         XCTAssertTrue(cloud.contains("Anthropic") && cloud.contains("leaves this Mac"), cloud)
@@ -70,7 +70,7 @@ final class PrivacyKindAskTests: XCTestCase {
         XCTAssertTrue(cal.contains("cannot read your calendar"), cal)
         XCTAssertTrue(cal.contains("Privacy & Security, Calendars"), cal)
         XCTAssertFalse(cal.contains("Anthropic"), cal)
-        let con = reply(.contacts, access: .denied, route: .thisMac(model: "Grux Local"))
+        let con = reply(.contacts, access: .denied, route: .thisMac(model: "Rewind Local"))
         XCTAssertTrue(con.contains("cannot read your contacts") && con.contains("Privacy & Security, Contacts"), con)
         let asked = reply(.calendar, access: .notAsked, route: .anthropic)
         XCTAssertTrue(asked.contains("macOS asks you"), asked)
@@ -84,7 +84,7 @@ final class PrivacyKindAskTests: XCTestCase {
         XCTAssertFalse(none.contains("Anthropic"), none)
         let some = reply(.mail, access: .allowed, route: .anthropic, mailHosts: ["imap.gmail.com"])
         XCTAssertTrue(some.contains("imap.gmail.com") && some.contains("Anthropic"), some)
-        let two = reply(.mail, access: .allowed, route: .thisMac(model: "Grux Local"),
+        let two = reply(.mail, access: .allowed, route: .thisMac(model: "Rewind Local"),
                                        mailHosts: ["imap.gmail.com", "outlook.office365.com"])
         XCTAssertTrue(two.contains("imap.gmail.com and outlook.office365.com"), two)
     }
@@ -93,9 +93,9 @@ final class PrivacyKindAskTests: XCTestCase {
         let off = reply(.messages, access: .denied, route: .anthropic)
         XCTAssertTrue(off.contains("cannot read your Messages") && off.contains("Full Disk Access"), off)
         XCTAssertFalse(off.contains("Anthropic"), off)
-        let unknown = reply(.messages, access: .notAsked, route: .thisMac(model: "Grux Local"))
+        let unknown = reply(.messages, access: .notAsked, route: .thisMac(model: "Rewind Local"))
         XCTAssertTrue(unknown.contains("Full Disk Access") && unknown.contains("you sent"), unknown)
-        let on = reply(.messages, access: .allowed, route: .thisMac(model: "Grux Local"),
+        let on = reply(.messages, access: .allowed, route: .thisMac(model: "Rewind Local"),
                                       mirrorHost: "mini.local")
         XCTAssertTrue(on.contains("you sent") && on.contains("mini.local"), on)
         let empty = reply(.messages, access: .nothing, route: .anthropic)
@@ -105,11 +105,11 @@ final class PrivacyKindAskTests: XCTestCase {
     func testNoModelAndABackgroundRouteThatLeaves() {
         let none = reply(.calendar, access: .allowed, route: .none(step: nil))
         XCTAssertTrue(none.contains("no model"), none)
-        let pinned = reply(.calendar, access: .allowed, route: .thisMac(model: "Grux Local"),
+        let pinned = reply(.calendar, access: .allowed, route: .thisMac(model: "Rewind Local"),
                                           backgroundRoute: .anthropic)
         XCTAssertTrue(pinned.contains("Thread titles") && pinned.contains("Anthropic"), pinned)
-        let same = reply(.calendar, access: .allowed, route: .thisMac(model: "Grux Local"),
-                                        backgroundRoute: .thisMac(model: "Grux Local"))
+        let same = reply(.calendar, access: .allowed, route: .thisMac(model: "Rewind Local"),
+                                        backgroundRoute: .thisMac(model: "Rewind Local"))
         XCTAssertFalse(same.contains("Thread titles"), same)
     }
 
@@ -119,7 +119,7 @@ final class PrivacyKindAskTests: XCTestCase {
     /// nothing goes anywhere while the mirror line follows.
     func testTheMirrorIsNamedForEveryKind() {
         for kind in [PrivacyAsk.Kind.calendar, .contacts, .mail, .messages] {
-            let r = reply(kind, access: .allowed, route: .thisMac(model: "Grux Local"),
+            let r = reply(kind, access: .allowed, route: .thisMac(model: "Rewind Local"),
                                          mailHosts: ["imap.gmail.com"], mirrorHost: "mini.local")
             XCTAssertTrue(r.contains("mini.local"), r)
             XCTAssertFalse(r.contains("so it does not leave this Mac."), r)
@@ -139,7 +139,7 @@ final class PrivacyKindAskTests: XCTestCase {
             .appendingPathComponent("Sources/Rewind/Chat/PrivacyAsk+Kinds.swift"), encoding: .utf8)
         XCTAssertFalse(src.contains("enabledAccounts"))
         XCTAssertTrue(src.contains("EmailAccountStore.shared.accounts"))
-        let same = reply(.mail, access: .allowed, route: .thisMac(model: "Grux Local"),
+        let same = reply(.mail, access: .allowed, route: .thisMac(model: "Rewind Local"),
                                         mailHosts: ["imap.gmail.com", "imap.gmail.com"])
         XCTAssertFalse(same.contains("imap.gmail.com and imap.gmail.com"), same)
         XCTAssertTrue(same.contains("(imap.gmail.com)"), same)
@@ -150,7 +150,7 @@ final class PrivacyKindAskTests: XCTestCase {
     /// answer names: it is built on that answer, never on a list of its own.
     func testTheKindAnswerCarriesEverySendTheWholeChatAnswerNames() throws {
         for kind in [PrivacyAsk.Kind.calendar, .contacts, .mail, .messages] {
-            let r = reply(kind, access: .allowed, route: .thisMac(model: "Grux Local"),
+            let r = reply(kind, access: .allowed, route: .thisMac(model: "Rewind Local"),
                           mailHosts: ["imap.gmail.com"], hostedVoice: true)
             XCTAssertTrue(r.contains("ElevenLabs"), r)
             let chat = PrivacyAsk.reply(route: .anthropic, searchReady: true, decisionsKey: true, updateCheckOn: true,

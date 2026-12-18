@@ -19,7 +19,7 @@ struct WeatherPlace: Codable, Equatable {
 /// again; every reply names it, so a wrong one is seen and changed by naming
 /// another. Anything that is not a plain weather question stays with the model.
 /// Offline mode does not stop it: that switch keeps chat off hosted models (the
-/// first run turns it on for everyone who picks Grux Local), and a forecast is
+/// first run turns it on for everyone who picks Rewind Local), and a forecast is
 /// not a model, the same as the update check, which also runs under it.
 @MainActor
 enum WeatherAsk {

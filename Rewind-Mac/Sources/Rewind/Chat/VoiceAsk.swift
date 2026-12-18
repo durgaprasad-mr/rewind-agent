@@ -1,7 +1,7 @@
 import Foundation
 
 /// "How do I make you read your replies out loud?" (D184), live on
-/// grux-local:2b in sense pass 23 (12:27 AM Nov 7): "I don't have the ability
+/// rewind-local:2b in sense pass 23 (12:27 AM Nov 7): "I don't have the ability
 /// to speak out loud or generate audio directly. You'll need to use a voice
 /// assistant or a separate app for that." Rewind reads its replies aloud, and the
 /// model had nothing in front of it that said so. A question about Rewind's own

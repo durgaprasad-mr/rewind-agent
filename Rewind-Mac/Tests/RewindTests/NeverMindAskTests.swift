@@ -1,7 +1,7 @@
 import XCTest
 @testable import Rewind
 
-/// D170 item 6: "Actually never mind" waited 9.5 s on Grux Local 2B and came
+/// D170 item 6: "Actually never mind" waited 9.5 s on Rewind Local 2B and came
 /// back "I hear you. What's up?" (sense pass 21, 12:29 AM Nov 5).
 @MainActor
 final class NeverMindAskTests: XCTestCase {

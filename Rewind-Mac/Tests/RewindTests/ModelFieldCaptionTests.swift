@@ -82,8 +82,8 @@ final class ModelFieldCaptionTests: XCTestCase {
     }
 
     func testTheLocalFieldNamesACatalogModelAndNothingElse() {
-        XCTAssertEqual(ModelFieldCaption.local(modelID: "gruxai.com/grux/grux-local:2b"), "This is Grux Local 2B.")
-        XCTAssertEqual(ModelFieldCaption.local(modelID: " gruxai.com/grux/grux-local:4b "), "This is Grux Local 4B.")
+        XCTAssertEqual(ModelFieldCaption.local(modelID: "gruxai.com/grux/grux-local:2b"), "This is Rewind Local 2B.")
+        XCTAssertEqual(ModelFieldCaption.local(modelID: " gruxai.com/grux/grux-local:4b "), "This is Rewind Local 4B.")
         XCTAssertEqual(ModelFieldCaption.local(modelID: "llama3.2:3b"), "This is \(Cookbook.personName(for: "llama3.2:3b")).")
         // A tag the catalog does not know is already its own name: nothing to add.
         XCTAssertNil(ModelFieldCaption.local(modelID: "my-own-model:7b"))

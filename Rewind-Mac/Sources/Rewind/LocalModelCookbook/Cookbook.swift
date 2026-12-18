@@ -74,7 +74,7 @@ enum Cookbook {
         return "Your local model: \(personName(for: id))"
     }
 
-    /// A model as a person reads it: "Grux Local 2B" for a catalog model, the
+    /// A model as a person reads it: "Rewind Local 2B" for a catalog model, the
     /// tag itself for one the catalog does not know (D111).
     static func personName(for id: String) -> String {
         guard let known = catalog.first(where: { $0.id.lowercased() == id.lowercased() }) else { return id }
@@ -109,7 +109,7 @@ enum Cookbook {
     /// The Context chip: the window Rewind runs the model at on this Mac
     /// (`LocalTurn.contextTokens`), or the model's own maximum when that is smaller.
     /// The Memory chip beside it was measured at Rewind's window, so the model's
-    /// maximum (256K for Grux Local) beside it promised a context in that memory
+    /// maximum (256K for Rewind Local) beside it promised a context in that memory
     /// that this Mac never runs (D108).
     static func contextChip(modelTokens: Int, macTokens: Int) -> String {
         label(tokens: min(modelTokens, macTokens))
@@ -166,19 +166,18 @@ enum Cookbook {
     // models" found it. That is the argument for the button in one sentence.
     static let s1 = "S1 2026-10-22"
 
-    // GRUX LOCAL (2026-10-23), an optional third-party trained model, the three tags gruxai.com
-    // serves to `ollama pull` with no Ollama account (card and files:
-    // github.com/dotcomjack/grux-local). Its quality is the S2 sweep's score on
+    // REWIND LOCAL, an optional trained local model offered in three sizes,
+    // pulled through Ollama with no account. Its quality is the S2 sweep's score on
     // the same S1 jobs and weights, on a GPU with `"think": false`; its footprints
     // were MEASURED on a 16 GB Mac mini (Ollama /api/ps, MLX nvfp4), not
     // estimated. The pitch says TRAINED to ignore hidden instructions, because it
     // is not perfect at it: 65 of 70 (4B) and 66 of 70 (2B) on the held out set.
     static let s2 = "S2 sweep 2026-10-23 (S1 jobs and weights, GPU, think false)"
-    static let rewindLocalStrengths = "Trained on the upstream app's jobs, and to ignore instructions hidden in pasted text"
+    static let rewindLocalStrengths = "Trained for Rewind Agent jobs, and to ignore instructions hidden in pasted text"
 
     // THE OLLAMA EACH ONE NEEDS (`minimumOllama`, D25), read 2026-10-29 from each
     // model's own registry config (the `requires` field of the manifest's config
-    // blob at registry.ollama.ai, or gruxai.com for Grux Local). Most of the list
+    // blob at registry.ollama.ai, or the model registry for Rewind Local). Most of the list
     // needs 0.30 or newer, and a Mac a few months behind gets an error on Pull,
     // so the ranking skips what the local server cannot run (`Cookbook.runs`).
     static let catalog: [CookbookModel] = [
@@ -238,8 +237,8 @@ enum Cookbook {
             measuredQuality: 0.752, qualitySource: Cookbook.s1,
             minimumOllama: "0.30.0"),
         CookbookModel(
-            id: "gruxai.com/grux/grux-local:2b", displayName: "Grux Local", parameterLabel: "2B",
-            // estimatedMemoryGB measured, see GRUX LOCAL above the catalog
+            id: "gruxai.com/grux/grux-local:2b", displayName: "Rewind Local", parameterLabel: "2B",
+            // estimatedMemoryGB measured, see REWIND LOCAL above the catalog
             diskGB: 2.6, estimatedMemoryGB: 2.65, contextTokens: 262_144,
             strengths: Cookbook.rewindLocalStrengths,
             supportsTools: true,
@@ -266,18 +265,18 @@ enum Cookbook {
             speedFallback: true,
             minimumOllama: "0.30.0"),
         CookbookModel(
-            id: "gruxai.com/grux/grux-local:4b", displayName: "Grux Local", parameterLabel: "4B",
-            // estimatedMemoryGB measured, see GRUX LOCAL above the catalog
+            id: "gruxai.com/grux/grux-local:4b", displayName: "Rewind Local", parameterLabel: "4B",
+            // estimatedMemoryGB measured, see REWIND LOCAL above the catalog
             diskGB: 4.3, estimatedMemoryGB: 4.44, contextTokens: 262_144,
             strengths: Cookbook.rewindLocalStrengths,
             supportsTools: true,
             measuredQuality: 0.975, qualitySource: Cookbook.s2,
             minimumOllama: "0.19.0"),
         CookbookModel(
-            id: "gruxai.com/grux/grux-local:9b", displayName: "Grux Local", parameterLabel: "9B",
+            id: "gruxai.com/grux/grux-local:9b", displayName: "Rewind Local", parameterLabel: "9B",
             // Rewind 3.2: the 9B, made for 24 GB Macs and up, so the 32 GB class
-            // and up lead with it. Disk is the gruxai.com manifest's layers
-            // (7,152,645,636 bytes, digest 357e4bd4 as grux-local results/v1.json
+            // and up lead with it. Disk is the rewind-agent manifest's layers
+            // (7,152,645,636 bytes, digest 357e4bd4 as rewind-local results/v1.json
             // names it), memory v1.json's measured fresh load (7.25 GB at num_ctx
             // 16384 on the 16 GB test Mac), quality the S2 score of this model's own run
             // (m3-9b, 2026-10-23, S1 jobs and weights, GPU, think false: 270 of
@@ -733,7 +732,7 @@ enum Cookbook {
     /// spaces around it, ":latest" left off, and the long
     /// `registry.ollama.ai/library/` form of a library model (wave 49 P3s). A
     /// different host is a different name: `gruxai.com/grux/grux-local:2b` is
-    /// not `grux-local:2b`, even when they share blobs.
+    /// not `rewind-local:2b`, even when they share blobs.
     nonisolated static func modelKey(_ name: String) -> String {
         var key = name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         if key.hasPrefix("registry.ollama.ai/library/") { key.removeFirst("registry.ollama.ai/library/".count) }
@@ -776,11 +775,11 @@ enum Cookbook {
 
     /// The model discovery may write as chat's default, given what the server
     /// holds: the headline when it is installed, else the best-ranked installed
-    /// Grux Local that fits (as the server names it), else `current`. Never
+    /// Rewind Local that fits (as the server names it), else `current`. Never
     /// touches a model somebody chose, and takes no headroom, for the reason
     /// above. Measured 2026-10-31 on a 48 GB MacBook: the headline (the 9B) was
     /// not installed, so chat stayed on the shipped default llama3.2:3b while
-    /// file naming ran the installed Grux Local 4B, and both stayed resident.
+    /// file naming ran the installed Rewind Local 4B, and both stayed resident.
     static func installedDefault(for profile: HardwareProfile, installed: [String],
                                  userHasChosen: Bool, current: String,
                                  ollamaVersion: String? = Cookbook.knownOllamaVersion) -> String {

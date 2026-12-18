@@ -1262,7 +1262,7 @@ if showGeneral(9) && sectionVisible("general.permissions") {
                                     }
                                 }
                             }
-                            // The stored default follows chat's Grux Local
+                            // The stored default follows chat's Rewind Local
                             // (backgroundLocalModel), so the field's text is not
                             // what runs; say what does.
                             if let inUse = RewindConfig.backgroundFieldNote(local: state.config.localLLMModel,
@@ -1887,7 +1887,7 @@ if showGeneral(9) && sectionVisible("general.permissions") {
                                     state.saveConfig()
                                 }
                             ))
-                            Text("Off by default. When on, Rewind watches your screenshot folder and Downloads, reads the text of each new screenshot, and of each new image or PDF that arrives with a machine-made name, and renames it from what it shows. The extension and the folder stay the same. Everything happens on this Mac: the text is read here and the name comes from a Grux Local or other Ollama model running here, never a cloud model, so one has to be installed. macOS asks once for access to those folders when you turn it on. It never moves a file, never touches a name you typed, and leaves files that were already there alone unless you choose Name the files already here. Every rename can be undone here or from its notification. With it off, Rewind never opens those folders.")
+                            Text("Off by default. When on, Rewind watches your screenshot folder and Downloads, reads the text of each new screenshot, and of each new image or PDF that arrives with a machine-made name, and renames it from what it shows. The extension and the folder stay the same. Everything happens on this Mac: the text is read here and the name comes from a Rewind Local or other Ollama model running here, never a cloud model, so one has to be installed. macOS asks once for access to those folders when you turn it on. It never moves a file, never touches a name you typed, and leaves files that were already there alone unless you choose Name the files already here. Every rename can be undone here or from its notification. With it off, Rewind never opens those folders.")
                                 .font(.caption).foregroundStyle(.secondary)
                             FileNamingRows()
                         }

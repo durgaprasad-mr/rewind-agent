@@ -33,7 +33,7 @@ enum IntentToFeatures {
     /// with fewer false picks. What the app returns (the words plus what Jev
     /// adds) scored precision 0.95 and recall 0.95 in-sample, and 0.80 and
     /// 0.89 on the 8 held-out answers, against 0.88 and 0.78 for the words
-    /// alone. `docs/superpowers/evidence/2026-09-21-p-f-1/calibration-2026-09-21.txt`.
+    /// alone. the design notes.
     static let threshold = 0.80
 
     /// Everybody gets these, whatever they said.
@@ -198,7 +198,7 @@ enum IntentToFeatures {
 
     /// Calibrated 2026-09-21 against jev-latest (rewind-ecosystem key), 24
     /// answers asked about all 30 rows outside the floor
-    /// (`docs/superpowers/evidence/2026-09-21-p-f-1/`). The first wording,
+    /// (the design notes). The first wording,
     /// "Their answer asks for X, or plainly needs it", said yes to Workflows,
     /// Skills, Agents and Commands for nearly every answer: precision 0.26 at
     /// 0.70. A plain statement about what the answer MENTIONS, with the row's

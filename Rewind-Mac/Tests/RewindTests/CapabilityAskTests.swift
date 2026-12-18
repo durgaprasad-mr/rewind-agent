@@ -19,7 +19,7 @@ final class CapabilityAskTests: XCTestCase {
         }
     }
 
-    /// D176, live on grux-local:2b (sense pass 22): "Hello, I just installed you.
+    /// D176, live on rewind-local:2b (sense pass 22): "Hello, I just installed you.
     /// What should I try first?" got "Welcome to the team. I'm ready to help ..."
     /// with nothing to try. A first-run ask is the same question, and a line
     /// saying the person is new comes before it; any other sentence beside the
@@ -59,7 +59,7 @@ final class CapabilityAskTests: XCTestCase {
         XCTAssertFalse(CapabilityAsk.matches("Where do I start?", earlier: ["hi", "Add milk to my list"]))
     }
 
-    /// D207, sense pass 30 (thread DE570310, 6:13 AM Nov 9, grux-local:2b): a
+    /// D207, sense pass 30 (thread DE570310, 6:13 AM Nov 9, rewind-local:2b): a
     /// stranger typed "hello", "Who are you?", then "What should I try
     /// first?", and the model answered "Since you're looking to back up the
     /// Mini, let's start there." from a memory. Asking who Rewind is, or how it

@@ -75,7 +75,7 @@ struct ChatEmptyState: View {
     static func blurb(isFirstRun: Bool, wakeWordOn: Bool) -> String {
         if isFirstRun {
             // Leads with what Rewind does on this Mac that a chat window does
-            // not: a local model (Ollama and Grux Local), a snapshot before any
+            // not: a local model (Ollama and Rewind Local), a snapshot before any
             // command that looks destructive (`ShellSession`, hybrid undo), and
             // the plain text log every shell command and file read lands in
             // (`fs-audit.log`, `rewind history`). It used to open with the mail,

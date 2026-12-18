@@ -9,6 +9,10 @@ import { fileURLToPath } from 'node:url'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const BIN = join(HERE, '..', 'bin', 'rewind.js')
 
+// The launcher exits 1 by design off macOS, so spawn tests only run there;
+// the presentation and linking unit tests below run everywhere.
+const macOnly = { skip: process.platform !== 'darwin' && 'launcher is macOS-only' }
+
 /** A bundle shaped like Rewind Agent.app, with a CLI that just echoes its arguments. */
 function fakeApp(withBinary = true) {
   const root = mkdtempSync(join(tmpdir(), 'rewind-test-'))
@@ -57,7 +61,7 @@ const run = (args, env = {}) => {
 // /Applications and ran a different build than the one asked for. A launcher
 // that runs something other than what you named is worse than one that fails.
 // ---------------------------------------------------------------------------
-test('REWIND_APP replaces the search path, it does not extend it', () => {
+test('REWIND_APP replaces the search path, it does not extend it', macOnly, () => {
   const r = run([], { REWIND_APP: '/tmp/definitely-not-an-app-9f3a.app' })
   assert.equal(r.status, 2, 'an absent named app must be "waiting on you", not a silent fallback')
   assert.match(r.stdout, /not on this Mac/)
@@ -67,7 +71,7 @@ test('REWIND_APP replaces the search path, it does not extend it', () => {
 // The download line is the one thing a stranger without the app reads, so it
 // must be the disk image itself. It used to be the releases PAGE, where a
 // first-time visitor had to pick the app out of release notes and zips.
-test('with no app, it prints the Rewind build download page', () => {
+test('with no app, it prints the Rewind build download page', macOnly, () => {
   const r = run([], { REWIND_APP: '/tmp/definitely-not-an-app-9f3a.app' })
   assert.equal(r.status, 2)
   assert.ok(r.stdout.includes('https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml'),
@@ -75,7 +79,7 @@ test('with no app, it prints the Rewind build download page', () => {
   assert.match(r.stdout, /move Rewind Agent\.app into\s+Applications/)
 })
 
-test('a named app that exists is used, and arguments pass through untouched', () => {
+test('a named app that exists is used, and arguments pass through untouched', macOnly, () => {
   const { root, app } = fakeApp()
   try {
     const r = run(['status', '--json'], { REWIND_APP: app })
@@ -86,7 +90,7 @@ test('a named app that exists is used, and arguments pass through untouched', ()
   }
 })
 
-test('a bundle with no binary is not a find', () => {
+test('a bundle with no binary is not a find', macOnly, () => {
   const { root, app } = fakeApp(false)
   try {
     const r = run([], { REWIND_APP: app })
@@ -96,7 +100,7 @@ test('a bundle with no binary is not a find', () => {
   }
 })
 
-test('pass-through prints nothing of its own, so output stays pipeable', () => {
+test('pass-through prints nothing of its own, so output stays pipeable', macOnly, () => {
   const { root, app } = fakeApp()
   try {
     const r = run(['version'], { REWIND_APP: app })
@@ -106,7 +110,7 @@ test('pass-through prints nothing of its own, so output stays pipeable', () => {
   }
 })
 
-test('the launcher forwards the real exit code rather than inventing one', () => {
+test('the launcher forwards the real exit code rather than inventing one', macOnly, () => {
   const root = mkdtempSync(join(tmpdir(), 'rewind-test-'))
   const app = join(root, 'Rewind Agent.app')
   mkdirSync(join(app, 'Contents', 'MacOS'), { recursive: true })
