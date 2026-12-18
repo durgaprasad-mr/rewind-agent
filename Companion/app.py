@@ -13,6 +13,7 @@ from pathlib import Path, PurePosixPath
 import re
 import secrets
 import sqlite3
+import unicodedata
 from threading import BoundedSemaphore
 from urllib.parse import unquote, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -103,6 +104,12 @@ def checked_path(path):
     return str(PurePosixPath(path))
 
 
+def paths_conflict(left, right):
+    """Reject collisions on case-insensitive, Unicode-normalizing Mac volumes."""
+    left, right = (unicodedata.normalize("NFC", name).casefold() for name in (left, right))
+    return left == right or left.startswith(right + "/") or right.startswith(left + "/")
+
+
 def current(db, path):
     row = db.execute("SELECT content FROM files WHERE path = ?", (path,)).fetchone()
     return row["content"] if row else None
@@ -147,8 +154,8 @@ def review(db, change_id, decision):
             files = [row[0] for row in db.execute("SELECT path FROM files WHERE path != ?", (path,))]
             if len(files) >= MAX_FILES:
                 raise RequestError("The workspace is limited to 200 files.", HTTPStatus.CONFLICT)
-            if any(other.startswith(path + "/") or path.startswith(other + "/") for other in files):
-                raise RequestError("A file already uses part of this path.", HTTPStatus.CONFLICT)
+            if any(paths_conflict(other, path) for other in files):
+                raise RequestError("A file already uses this path or a parent path, ignoring case and Unicode spelling.", HTTPStatus.CONFLICT)
             db.execute(
                 "INSERT INTO files VALUES (?, ?) ON CONFLICT(path) DO UPDATE SET content=excluded.content",
                 (path, item["after"]),
@@ -437,9 +444,13 @@ class Handler(BaseHTTPRequestHandler):
                 snapshot = get_row(db, "snapshots", item_id)
                 return stage(db, snapshot["path"], f"Restore snapshot #{item_id}", snapshot["content"])
             case (False, ["export", "workspace"]):
+                rows = list(db.execute("SELECT * FROM files ORDER BY path"))
+                for index, row in enumerate(rows):
+                    if any(paths_conflict(row["path"], previous["path"]) for previous in rows[:index]):
+                        raise RequestError("Some workspace paths collide on a Mac. Rename or remove the conflicting files before exporting.", HTTPStatus.CONFLICT)
                 archive = BytesIO()
                 with ZipFile(archive, "w", ZIP_DEFLATED) as output:
-                    for row in db.execute("SELECT * FROM files ORDER BY path"):
+                    for row in rows:
                         output.writestr(row["path"], row["content"])
                 return archive.getvalue()
             case (False, ["export", "activity"]):
