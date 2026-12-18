@@ -1,0 +1,23 @@
+{
+  "model": "llama3.2:3b",
+  "platform": "Linux CPU",
+  "original_sha256": "db5185753b3e6547f2bcee503ecb723796d7f5b1782a13ba68f49f8ce0ba1c3b",
+  "chat_status": 200,
+  "chat": {
+    "reply": "Confirm the release date and prepare the release notes are the two tasks mentioned in the selected launch notes.",
+    "changes": []
+  },
+  "proposal_status": 200,
+  "proposal": {
+    "reply": "Added '- Verify backups.' to notes/launch.md",
+    "changes": [
+      {
+        "id": 2,
+        "path": "notes/launch.md"
+      }
+    ]
+  },
+  "applied_content": "# Launch notes\n\n- Confirm the release date.\n- Prepare the release notes.\n- Verify backups.",
+  "restored_sha256": "db5185753b3e6547f2bcee503ecb723796d7f5b1782a13ba68f49f8ce0ba1c3b",
+  "restore_matches_original": true
+}

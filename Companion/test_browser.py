@@ -75,5 +75,21 @@ class BrowserIntegration(unittest.TestCase):
         expect(p.get_by_role('button', name='Queue render')).to_be_disabled()
         self.assertEqual(self.errors, [])
 
+    def test_model_wording_cannot_hide_the_actual_proposal_outcome(self):
+        p = self.page
+        p.route('**/api/agent/models', lambda route: route.fulfill(json={'models': ['test:local']}))
+        p.route('**/api/agent/chat', lambda route: route.fulfill(json={'reply': 'Added the requested line.', 'changes': []}))
+        p.get_by_role('button', name='Local agent', exact=True).click()
+        p.get_by_label('Ollama model').select_option('test:local')
+        p.get_by_label('Message to local agent').fill('Add a line to a file')
+        p.get_by_role('button', name='Propose edits', exact=True).click()
+        expect(p.locator('.proposal-outcome')).to_contain_text('No file edits were staged.')
+        self.assertEqual(self.call('GET', '/api/state')[1]['files'], [])
+        p.unroute('**/api/agent/chat')
+        p.route('**/api/agent/chat', lambda route: route.fulfill(json={'reply': 'Added the requested line.', 'changes': [{'id': 1, 'path': 'a.txt'}]}))
+        p.get_by_label('Message to local agent').fill('Try again')
+        p.get_by_role('button', name='Propose edits', exact=True).click()
+        expect(p.locator('.proposal-outcome').last).to_contain_text('A proposal changes no files until approved.')
+
 if __name__ == '__main__':
     unittest.main()

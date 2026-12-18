@@ -105,6 +105,8 @@ class AgentIntegration(unittest.TestCase):
         ]})
         status, result = self.chat(propose=True, paths=["notes/launch.md"])
         self.assertEqual(status, 200)
+        self.assertEqual(self.ollama.requests[0]["options"]["temperature"], 0)
+        self.assertIn("format", self.ollama.requests[0])
         change_id = result["changes"][0]["id"]
         self.assertNotEqual(self.call("GET", "/api/file/notes/launch.md")[1]["content"], "Publish Tuesday.\n")
         self.assertEqual(self.call("POST", f"/api/changes/{change_id}/apply", {})[0], 200)

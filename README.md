@@ -295,7 +295,9 @@ Run the companion tests from its directory:
 
 ```sh
 cd Companion
-python3 -m unittest -v test_agent test_media
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install chromium
+python3 -m unittest discover -v -p 'test_*.py'
 ```
 
 For the native suite, run on a configured Mac from the repository root:
@@ -306,7 +308,9 @@ swift test
 python3 scripts/check-contract.py
 ```
 
-The [build workflow](.github/workflows/build-rewind.yml) runs the companion tests and builds its archive, then builds the native arm64 app on macOS. A successful native build is not the same as a passing native test suite or an interactive Mac test; the current workflow does not run `swift test`.
+The [build workflow](.github/workflows/build-rewind.yml) runs companion HTTP and Chromium tests, CLI launcher tests, and focused native Swift tests for identity, onboarding, permissions, approvals, snapshots, and secret scanning. It also builds the native arm64 app on macOS, launches the packaged executable, and checks its CLI status. The startup report is available as a workflow artifact.
+
+A real local `llama3.2:3b` session in Chromium on Linux CPU verified selected-file chat, a staged edit, explicit approval, and restoration of the original file bytes. Automated media tests use a test server; they do not establish that a real image or video model renders successfully.
 
 Before distributing a native release, test first-run setup, a local chat turn, shell approval, and opening the bundled Media Studio on an Apple silicon Mac. Check an image render and a video render with the installed ComfyUI models. These interactive release checks are still outstanding; the existing recording covers the browser workspace.
 

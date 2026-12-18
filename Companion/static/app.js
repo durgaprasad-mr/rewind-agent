@@ -365,6 +365,13 @@ function agent() {
     const card = element("article", "chat-message " + message.role);
     card.append(element("strong", "", message.role === "user" ? "You" : "Local agent"));
     card.append(element("p", "", message.content));
+    if (message.proposalRequested) {
+      const count = message.changes?.length || 0;
+      const outcome = count
+        ? `Staged ${count} edit${count === 1 ? "" : "s"} for review. A proposal changes no files until approved.`
+        : "No file edits were staged. Try a more specific request or another local model.";
+      card.append(element("p", "muted proposal-outcome", outcome));
+    }
     for (const change of message.changes || []) {
       card.append(button("Review " + change.path, () => openQueueChange(change.id, "all")));
     }
@@ -407,7 +414,7 @@ function agent() {
     render();
     try {
       const result = await api("agent/chat", {model: chat.model, prompt: text, history, paths, propose});
-      chat.messages.push({role: "assistant", content: result.reply, changes: result.changes});
+      chat.messages.push({role: "assistant", content: result.reply, changes: result.changes, proposalRequested: propose});
       if (result.changes.length) await refresh();
     } catch (error) {
       chat.messages.pop();
