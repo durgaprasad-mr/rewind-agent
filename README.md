@@ -1,6 +1,6 @@
 # Rewind Agent 3.5.0
 
-**An open-source AI agent for Apple silicon Macs, with local chat, native Mac tools, reviewable file edits, and a local image and video studio.**
+**Rewind Agent is an open-source AI workspace for macOS with local LLM chat, reviewable file edits, snapshot restoration, and image/video generation through ComfyUI.**
 
 [![Build](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml/badge.svg?branch=main)](https://github.com/durgaprasad-mr/rewind-agent/actions/workflows/build-rewind.yml)
 [![Version 3.5.0](https://img.shields.io/badge/version-3.5.0-586B98)](#whats-new-in-350)
