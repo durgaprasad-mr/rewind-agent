@@ -25,6 +25,9 @@ const chat = {
   model: "", models: null, modelError: "", loading: false, busy: false, prompt: "",
   messages: [], paths: new Set(), error: "",
 };
+// Media Studio draft lives outside the view so navigating away and back
+// (which rebuilds the form) does not lose an unfinished prompt.
+const studioDraft = {prompt: "", kind: "image", aspect: "wide", seed: "", model: ""};
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -436,6 +439,43 @@ function agent() {
 }
 
 function files() {
+  const searchPanel = panel("Search workspace");
+  const searchForm = element("form", "studio-form");
+  const searchInput = element("input");
+  searchInput.type = "search";
+  searchInput.placeholder = "Search file names and contents…";
+  searchInput.setAttribute("aria-label", "Search workspace");
+  const searchResults = element("div", "list");
+  const searchButton = element("button", "button primary", "Search");
+  searchButton.type = "submit";
+  searchForm.append(searchInput, searchButton);
+  searchPanel.append(searchForm, searchResults);
+  searchForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const query = searchInput.value.trim();
+    if (!query) return;
+    try {
+      const {matches, truncated} = await api("search?q=" + encodeURIComponent(query));
+      searchResults.replaceChildren();
+      if (!matches.length) {
+        searchResults.append(element("p", "empty", "No matches for \u201c" + query + "\u201d."));
+      }
+      for (const match of matches) {
+        const entry = element("div", "item");
+        const where = match.line ? match.path + ":" + match.line : match.path;
+        entry.append(row(where, match.snippet), button("Edit", async () => {
+          const path = match.path.split("/").map(encodeURIComponent).join("/");
+          openEditor(await api("file/" + path));
+        }));
+        searchResults.append(entry);
+      }
+      if (truncated) searchResults.append(element("p", "empty", "Showing the first 50 matches."));
+    } catch (failure) {
+      notify(failure.message);
+    }
+  });
+  page.append(searchPanel);
+
   const list = panel("Workspace files");
   const group = element("div", "list");
   for (const file of state.files) {
@@ -510,6 +550,20 @@ function studio() {
 
   type.append(option("image", "Image"), option("video", "Short video"));
   ratio.append(option("wide", "Landscape"), option("square", "Square"), option("portrait", "Portrait"));
+  type.value = studioDraft.kind;
+  ratio.value = studioDraft.aspect;
+  seed.value = studioDraft.seed;
+  prompt.value = studioDraft.prompt;
+
+  function saveDraft() {
+    studioDraft.kind = type.value;
+    studioDraft.aspect = ratio.value;
+    studioDraft.seed = seed.value;
+    studioDraft.prompt = prompt.value;
+    if (model.value) studioDraft.model = model.value;
+  }
+  for (const control of [prompt, seed]) control.addEventListener("input", saveDraft);
+  for (const control of [type, ratio, model]) control.addEventListener("change", saveDraft);
   seed.type = "number";
   seed.min = "0";
   seed.max = "4294967295";
@@ -566,6 +620,13 @@ function studio() {
     heading.append(element("strong", "", job.kind === "video" ? "Video" : "Image"), element("span", "tag", result.status));
     card.append(heading, element("p", "", job.prompt), element("small", "muted", "Seed " + job.seed));
     if (result.message) card.append(element("p", "muted", result.message));
+    if (result.status === "queued" || result.status === "rendering") {
+      card.append(button("Cancel render", async () => {
+        const cancelled = await api("media/jobs/" + job.id + "/cancel", {});
+        notify("Render cancelled.");
+        renderJob(job, cancelled);
+      }));
+    }
     if (result.status === "complete") {
       const url = "/api/media/jobs/" + job.id + "/output";
       const output = element(job.kind === "image" ? "img" : "video");
@@ -597,11 +658,12 @@ function studio() {
       }
       for (const job of jobs.slice().reverse()) {
         let result = {status: "complete", output: job.output};
+        if (job.status === "cancelled") result = {status: "cancelled"};
         if (!job.output && cards.get(job.id)?.dataset.signature) {
           const previous = JSON.parse(cards.get(job.id).dataset.signature);
-          if (previous.status === "failed") continue;
+          if (previous.status === "failed" || previous.status === "cancelled") continue;
         }
-        if (!job.output) {
+        if (!job.output && job.status !== "cancelled") {
           try {
             result = await api("media/jobs/" + job.id);
           } catch (failure) {
@@ -623,14 +685,40 @@ function studio() {
     try {
       caps = await api("media/capabilities");
       model.replaceChildren(...caps.checkpoints.map((name) => option(name, name)));
+      if (caps.checkpoints.includes(studioDraft.model)) {
+        model.value = studioDraft.model;
+      } else if (caps.checkpoints.length) {
+        if (studioDraft.model) {
+          error.textContent = "The previously selected checkpoint is no longer available; "
+            + "your draft prompt was kept.";
+        }
+        model.value = caps.checkpoints[0];
+        studioDraft.model = model.value;
+      }
     } catch (failure) {
       caps = undefined;
       status.textContent = failure.message;
     }
     updateAvailability();
   }
-  composer.querySelector(".panel-head").append(button("Refresh models", refreshComfy));
+  const clearDraft = button("Clear draft", async () => {
+    Object.assign(studioDraft, {prompt: "", kind: "image", aspect: "wide", seed: "", model: model.value});
+    prompt.value = "";
+    seed.value = "";
+    type.value = "image";
+    ratio.value = "wide";
+    error.textContent = "";
+    updateAvailability();
+    notify("Draft cleared.");
+  });
+  composer.querySelector(".panel-head").append(clearDraft, button("Refresh models", refreshComfy));
   type.addEventListener("change", updateAvailability);
+  prompt.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter" && !submit.disabled) {
+      event.preventDefault();
+      form.requestSubmit();
+    }
+  });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (submit.disabled) return;
@@ -663,9 +751,9 @@ function gallery() {
   video.preload = "metadata";
   video.playsInline = true;
   const walkthrough = element("figure", "panel walkthrough");
-  walkthrough.append(video, element("figcaption", "", "Live Rewind Agent capture · Grux Local 2B through Ollama"));
+  walkthrough.append(video, element("figcaption", "", "Live Rewind Agent capture · Rewind Local 2B through Ollama"));
   grid.append(walkthrough);
-  for (const [name, label] of [["local-agent.png", "A live reply from Grux Local 2B through Ollama"], ["review-queue.png", "Reviewing a proposed edit"], ["snapshots.png", "Restoring an earlier file version"]]) {
+  for (const [name, label] of [["local-agent.png", "A live reply from Rewind Local 2B through Ollama"], ["review-queue.png", "Reviewing a proposed edit"], ["snapshots.png", "Restoring an earlier file version"]]) {
     const img = element("img");
     img.src = "/static/media/" + name;
     img.alt = label;
