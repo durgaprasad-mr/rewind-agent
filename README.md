@@ -226,6 +226,10 @@ The standalone companion defaults to `http://127.0.0.1:3000`. The native launche
 
 ## Architecture and data storage
 
+![Rewind Agent architecture: the native app connects to native tools, a model layer, the bundled CLI, and Media Studio Launcher. The launcher starts the Python companion, which connects to SQLite, Ollama, and ComfyUI.](docs/media/rewind-architecture.png)
+
+The Media Studio launcher belongs directly to the native app. It starts the Python companion, which serves the browser workspace and connects to local storage and model services.
+
 ```text
 Rewind Agent.app (Swift / SwiftUI)
   |-- Native tools, approvals, shell, meetings, Mac integrations
