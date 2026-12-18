@@ -234,7 +234,7 @@ The standalone companion defaults to `http://127.0.0.1:3000`. The native launche
 
 ## Architecture and data storage
 
-![Rewind Agent architecture: the native macOS app starts Media Studio Launcher, which launches the Python browser companion. The companion uses SQLite for files and snapshots, Ollama for chat and edit proposals, and ComfyUI for image and video generation.](docs/media/rewind-architecture.png)
+![Rewind Agent architecture: the native macOS app starts Media Studio Launcher, which launches the Python browser companion. The companion uses SQLite for files and snapshots, Ollama for chat and edit proposals, and ComfyUI for image and video generation.](docs/media/rewind-architecture.svg)
 
 ### How the parts work together
 
