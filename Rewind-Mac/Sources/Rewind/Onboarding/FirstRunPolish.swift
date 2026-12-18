@@ -71,7 +71,7 @@ enum ModelGate {
     /// models remain available in the model catalogue for explicit selection.
     static func recommendedLocal(_ headline: CookbookModel?) -> CookbookModel? {
         guard let headline else { return nil }
-        if headline.id.hasPrefix("rewind-agent/") {
+        if headline.id.hasPrefix("gruxai.com/") {
             return Cookbook.catalog.first { $0.id == "llama3.2:3b" }
         }
         return headline
