@@ -256,7 +256,7 @@ enum FileNamingRoute {
     /// are one model.
     nonisolated static func canonicalTag(_ tag: String) -> String {
         var t = tag.lowercased().trimmingCharacters(in: .whitespaces)
-        let registry = "rewind-agent/rewind/"
+        let registry = "gruxai.com/grux/"
         if t.hasPrefix(registry) { t.removeFirst(registry.count) }
         if t.hasSuffix(":latest") { t.removeLast(":latest".count) }
         return t
