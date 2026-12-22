@@ -2,78 +2,71 @@
   <title id="title">Rewind Agent architecture</title>
   <desc id="desc">Native macOS app and browser workspace connect through a local Python companion to SQLite, Ollama, and ComfyUI. Everything runs locally.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1026"/>
-      <stop offset="1" stop-color="#101a3d"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#6ea8fe"/>
-      <stop offset="1" stop-color="#9b7bff"/>
-    </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#8fb3ff"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#8a9484"/>
     </marker>
     <style>
-      .h { font: 700 44px -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #ffffff; }
-      .sub { font: 400 20px -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #b9c6e8; }
-      .t { font: 700 25px -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #ffffff; }
-      .d { font: 400 17px -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #c3cfee; }
-      .s { font: 600 15px -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #9fb4e8; letter-spacing: 2px; }
-      .box { fill: #16204a; stroke: #33509e; stroke-width: 1.5; }
-      .inner { fill: #1c2a5e; stroke: #3b5cb4; stroke-width: 1; }
-      .line { stroke: #8fb3ff; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .h { font: 700 42px -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #1a1a18; }
+      .sub { font: 400 20px -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #5f5c55; }
+      .t { font: 700 27px -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #1a1a18; }
+      .d { font: 400 19px -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #55524b; }
+      .s { font: 600 15px -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #8a867c; letter-spacing: 2.5px; }
+      .box { fill: #ffffff; stroke: #ddd8cc; stroke-width: 1.5; }
+      .core { fill: #eef2ea; stroke: #b3c2ab; stroke-width: 1.5; }
+      .line { stroke: #8a9484; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .foot { font: 400 18px -apple-system, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; fill: #6b675e; }
     </style>
   </defs>
 
-  <rect width="1200" height="760" rx="28" fill="url(#bg)"/>
-  <rect x="0" y="0" width="1200" height="6" rx="3" fill="url(#accent)"/>
+  <rect width="1200" height="760" rx="24" fill="#faf9f5"/>
+  <rect x="1" y="1" width="1198" height="758" rx="24" fill="none" stroke="#e4e0d4" stroke-width="2"/>
 
-  <text x="600" y="72" text-anchor="middle" class="h">Rewind Agent</text>
-  <text x="600" y="106" text-anchor="middle" class="sub">Local-first architecture — your workspace, models, and media never leave your Mac</text>
+  <rect x="72" y="44" width="10" height="58" rx="5" fill="#7d9172"/>
+  <text x="104" y="82" class="h">Rewind Agent</text>
+  <text x="104" y="114" class="sub">Local-first architecture. Your workspace, models, and media stay on your Mac.</text>
 
   <!-- Clients -->
-  <text x="80" y="158" class="s">CLIENTS</text>
-  <rect x="80" y="176" width="480" height="118" rx="18" class="box"/>
-  <text x="320" y="220" text-anchor="middle" class="t">Native macOS App</text>
-  <text x="320" y="250" text-anchor="middle" class="d">Swift / SwiftUI · Command Panel · Tools</text>
-  <text x="320" y="276" text-anchor="middle" class="d">Models · CLI · Mac integrations</text>
+  <text x="72" y="162" class="s">CLIENTS</text>
+  <rect x="72" y="178" width="512" height="122" rx="18" class="box"/>
+  <text x="328" y="224" text-anchor="middle" class="t">Native macOS App</text>
+  <text x="328" y="256" text-anchor="middle" class="d">Swift / SwiftUI · Command Panel · Tools</text>
+  <text x="328" y="284" text-anchor="middle" class="d">Models · CLI · Mac integrations</text>
 
-  <rect x="640" y="176" width="480" height="118" rx="18" class="box"/>
-  <text x="880" y="220" text-anchor="middle" class="t">Browser Workspace</text>
-  <text x="880" y="250" text-anchor="middle" class="d">Files · Chat · Media Studio</text>
-  <text x="880" y="276" text-anchor="middle" class="d">Served on localhost by the companion</text>
+  <rect x="616" y="178" width="512" height="122" rx="18" class="box"/>
+  <text x="872" y="224" text-anchor="middle" class="t">Browser Workspace</text>
+  <text x="872" y="256" text-anchor="middle" class="d">Files · Chat · Media Studio</text>
+  <text x="872" y="284" text-anchor="middle" class="d">Served on localhost by the companion</text>
 
-  <path d="M320 294 V340" class="line"/>
-  <path d="M880 294 V340" class="line"/>
+  <path d="M328 300 V342" class="line"/>
+  <path d="M872 300 V342" class="line"/>
 
   <!-- Companion -->
-  <text x="80" y="332" class="s">LOCAL CORE</text>
-  <rect x="80" y="350" width="1040" height="128" rx="18" class="box"/>
-  <rect x="80" y="350" width="1040" height="128" rx="18" fill="none" stroke="url(#accent)" stroke-width="2"/>
-  <text x="600" y="396" text-anchor="middle" class="t">Python Companion</text>
-  <text x="600" y="426" text-anchor="middle" class="d">Authenticated local API · Job queue &amp; cancellation · Workspace search · Health checks</text>
-  <text x="600" y="454" text-anchor="middle" class="d">Launched by Media Studio Launcher · Token + host checks on every request</text>
+  <text x="72" y="334" class="s">LOCAL CORE</text>
+  <rect x="72" y="350" width="1056" height="130" rx="18" class="core"/>
+  <text x="600" y="398" text-anchor="middle" class="t">Python Companion</text>
+  <text x="600" y="430" text-anchor="middle" class="d">Authenticated local API · Job queue &amp; cancellation · Workspace search · Health checks</text>
+  <text x="600" y="459" text-anchor="middle" class="d">Launched by Media Studio Launcher · Token + host checks on every request</text>
 
-  <path d="M240 478 V524" class="line"/>
-  <path d="M600 478 V524" class="line"/>
-  <path d="M960 478 V524" class="line"/>
+  <path d="M240 480 V500" class="line"/>
+  <path d="M600 480 V500" class="line"/>
+  <path d="M960 480 V500" class="line"/>
 
   <!-- Services -->
-  <text x="80" y="516" class="s">LOCAL SERVICES &amp; STORAGE</text>
-  <rect x="80" y="534" width="320" height="132" rx="18" class="inner"/>
-  <text x="240" y="580" text-anchor="middle" class="t">SQLite</text>
+  <text x="72" y="514" class="s">LOCAL SERVICES &amp; STORAGE</text>
+  <rect x="72" y="530" width="336" height="128" rx="18" class="box"/>
+  <text x="240" y="578" text-anchor="middle" class="t">SQLite</text>
   <text x="240" y="610" text-anchor="middle" class="d">Files, snapshots,</text>
-  <text x="240" y="636" text-anchor="middle" class="d">jobs &amp; activity</text>
+  <text x="240" y="637" text-anchor="middle" class="d">jobs &amp; activity</text>
 
-  <rect x="440" y="534" width="320" height="132" rx="18" class="inner"/>
-  <text x="600" y="580" text-anchor="middle" class="t">Ollama</text>
+  <rect x="432" y="530" width="336" height="128" rx="18" class="box"/>
+  <text x="600" y="578" text-anchor="middle" class="t">Ollama</text>
   <text x="600" y="610" text-anchor="middle" class="d">Local chat models &amp;</text>
-  <text x="600" y="636" text-anchor="middle" class="d">edit proposals</text>
+  <text x="600" y="637" text-anchor="middle" class="d">edit proposals</text>
 
-  <rect x="800" y="534" width="320" height="132" rx="18" class="inner"/>
-  <text x="960" y="580" text-anchor="middle" class="t">ComfyUI</text>
+  <rect x="792" y="530" width="336" height="128" rx="18" class="box"/>
+  <text x="960" y="578" text-anchor="middle" class="t">ComfyUI</text>
   <text x="960" y="610" text-anchor="middle" class="d">Image &amp; video generation</text>
-  <text x="960" y="636" text-anchor="middle" class="d">with node validation</text>
+  <text x="960" y="637" text-anchor="middle" class="d">with node validation</text>
 
-  <text x="600" y="716" text-anchor="middle" class="sub">npm launcher · RewindPhone companion · No cloud account required</text>
+  <text x="600" y="712" text-anchor="middle" class="foot">npm launcher · RewindPhone companion · No cloud account required</text>
 </svg>
