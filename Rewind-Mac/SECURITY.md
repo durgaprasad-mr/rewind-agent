@@ -79,64 +79,7 @@ carries the controls in sections 4 to 7.
 
 ## 2. Security Architecture
 
-```
-                         ┌──────────────────────────────────┐
-                         │            REWIND PROCESS          │
-                         │                                  │
-    TRUSTED input        │   ┌──────────────────────────┐   │
-    ──────────────────┐  │   │   ChatService /          │   │
-                      │  │   │   system prompt          │   │
-   User mic / chat    │──┼──▶│   (trust boundary doc)   │   │
-   User keypresses    │  │   │                          │   │
-                      │  │   └───────────┬──────────────┘   │
-                      │  │               │                  │
-                      │  │               ▼                  │
-                      │  │   ┌──────────────────────────┐   │          ┌───────────┐
-                      │  │   │   Anthropic client       │───┼─────────▶│ Anthropic │
-                      │  │   │   (Claude + tools)       │◀──┼──────────│  API      │
-                      │  │   └───────────┬──────────────┘   │          └───────────┘
-                      │  │               │                  │
-    UNTRUSTED input   │  │   ┌───────────▼──────────────┐   │
-    ──────────────    │  │   │   Redaction layer        │   │
-                      │  │   │   • <untrusted_data>     │   │
-   Screenshots ───────┼──┼──▶│   • Secret regex scrub   │   │
-   OCR text        ──▶│  │   └──────────────────────────┘   │
-   Ambient audio   ──▶│  │                                  │
-   Email / web    ───▶│  │   ┌──────────────────────────┐   │
-                      │  │   │   FilesystemTool.swift   │   │
-                      │  │   │   • allowlist            │──┐│
-                      │  │   │   • denylist             │  ││
-                      │  │   │   • 1 MB cap             │  ││          ┌───────────┐
-                      │  │   │   • binary reject        │  │├─────────▶│   Disk    │
-                      │  │   │   • 10/min rate limit    │  ││          │ user home │
-                      │  │   │   • audit log            │  ││          └───────────┘
-                      │  │   │   • secret-pattern scan  │  ││
-                      │  │   └──────────────────────────┘  ││
-                      │  │                                 ││
-                      │  │   ┌──────────────────────────┐  ││
-                      │  │   │  ShellTool / ShellSafety │  ││
-                      │  │   │   • cd + pushd contained │  ││
-                      │  │   │   • outside-root WRITES  │──┤│
-                      │  │   │   • network confirm      │  ││
-                      │  │   │   • shadow-git snapshot  │  ││
-                      │  │   │   reads are NOT gated    │  ││
-                      │  │   └──────────────────────────┘  ││
-                      │  │                                 ││
-                      │  │   ┌──────────────────────────┐  ││
-                      │  │   │  IOSTool + other tools   │  ││
-                      │  │   │   • no allowlist         │  ││
-                      │  │   │   • no denylist          │──┘│
-                      │  │   │   • no audit line        │   │
-                      │  │   │   • no rate limit        │   │
-                      │  │   └──────────────────────────┘   │
-                      │  │              ▲                   │
-                      │  │              │                   │          ┌───────────┐
-                      │  │   ┌──────────┴──────────────┐    │          │ Keychain  │
-                      │  │   │  KeychainStore / Migrator│◀──┼──────────│ com.dcj.  │
-                      │  │   └──────────────────────────┘   │          │   rewind    │
-                      │  │                                  │          └───────────┘
-                      │  └──────────────────────────────────┘
-```
+![Rewind security architecture](../docs/media/security-architecture-poster-v3.png)
 
 Key invariant, in the only form of it that has stayed true: **the controls in
 sections 4 to 7 are properties of ONE tool, not of the process.** "Rewind enforces a
