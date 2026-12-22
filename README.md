@@ -41,11 +41,11 @@ Ask questions using selected workspace files as context.
 
 Review the proposed edit and approve it when you are ready.
 
-[![A model-proposed checklist edit awaiting approval](docs/rewind-proof/grux-local-edit-review.png)](docs/rewind-proof/grux-local-edit-review.png)
+[![A model-proposed checklist edit awaiting approval](docs/rewind-proof/rewind-local-edit-review.png)](docs/rewind-proof/rewind-local-edit-review.png)
 
 ### Keep a way back
 
-![Saved snapshot after approving a model-proposed edit](docs/rewind-proof/grux-local-edit-snapshot.png)
+![Saved snapshot after approving a model-proposed edit](docs/rewind-proof/rewind-local-edit-snapshot.png)
 
 An approved change preserves the prior version. Stage a restore from Snapshots, inspect it, and approve it through the same queue.
 
